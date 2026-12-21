@@ -182,7 +182,7 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 
 ## Licencia
 
-Nook es software libre: puedes descargarlo y usarlo sin coste. La licencia se indicará próximamente en el archivo `LICENSE`.
+Nook es software libre: puedes descargarlo y usarlo sin coste. El código se publica bajo la [GNU Affero General Public License v3.0](LICENSE).
 
 <br>
 
