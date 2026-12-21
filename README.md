@@ -16,6 +16,10 @@
   </sub>
 </p>
 
+<p align="center">
+  <a href="https://github.com/allanlabscode-source/nook/releases/latest"><b>↓ Descargar Nook</b></a>
+</p>
+
 <br>
 
 ## Qué es
@@ -84,10 +88,10 @@ Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
 
 **Chrome · Edge · Brave · Opera · Vivaldi**
 
-1. Descarga el repositorio: **Code → Download ZIP** y descomprímelo en un lugar fijo.
+1. Descarga `nook-v2.0.0.zip` desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
 2. Abre `chrome://extensions` (en Edge, `edge://extensions`).
 3. Activa **Modo de desarrollador**, arriba a la derecha.
-4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta **`extension`**, la que contiene `manifest.json`.
+4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta **`nook`**, la que contiene `manifest.json`.
 5. Fija el icono desde el menú de extensiones 🧩.
 
 > [!IMPORTANT]
@@ -96,13 +100,13 @@ Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
 **Firefox 128+**
 
 1. Abre `about:debugging#/runtime/this-firefox`.
-2. **Cargar complemento temporal** → elige `extension/manifest.json`.
+2. **Cargar complemento temporal** → elige `nook/manifest.json`.
 
 La instalación temporal se pierde al cerrar Firefox; para dejarla permanente hay que firmar el paquete en addons.mozilla.org.
 
 **Actualizar**
 
-Reemplaza la carpeta `extension` por la nueva versión y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`.
+Descarga la nueva versión desde Releases, reemplaza la carpeta `nook` y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`.
 
 <br>
 
@@ -144,6 +148,16 @@ extension/
 
 La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o no) una hoja de estilo. Solo Rendimiento, Enlaces, Video y Notificaciones ejecutan lógica, y lo justo.
 
+**Lenguajes**
+
+| Lenguaje | Uso | Proporción |
+|---|---|:-:|
+| JavaScript | Lógica de los tweaks, el panel y el bloqueo de red | 80 % |
+| CSS | Tweaks cosméticos y estilos del panel | 10 % |
+| HTML | Estructura del panel | 10 % |
+
+También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los iconos. Todo es JavaScript plano, sin TypeScript, frameworks ni paso de compilación.
+
 <br>
 
 ## Limitaciones
@@ -166,7 +180,13 @@ La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o n
 
 <br>
 
+## Licencia
+
+Nook es **gratuito para descargar y usar**, pero no es código abierto. No está permitido modificarlo, reutilizar su código ni redistribuirlo sin autorización escrita del autor. Las versiones oficiales solo se publican en este repositorio. Detalles en [LICENSE](LICENSE).
+
+<br>
+
 <p align="center">
   <img src="extension/icons/icon.svg" width="28" alt=""><br>
-  <sub>Hecho para pesar poco. <a href="CHANGELOG.md">Historial de versiones</a></sub>
+  <sub>Hecho para pesar poco. <a href="CHANGELOG.md">Historial de versiones</a> · © 2026 Allan</sub>
 </p>
