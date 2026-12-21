@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="brand">Nook</span>
+    <span class="ver">v2.0</span>
+  </header>
+
+  <ul>
+    <li><label title="Bloqueo de red y ocultado de anuncios">
+      <span>Anuncios<small>bloqueo de red</small></span>
+      <input type="checkbox" id="adblock"></label></li>
+
+    <li><label title="Oculta banners de consentimiento y restaura el scroll">
+      <span>Cookies<small>sin banners</small></span>
+      <input type="checkbox" id="cookies"></label></li>
+
+    <li><label title="Evita el diálogo de permiso de notificaciones">
+      <span>Notificaciones<small>sin avisos</small></span>
+      <input type="checkbox" id="notif"></label></li>
+
+    <li><label title="Carga diferida y render diferido fuera de pantalla">
+      <span>Rendimiento<small>carga diferida</small></span>
+      <input type="checkbox" id="perf"></label></li>
+
+    <li><label title="Quita utm_, fbclid, gclid y similares al copiar">
+      <span>Enlaces<small>sin rastreo</small></span>
+      <input type="checkbox" id="cleanurls"></label></li>
+
+    <li><label title="Shorts, pantallas finales, mixes y botones promocionales">
+      <span>YouTube<small>limpieza</small></span>
+      <input type="checkbox" id="ytclean"></label></li>
+
+    <li><label title="Promos de chat, overlays del player y carruseles">
+      <span>Twitch<small>limpieza</small></span>
+      <input type="checkbox" id="twclean"></label></li>
+
+    <li><label title="Alt+1/2/3/4 velocidad · Alt+P Picture-in-Picture">
+      <span>Video<small>Alt+1…4 · Alt+P</small></span>
+      <input type="checkbox" id="videocontrol"></label></li>
+  </ul>
+
+  <p class="note" id="notifNote">Bloquea nuevas solicitudes de notificación.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
