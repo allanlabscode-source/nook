@@ -1,0 +1,26 @@
+# Historial de versiones
+
+## 2.0 — Nook
+
+El proyecto cambia de nombre (antes LiteKit) y se reorganiza alrededor de una idea: tweaks pequeños e independientes.
+
+**Nuevo**
+- Tweak **Twitch**: oculta banners de subs y Drops, Prime Loot, overlays sobre el video y carruseles promocionales.
+- Tweak **Enlaces**: limpia parámetros de rastreo de las URLs al copiar.
+- Tweak **Video**: velocidad y Picture-in-Picture por teclado (apagado por defecto).
+- Panel e icono rediseñados, con tema claro y oscuro automático.
+
+**Mejorado**
+- **YouTube**: ahora también oculta Shorts, pantallas finales, tarjetas, marca de agua, mixes y botones promocionales.
+- **Cookies**: elimina las capas oscuras huérfanas y restaura el scroll bloqueado.
+- **Rendimiento**: no difiere las imágenes visibles al cargar (mejor LCP) y aplica `content-visibility` solo a bloques largos y lejanos.
+- **Anuncios**: colapsa los contenedores vacíos; lista reorganizada en anuncios y rastreadores, sin dominios redundantes.
+- Helper `_toggle.js` compartido: los tweaks de solo CSS quedan en una línea cada uno.
+
+**Eliminado**
+- Modo oscuro por inversión de color.
+- Clic para eliminar elementos.
+
+## 1.0 — LiteKit
+
+Primera versión: bloqueador de anuncios, modo oscuro, clic para eliminar, limpieza de YouTube, carga diferida, cookies y notificaciones.

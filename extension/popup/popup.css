@@ -1,0 +1,88 @@
+:root {
+  --bg: #ffffff;
+  --fg: #16161a;
+  --dim: #6b6b76;
+  --line: #e6e6ea;
+  --accent: #10b981;
+  --track: #d4d4da;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --fg: #ececf0;
+    --dim: #8a8a94;
+    --line: #26262b;
+    --track: #3a3a42;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 270px;
+  margin: 0;
+  padding: 10px 14px 12px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+.ver { font-size: 11px; color: var(--dim); }
+
+ul { list-style: none; margin: 0; padding: 2px 0 0; }
+li + li { border-top: 1px solid var(--line); }
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+label span { display: flex; flex-direction: column; gap: 1px; }
+label small { font-size: 11px; color: var(--dim); }
+
+input[type=checkbox] {
+  flex: none;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background: var(--track);
+  border-radius: 9px;
+  position: relative;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+input[type=checkbox]:checked { background: var(--accent); }
+input[type=checkbox]::after {
+  content: "";
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 14px; height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left .15s ease;
+}
+input[type=checkbox]:checked::after { left: 16px; }
+input[type=checkbox]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.note {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+.note::before { content: "●"; color: var(--accent); margin-right: 5px; font-size: 8px; vertical-align: 2px; }
+.note[hidden] { display: none; }
