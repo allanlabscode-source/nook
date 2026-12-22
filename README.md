@@ -217,6 +217,18 @@ Lo que Nook no hace, y por qué:
 
 <br>
 
+## Créditos
+
+Nook es un proyecto de Allan, desarrollado con asistencia de inteligencia artificial.
+El código no fue escrito en su totalidad por mí: dirigí el proceso y Claude
+(Anthropic) participó como contribuidor.
+
+La ilustración del icono de Developer se creó con Claude Design bajo mi dirección.
+
+© 2026 Allan. Código bajo licencia AGPLv3.
+
+<br>
+
 ## Licencia
 
 Nook es software libre: puedes descargarlo y usarlo sin coste. El código se publica bajo la [GNU Affero General Public License v3.0](LICENSE).
