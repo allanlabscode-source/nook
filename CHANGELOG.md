@@ -1,5 +1,17 @@
 # Historial de versiones
 
+## 2.1.0
+
+**Nuevo**
+- **Pausar en este sitio**: un botón en el panel apaga Nook solo en la web actual.
+- **Enlaces** también quita los parámetros de rastreo más comunes al abrir una página, no solo al copiar.
+
+**Mejorado**
+- **Anuncios**: de 58 a 5.398 dominios, seleccionados de EasyList y EasyPrivacy, con 249 excepciones para no romper sitios.
+
+**Eliminado**
+- **Rendimiento**: en pruebas con 600 imágenes no evitó ninguna descarga ni redujo el tiempo de carga.
+
 ## 2.0.1
 
 **Corregido**

@@ -4,32 +4,31 @@ const DEFAULTS = {
   twclean: true,
   cookies: true,
   notif: true,
-  perf: true,
   cleanurls: true,
   videocontrol: false
 };
 
-// Enciende/apaga el bloqueo de red (reglas estáticas) según el ajuste "adblock".
-function applyAdblock(on) {
-  chrome.declarativeNetRequest.updateEnabledRulesets(
-    on ? { enableRulesetIds: ["ads"] } : { disableRulesetIds: ["ads"] }
-  );
-}
+// Ajuste → conjunto de reglas de red que enciende.
+const RULESETS = { adblock: "ads", cleanurls: "urls" };
 
-async function syncFromStorage() {
-  const { adblock } = await chrome.storage.local.get({ adblock: true });
-  applyAdblock(adblock);
+async function syncRulesets() {
+  const s = await chrome.storage.local.get({ adblock: true, cleanurls: true });
+  const ids = (on) => Object.keys(RULESETS).filter((k) => s[k] === on).map((k) => RULESETS[k]);
+  await chrome.declarativeNetRequest.updateEnabledRulesets({
+    enableRulesetIds: ids(true),
+    disableRulesetIds: ids(false)
+  });
 }
 
 chrome.runtime.onInstalled.addListener(async () => {
   const cur = await chrome.storage.local.get(null);
   await chrome.storage.local.set({ ...DEFAULTS, ...cur });
-  await chrome.storage.local.remove(["darkmode", "ytclean_legacy"]); // módulos retirados en v2
-  syncFromStorage();
+  await chrome.storage.local.remove(["darkmode", "ytclean_legacy", "perf"]); // módulos retirados
+  syncRulesets();
 });
 
-chrome.runtime.onStartup.addListener(syncFromStorage);
+chrome.runtime.onStartup.addListener(syncRulesets);
 
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && changes.adblock) applyAdblock(changes.adblock.newValue);
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area === "local" && (c.adblock || c.cleanurls)) syncRulesets();
 });
