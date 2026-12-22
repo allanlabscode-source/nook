@@ -1,4 +1,4 @@
-// Limpia parámetros de rastreo de las URLs que copias. Sin permisos de historial ni tabs.
+// Limpia parámetros de rastreo de las URLs que copias. Al navegar lo hace rules-urls.json.
 (() => {
   let on = true;
 
@@ -50,8 +50,5 @@
     true
   );
 
-  chrome.storage.local.get({ cleanurls: true }, (r) => (on = r.cleanurls));
-  chrome.storage.onChanged.addListener((c, a) => {
-    if (a === "local" && c.cleanurls) on = c.cleanurls.newValue;
-  });
+  nookSetting("cleanurls", true, (v) => (on = v));
 })();

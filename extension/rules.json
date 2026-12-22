@@ -1,592 +1,253 @@
 [
- {
-  "id": 1,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||doubleclick.net^"
-  }
- },
- {
-  "id": 2,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||googlesyndication.com^"
-  }
- },
- {
-  "id": 3,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||googleadservices.com^"
-  }
- },
- {
-  "id": 4,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||googletagservices.com^"
-  }
- },
- {
-  "id": 5,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||adservice.google.com^"
-  }
- },
- {
-  "id": 6,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||2mdn.net^"
-  }
- },
- {
-  "id": 7,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||adnxs.com^"
-  }
- },
- {
-  "id": 8,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||criteo.com^"
-  }
- },
- {
-  "id": 9,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||criteo.net^"
-  }
- },
- {
-  "id": 10,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||amazon-adsystem.com^"
-  }
- },
- {
-  "id": 11,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||adsrvr.org^"
-  }
- },
- {
-  "id": 12,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||rubiconproject.com^"
-  }
- },
- {
-  "id": 13,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||pubmatic.com^"
-  }
- },
- {
-  "id": 14,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||openx.net^"
-  }
- },
- {
-  "id": 15,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||casalemedia.com^"
-  }
- },
- {
-  "id": 16,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||33across.com^"
-  }
- },
- {
-  "id": 17,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||bidswitch.net^"
-  }
- },
- {
-  "id": 18,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||adform.net^"
-  }
- },
- {
-  "id": 19,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||serving-sys.com^"
-  }
- },
- {
-  "id": 20,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||zedo.com^"
-  }
- },
- {
-  "id": 21,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||yieldmo.com^"
-  }
- },
- {
-  "id": 22,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||sharethrough.com^"
-  }
- },
- {
-  "id": 23,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||teads.tv^"
-  }
- },
- {
-  "id": 24,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||smartadserver.com^"
-  }
- },
- {
-  "id": 25,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||media.net^"
-  }
- },
- {
-  "id": 26,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||mgid.com^"
-  }
- },
- {
-  "id": 27,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||revcontent.com^"
-  }
- },
- {
-  "id": 28,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||taboola.com^"
-  }
- },
- {
-  "id": 29,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||outbrain.com^"
-  }
- },
- {
-  "id": 30,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||adroll.com^"
-  }
- },
- {
-  "id": 31,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||sonobi.com^"
-  }
- },
- {
-  "id": 32,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||gumgum.com^"
-  }
- },
- {
-  "id": 33,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||indexww.com^"
-  }
- },
- {
-  "id": 34,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||triplelift.com^"
-  }
- },
- {
-  "id": 35,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||districtm.io^"
-  }
- },
- {
-  "id": 101,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||google-analytics.com^"
-  }
- },
- {
-  "id": 102,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||googletagmanager.com^"
-  }
- },
- {
-  "id": 103,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||scorecardresearch.com^"
-  }
- },
- {
-  "id": 104,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||moatads.com^"
-  }
- },
- {
-  "id": 105,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||quantserve.com^"
-  }
- },
- {
-  "id": 106,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||bluekai.com^"
-  }
- },
- {
-  "id": 107,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||demdex.net^"
-  }
- },
- {
-  "id": 108,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||hotjar.com^"
-  }
- },
- {
-  "id": 109,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||mixpanel.com^"
-  }
- },
- {
-  "id": 110,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||fullstory.com^"
-  }
- },
- {
-  "id": 111,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||segment.com^"
-  }
- },
- {
-  "id": 112,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||segment.io^"
-  }
- },
- {
-  "id": 113,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||analytics.tiktok.com^"
-  }
- },
- {
-  "id": 114,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||ads-twitter.com^"
-  }
- },
- {
-  "id": 115,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||branch.io^"
-  }
- },
- {
-  "id": 116,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||amplitude.com^"
-  }
- },
- {
-  "id": 117,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||heap.io^"
-  }
- },
- {
-  "id": 118,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||clarity.ms^"
-  }
- },
- {
-  "id": 119,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||mouseflow.com^"
-  }
- },
- {
-  "id": 120,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||luckyorange.com^"
-  }
- },
- {
-  "id": 121,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||crazyegg.com^"
-  }
- },
- {
-  "id": 122,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||chartbeat.com^"
-  }
- },
- {
-  "id": 123,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||parsely.com^"
-  }
- },
- {
-  "id": 200,
-  "priority": 1,
-  "action": {
-   "type": "block"
-  },
-  "condition": {
-   "urlFilter": "||connect.facebook.net/*/fbevents.js"
-  }
- }
+{"id":1,"priority":1,"action":{"type":"block"},"condition":{"requestDomains":["00px.net","0emm.com","103bees.com","105app.com","10xlaunch.ai","123count.com","123date.me","123stat.com","152media.com","15gifts.com","18wosx.ru","19706903.xyz","1bliq.io","1freecounter.com","1pel.com","1rx.io","2020mustang.com","206solutions.com","247-inc.com","247ilabs.com","24counter.com","24log.com","26sgmin39.de","2cnt.net","2l6ddsmnm.de","2leep.com","2linkpath.com","2mdn-cn.net","2mdn.net","2o7.net","2smt6mfgo.de","2trk.info","33across.com","360ads.com","360i.com","360tag.net","360yield.com","3dlivestats.com","3dstats.com","3gl.net","3lift.com","40nuggets.com","46rtpw.ru","47235645.xyz","4863232c.xyz","4affiliate.net","4cinsights.com","4dex.io","4dsply.com","4mythtracker.xyz","4oney.com","4tm4ezb2lqlx.com","55labs.com","58686728.xyz","5gtb.com","64786087.xyz","6dp0i7.ru","6s83mz9kbtrj.com","6sc.co","720-trail.co.uk","78587924.xyz","7eer.net","8020solutions.net","84302764.xyz","888media.net","99counters.com","99stats.com","9nl.eu","a-ads.com","a-cast.jp","a-counters.com","a-pagerank.net","a-static.com","a.raasnet.com","a013.com","a11.click","a3kvau184uea.com","a433.com","a47b.com","a4b-tracking.com","a4g.com","a8.net","a8723.com","a8ww.net","a9f3k7z2m1.com","aaddcount.com","aaddzz.com","aamsitecertifier.com","aanetwork.vn","aaxads.com","aaxdetect.com","abaftwetly.com","ablebath.info","ablecdp.com","ablechime.com","ablsrv.com","abmr.net","abnad.net","aboardyahoo.com","aboutads.quantcast.com","abseilick.com","absentwhack.com","absmartly.io","absolstats.co.za","abtshield.com","acc-hd.de","accdab.net","accessintel.com","acebet.com","acecounter.com","acexedge.com","acint.net","ackevenusher.com","ackprovided.com","ackvainly.com","acornbreeze.mobi","acornorchid.com","acq.io","acronym.com","acsbap.com","acsbapp.com","acstat.com","actiondesk.com","active-trk7.com","activeconversion.com","activedancer.com","activemeter.com","activeprospects.com","actnx.com","acuityplatform.com","acxiomapac.com","ad-adapex.io","ad-arrow.com","ad-balancer.net","ad-delivery.net","ad-maven.com","ad-mixr.com","ad-nex.com","ad-score.com","ad-srv-track.com","ad-tech.ru","ad.gt","ad.lgappstv.com","ad.nettvservices.com","ad.plus","ad.style","ad20.net","ad2adnetwork.biz","ad2bitcoin.com","ad4989.co.kr","ad4game.com","ad6media.fr","adabra.com","adacado.com","adacts.com","adadvisor.net","adagora.com","adalliance.io","adalso.com","adalyser.com","adamatic.co","adaos-ads.net","adapex.io","adara.com","adatrix.com","adbard.net","adbasket.net","adbeacon.com","adbetclickin.pink","adbetnetwork.com","adbit.biz","adblade.com","adblockanalytics.com","adblockrelief.com","adbrite.com","adbutler.com","adcalm.com","adcash.com","adcell.com","adclickafrica.com","adcolony.com","adconscious.com","adcontroll.com","adcovery.com","addefend-platform.com","addfreestats.com","addoor.net","addroid.com","addwish.com","addynamo.net","adecn.com","adelement.com","adelixir.com","ademails.com","adenc.co.kr","adengage.com","adentifi.com","adeptmind.ai","adespresso.com","adexchangegate.com","adexchangeprediction.com","adf01.net","adfenix.com","adfinity.pro","adfinix.com","adflyer.media","adforgames.com","adforge.io","adform.net","adfox.cam","adfox.ru","adgage.es","adgatemedia.com","adgear.com","adgebra.in","adgentek.ai","adgitize.com","adgreed.com","adgrid.io","adgroups.com","adgrx.com","adhash.com","adhaven.com","adheart.de","adhese.be","adhese.com","adhese.net","adhigh.net","adhitzads.com","adhouse.pro","adhslx.com","adhub.media","adhunt.net","adikteev.com","adimpact.com","adinc.co.kr","adinc.kr","adinch.com","adingo.jp","adinplay.com","adinsight.co.kr","adinsight.com","adinte.jp","adintend.com","adinterax.com","adinvigorate.com","adipolo.com","adipolosolutions.com","adireland.com","adireto.com","adisfy.com","adisn.com","adit-media.com","adition.com","aditize.com","aditude.cloud","aditude.io","adjal.com","adjector.com","adjug.com","adjuggler.com","adjuggler.net","adjungle.com","adk2x.com","adklip.com","adknowledge.com","adkonekt.com","adkora.com","adkova.com","adku.co","adku.com","adlatch.com","adlayer.net","adlegend.com","adlightning.com","adlink.net","adlive.io","adlook.me","adloop.co","adlooxtracking.com","adlpartner.com","adlux.com","adm.shinobi.jp","adman.gr","admana.net","admanmedia.com","admantx.com","admaru.com","admaster.cc","admaster.com.cn","admatic.com.tr","admatic.de","admaxim.com","admaxium.com","adme2.click","admedia.com","admediasales.com","admeridianads.com","admetric.io","admetrics.events","admetricspro.com","admixer.net","admoai.com","admob-cn.com","admob.com","admost.com","admulti.com","adnade.net","adnami.io","adnet.biz","adnet.com","adnet.de","adnet.lt","adnet.ru","adnetworkperformance.com","adnext.co","adnext.pl","adnimation.com","adnitro.pro","adnium.com","adnmore.co.kr","adnow.com","adnuntius.com","adnxs.com","adobetag.com","adobetarget.com","adocean.pl","adoftheyear.com","adomik.com","adonnews.com","adoperator.com","adopsboost.com","adoptim.com","adoptum.net","adorablebass.com","adorablebonnet.biz","adorablecheese.org","adorableflag.com","adorableorchid.com","adoric-om.com","adorika.com","adosia.com","adotmob.com","adoto.net","adparlor.com","adpaths.com","adpay.com","adpays.net","adpeepshosted.com","adperfect.com","adperium.com","adpies.com","adplugg.com","adpnut.com","adport.io","adport.net","adpredictive.com","adprime.com","adpushup.com","adquire.com","adqva.com","adreactor.com","adrecord.com","adrecover.com","adrecreate.com","adregain.com","adregain.ru","adresellers.com","adrevolver.com","adrise.de","adrizer.com","adro.co","adrocket.com","adroll.com","adrsbl.io","adrta.com","adrtx.net","ads-bitcoin.com","ads-pixiv.net","ads-twitter.com","ads.cc","ads.lemmatechnologies.com","ads.samsung.com","ads1-adnow.com","ads3-adnow.com","ads4media.online","adsafeprotected.com","adsave.co","adsbookie.com","adscale.de","adsco.re","adscore.com","adscout.io","adsenix.com","adsensecustomsearchads.com","adsensedetective.com","adserve.com","adserver1-images.backbeatmedia.com","adserver1.backbeatmedia.com","adserverplus.com","adserverpub.com","adservice.google.com","adservingfactory.com","adservrs.com","adsexse.com","adsfac.net","adsfast.com","adsforallmedia.com","adshot.de","adsiduous.com","adsight.nl","adsinteractive.com","adskeeper.co.uk","adskeeper.com","adslivecorp.com","adsmart.hk","adsmatcher.com","adsmeasurement.com","adsnative.com","adsninja.ca","adsniper.ru","adsolutely.com","adsparc.net","adspeed.com","adspeed.net","adspirit.de","adspredictiv.com","adspruce.com","adspsp.com","adsquirrel.ai","adsreference.com","adsring.com","adsrvmedia.com","adsrvr.org","adssistem.com","adstargeting.com","adstargets.com","adsterra.com","adstk.io","adstock.pro","adstoo.com","adstub.net","adstudio.cloud","adstuna.com","adsupply.com","adsvert.com","adswizz.com","adsxyz.com","adt598.com","adtarget.com.tr","adtarget.market","adtarget.me","adtdp.com","adtear.com","adtech.de","adtechium.com","adtechjp.com","adtechus.com","adtector.com","adtegrity.net","adtelligence.de","adteractive.com","adthrive.com","adtival.network","adtng.com","adtoma.com","adtonos.com","adtrace.org","adtraction.com","adtrafficquality.google","adtrix.com","adultadworld.com","adultblogtoplist.com","adultimate.net","adultium.com","adunity.com","adup-tech.com","adv-adserver.com","advalo.com","advanced-web-analytics.com","advangelists.com","advanseads.com","advcash.com","advconversion.com","adventori.com","adventurefeeds.com","adverge.ai","adversal.com","advertease.store","adverticum.net","advertipros.com","advertise.com","advertise.sh","advertiserurl.com","advertisespace.com","advertising.com","advertising365.com","advertnative.com","advertone.ru","advertserve.com","advertsource.co.uk","advertur.ru","adviad.com","adviva.net","advmd.com","advmedialtd.com","advombat.ru","advon.net","advoncommerce.com","advsnx.net","adways.com","adwebster.com","adwerx.com","adworldmedia.com","adworldmedia.net","adwstats.com","adx.io","adx.ws","adxadtracker.com","adxcel-ec2.com","adxpansion.com","adxpose.com","adxpremium.com","adxpub.com","adxxxxxmost.co","adyapper.com","adyoulike.com","adysis.com","adz2you.xyz","adzbazar.com","adzen.ai","adzerk.net","adzouk.com","adzs.nl","aff-handler.com","affbuzzads.com","affec.tv","affex.org","affifix.com","affilae.com","affiliate-b.com","affiliateedge.com","affiliateedge.eu","affiliatefuture.com","affiliategroove.com","affiliatewindow.com","affiliatly.com","affilimate.com","affilimate.io","affilimateapis.com","affilired.com","affilist.com","affinesystems.com","affinity.com","affinitymatrix.com","affistats.com","affonso.io","afftrack.pro","afishamedia.net","aforearound.com","afp.ai","afrdtech.com","afrikad.com","afront.io","afsanalytics.com","afterclick.co","aftership-pixel.com","afy11.net","afyads.com","agatebrook.info","agateharbor.biz","agateisland.mobi","agatelilac.com","agentanalytics.com","agentinteractive.com","agentio.com","aggle.net","agilecrm.com","agilesrv.com","agilone.com","agkn.com","agma-analytics.de","agreementdaily.com","agrvt.com","ahrefs.com","aim4media.com","aimediagroup.com","ainsyndication.com","air2s.com","airbrake.io","airfind.com","airlogak.com","airpr.com","airserve.net","airyfalcon.info","airygarden.com","airyorchid.com","aisiteanalytics.com","aivalabs.com","akanoo.com","akavita.com","aklamator.com","akstat.com","akstat.io","albacross.com","alcmpn.com","alderdesk.site","aldersnowflake.com","alenty.com","alertbread.me","alertcitrus.com","alienhub.xyz","alimama.com","alipromo.com","aliveclock.info","aliveharbor.info","aliveharbor.me","alivelinen.com","aliveorchid.com","aliverock.pro","alketech.eu","allmediadesk.com","alloha.tv","alltracked.com","allvideometrika.com","alocdn.com","alpacaearth.org","alpha-affiliates.com","alphonso.tv","alpixtrack.com","alright.network","altabold1.com","altastat.com","altopd.com","alturaadvertising.com","alvenda.com","alzexa.com","amadesa.com","amateur.cash","amavalet.com","amazingarch.org","amazingaster.com","amazingcounters.com","amazingfork.com","amazon-adsystem.com","ambercrow.com","amethystdawn.biz","amethystleaf.com","amikay.com","amnet.tw","amobee.com","amp.analytics-debugger.com","amplitude.com","amspbs.com","amung.us","amusedanswer.com","amusedaspen.mobi","amusedaster.me","amuseddish.com","amusedflower.info","amusedlamp.com","amusedlotus.com","amusedradish.com","amusedrock.info","amusingbell.com","amusingcomet.biz","amusingdish.biz","amxrtb.com","analitycs.net","analoganalytics.com","analys.live","analysis.fi","analyt.ir","analytically.net","analytics-helper.com","analytics.tiktok.com","analytics.vg","analyticson.com","analyticsweb.net","analyticswizard.com","analyzee.io","analyzz.com","anametrix.com","anametrix.net","andbeyond.media","angelfishstats.com","angorch-cdr7.com","aniview.com","annualrallybran.com","anonm.io","anonymised.io","anonymousdemographics.com","anrdoezrs.net","answerbook.com","answerscloud.com","antelopespice.com","anti-cheat.info","antiblock.info","antiquesbid.com","anura.io","anyclip-media.com","anymedia.lv","anytrack.io","anyxp.com","anzu.io","aorms.com","apeagle.io","apenterprise.io","apex-ad.com","apexstats.com","apextag.com","apextwo.com","apharponloun.com","api64.com","apicit.net","apitiny.net","apmebf.com","apollofind.com","apolloprogram.io","appboycdn.com","appcast.io","appdynamics.com","applixir.com","appn.center","appnext.com","apprupt.com","aprtn.com","aprtx.com","apsis1.com","apsislead.com","aptrinsic.com","apxl.io","apxtarget.com","apycomm.com","apyoth.com","aqtracker.com","aqua-adserver.com","aralego.com","aralego.net","arcadebannerexchange.org","arcadechain.com","arcadeweb.com","ardalio.com","arena-quantum.co.uk","aridround.com","arkayne.com","arlime.com","armanet.co","armanet.us","aroundwhoever.com","arpxs.com","arrivalist.com","arrowpushengine.com","arsdev.net","artefact.is","artfut.com","artisticcoast.info","artisticcoast.pro","artisticsway.com","artsai.com","as3.io","ascend.ai","aseads.com","asewlfjqwlflkew.com","asiafilm.org","aso1.net","aspenzenith.com","assoc-amazon.ca","assoc-amazon.co.uk","assoc-amazon.com","assoc-amazon.de","assoc-amazon.es","assoc-amazon.fr","assoc-amazon.it","assoctrac.com","astarsbuilding.com","asterdrizzle.org","asteriresearch.com","astermountain.com","asterpix.com","asterspace.biz","astro-way.com","at-o.net","atatus.com","atdmt.com","athenainstitute.biz","athwartwhoafat.com","atmtd.com","atp.io","atsptp.com","attiregarden.com","attracta.com","attributionapp.com","atwola.com","auctionnudge.com","audience.systems","audience2media.com","audienceiq.com","audienceplay.com","audiencerate.com","audiencerun.com","audiencetrk.com","audiens.com","audiensi.com","audio.ad","audrte.com","aufp.io","auroraviolet.biz","australiarevival.com","authorinsights.com","auto-ping.com","autoads.asia","autoaffiliatenetwork.com","autoaudience.com","autoid.com","autoline-top.com","automatad.com","automizely-analytics.com","autothrills.com","avads.net","avantlink.com","avapartner.com","avazudsp.net","avazutracking.net","avenseo.com","avmws.com","awarebeam.mobi","awareroad.info","awasete.com","awesomelytics.com","awesomemusic.org","awesomeoval.info","awin1.com","awmonitor.com","awstats.cloud","awstrack.me","axf8.net","axiaffiliates.com","axonix.com","ay.delivery","ayads.co","ayc0zsm69431gfebd.info.com","azadify.com","azera-s014.com","azointel.com","b0e8.com","b1img.com","b1js.com","b2c.com","b3mxnuvcer.com","babator.com","backlinks.com","badgerflower.mobi","badgertulip.com","baikalize.com","balancedpasta.info","balancedtrail.pro","bam-x.com","bamboolake.me","bamboolake.pro","bannerbank.ru","bannerboo.com","bannerbridge.net","bannerconnect.com","bannerconnect.net","bannerdealer.com","bannerflow.com","bannerignition.co.za","bannersmall.com","bannerweb.com","bannieres-a-gogo.com","baptisttop1000.com","baqend.com","baremetrics.com","barilliance.net","basicstat.com","basilic.io","baynote.net","baztrack.com","bbelements.com","bbuni.com","bdash-cloud.com","beacon.kmi-us.com","beaconadnetwork.com","beaconstreetservices.com","beampulse.com","beanstalkdata.com","beanstock.com","bebi.com","becausepop.com","beead.net","beemray.com","beemrdwn.com","beetleaurora.mobi","begun.ru","behave.com","behavioralengine.com","belointeractive.com","belstat.be","belstat.com","belstat.de","belstat.fr","belstat.nl","benchtag2.co","benefit-ads.com","benfly.net","bentonow.com","beop.io","berg-6-82.com","beringmedia.com","best-top.de","bestangle.me","bestangle.pro","bestcontentcompany.top","bestcontentsoftware.top","bestdahlia.com","besthitsnow.com","bestodds.com","bestofferdirect.com","bestonlinecoupons.com","bestzebra.mobi","bet3000partners.com","bet365affiliates.com","betarget.com","betoga.com","betpartners.it","betrad.com","betsmart.media","betterbonnet.pro","bettercollective.rocks","betterlion.org","bettermeter.com","betterstack.net","betterviolet.org","betweenbrr.com","beusable.net","bfmio.com","bfoleyinteractive.com","bgalytics.com","bgpng.me","bidcliq.com","bidfilter.com","bidgear.com","bidgx.com","bidphysics.com","bidr.io","bidscape.it","bidsimulator.com","bidswitch.net","bidvertiser.com","bidvol.com","bigbrain.me","bigcattracks.com","bigcrunch.com","bigmir.net","bignutty.xyz","bigpipes.co","bigpulpit.com","bigreal.org","bigtracker.com","bildirim.eu","billygrace.com","bimbim.com","bin-layer.de","binlayer.com","binlayer.de","bionicclick.com","biscuitmamas.com","bitcoadz.io","bitonclick.com","bitspush.io","bizible.com","bizo.com","bizographics.com","bizspring.net","bizx.info","bizzclick.com","bjcathay.com","bkrtx.com","blaick.com","bliink.io","blisspointmedia.com","blockdetector.org","blockmetrics.com","blog-stat.com","blogads.com","blogclans.com","blogherads.com","blogmeetsbrand.com","blogpatrol.com","blogrankers.com","blogreaderproject.com","bloomreach.co","blossomrainbow.pro","blossomstorm.com","bluebellwillow.com","bluecava.com","blueconic.net","bluekai.com","blueknow.com","blueoyster.click","bluetoad.com","blvdstatus.com","bm23.com","bmfads.com","bmlmedia.com","bmmetrix.com","bmtrcs.com","bnqt.com","bntech.io","boldflax.com","boldpasta.me","bonne-terre-data-layer.com","bonsaidahlia.com","bonuscake.ru","bonzai.co","boo-box.com","boohoonor.com","boomads.com","boomerang.com.au","boostads.net","boowithout.com","botman.ninja","botsvisit.com","bounceads.net","bounceexchange.com","bouncepilot.com","bouncex.com","bouncex.net","bouncybowl.info","bouncycircle.biz","bouncyflame.com","bouncykayak.com","bouncymango.com","bouncyridge.com","bowlingpish.com","bp01.net","bpmonline.com","bqstreamer.com","brambleworks.xyz","branch.io","branchdrizzle.me","branchflame.com","branchorchid.mobi","branchwind.org","brand-display.com","brandlock.io","brandreachsys.com","brat-online.ro","bravecoral.com","bravefork.com","bravejersey.mobi","brcdn.com","breakaha.com","brealtime.com","breezybamboo.com","breezyfoam.pro","breezyiron.biz","breezyiron.mobi","breezyiron.org","breezyrabbit.com","breezyspoon.com","bricks-co.com","bridged.media","bridgetrack.com","bridgevine.com","brightborder.me","brightborder.org","brightcoral.biz","brightcoral.pro","brightfunnel.com","brilig.com","brilliantcollector.com","bringmethehats.com","briskeagle.io","briskpelican.io","britepool.com","broadstreet.ai","broadstreetads.com","brochureclear.com","bronto.com","brooklotus.com","browsekeeper.com","browser-intake-datadoghq.eu","browser-statistik.de","browser-update.org","brrindeed.com","brwsrfrm.com","bstn-14-ma.com","btbuckets.com","btldr.net","btloader.com","btmessage.com","btncdn.com","btrll.com","btserve.com","bttn.io","bttrack.com","btttag.com","bubblestat.com","bubblygalaxy.com","bubblygrain.biz","bubblyharbor.com","bubblynest.biz","bubblynest.info","bubblynest.mobi","bubblyrabbit.pro","bubblywater.biz","bucketsofbanners.com","buddyhold.com","budurl.com","buffalospruce.com","buffaloviolet.com","bugherd.com","bugpuk.ru","bugsnag.com","buleor.com","bullseye.backbeatmedia.com","bullwhip.cloud","bumq.com","bunchbox.co","burjam.com","burpee.xyz","burstbeacon.com","burstnet.com","burt.io","businesscare.com","businessclick.com","butcornyyet.com","buxflow.com","buyflood.com","buyorselltnhomes.com","buysellads.com","buysellads.net","buyt.in","buzzadexchange.com","buzzadnetwork.com","buzzcity.net","buzzdeck.com","buzzingnippy.com","buzzonclick.com","buzzoola.com","buzzparadise.com","bwinpartypartners.com","bx-cloud.com","bxtag.com","bydata.com","bydst.com","byspot.com","bytemgdd.com","bytes.media","c-o-u-n-t.com","c-stat.eu","c.hit.ua","c1exchange.com","c212.net","c3metrics.com","c3tag.com","c4tracking01.com","cactusglobal.io","cactusmedia.com","cadreon.com","cadsuta.net","cafirebreather.com","call-tracking.co.uk","callisto.fm","callmeasurement.com","callrail.com","callreports.com","calltouch.ru","calltrackingmetrics.com","calltracks.com","calmcactus.pro","calmjacket.com","cambaddies.com","camelwaterfall.com","camghosts.com","camonster.com","campaigncog.com","campaignlook.com","campaignmonitor.com","canddi.com","canlytics.com","canopylabs.com","capablebranch.com","capablefinch.com","capablekettle.com","capablepotato.com","capablescarf.me","capacitygrid.com","captify.co.uk","captivate.ai","capturehighered.net","capturemedia.network","capturly.com","carambo.la","caramel.press","carbonads.com","carbonads.net","carbonatix.com","carefulbasket.com","carefulcoffee.info","carefulcoffee.org","carefulorchid.com","carefulpearl.com","carefultiger.com","carefulwater.com","caringalloy.com","caringcoyote.com","caringdonut.com","caringfinch.com","caringhill.biz","caringhill.info","caringhill.org","caringhill.pro","caringmango.pro","caringmink.com","caringyarn.pro","caroda.io","cartstack.com","casalemedia.com","cash4members.com","cashburners.com","cashcharming.com","cashcount.com","casualcitrus.biz","casualviolet.com","casualyarn.com","cavemoss.me","cbdatatracker.com","cbtrk.net","cccpmo.com","ccgateway.net","ccscserver.com","cdjbf8trk.com","cdn-net.com","cdn-vitals.com","cdn.ftwpcn.com","cdn.iople.com","cdn.jandaqwe.com","cdn.jkpes.com","cdn.ktbch.cloud","cdn.mcnn.pl","cdn.nuqwe.com","cdn.rgrd.xyz","cdn.sy-d.io","cdn.viowrel.com","cdn.wwfx.xyz","cdn.xbcpcn.com","cdnaffs.com","cdnhst.xyz","cdnlibjs.com","cdnlogs.org","cdnmaster.com","cdnondemand.org","cdnopw.com","cdnreference.com","cdnwidget.com","cedexis.com","celebros-analytics.com","celebrus.com","center.io","certainacorn.com","certainbagel.com","certainband.com","certaincactus.com","certainchair.com","certainpapaya.pro","certainradish.com","certainwing.com","cetrk.com","cfmediaview.com","cftrack.com","chalkstudio.quest","changedadroitharassment.com","charmedoyster.com","charmedwater.com","charmingarea.com","charmingkite.com","charminglotus.com","charmingtiger.me","chartaca.com","chartbeat.com","chartbeat.net","checkreferrer.io","checkstat.nl","cheerfulanimal.com","cheerfulbubble.org","cheerfulcanoe.com","cheerfulridge.com","cheetahmoss.info","chibi.sh","chitika.com","christiantop1000.com","cibleclick.com","cinarra.com","cinchwrap.com","cintnetworks.com","ciqtracking.com","citrusad.com","city-ads.de","cityadstrack.com","cityrobotflower.com","ck-cdn.com","ck123.io","ck4hkyq3myt6.com","ckies.net","cl0udh0st1ng.com","cland.fyi","clarity.ms","claritytag.com","clarium.io","clarivoy.com","clash-media.com","classicfern.com","classicraven.com","classictoast.com","claydar.com","clcksrv.com","clcktrax.com","cleafs.com","clean-1-clean.club","cleankettle.com","clearbit.com","clearbitjs.com","clearbitscripts.com","cleargarden.me","clearparcel.info","clearparcel.pro","clearrobin.com","cleverads.vn","cleverbasin.com","cleverdonut.biz","clevernt.com","clevi.com","click-url.com","click360.io","clickable.com","clickable.net","clickad.pl","clickadilla.com","clickadu.com","clickadu.io","clickaider.com","clickalyzer.com","clickbet88.com","clickbooth.com","clickboothlnk.com","clickbrainiacs.com","clickcease.com","clickcertain.com","clickclick.net","clickdaly.com","clickdensity.com","clickening.com","clickferret.com","clickfilter.co","clickfuse.com","clickguard.com","clickguardian.co.uk","clickinc.com","clickintext.net","clickmagick.com","clickmanage.com","clickmeter.com","clickmon.co.kr","clickonometrics.pl","clickoutcare.io","clickpathmedia.com","clickpoint.com","clickprotector.com","clickreport.com","clicksagent.com","clicksen.se","clicksentry.nl","clickshift.com","clicksor.com","clicktale.net","clickthruserver.com","clicktracks.com","clicktripz.com","clickx.io","clickxchange.com","clickzs.com","clickzzs.nl","clientgear.com","clipcentric.com","cliquelead.com","clixco.in","clixgalore.com","clixpy.com","clixtrac.com","clkmg.com","clkrev.com","clksite.com","clothfarm.com","cloud-exploration.com","cloud-iq.com","cloudiq.com","cloudtracer101.com","cloudwp.io","cloudyagate.com","cloudybakery.com","cloudybamboo.com","cloudybarn.com","cloudylemon.pro","cloudylinen.biz","clrstm.com","clrt.ai","cluep.com","cmcore.com","cmmeglobal.com","cmptch.com","cnna.io","cnt1.net","cntxtfl.com","cnwebperformance.biz","cnxweb.com","cnzz.com","coastspark.pro","cobaltgroup.com","codata.ru","codegown.care","cogmatch.net","cognativex.com","cognitivematch.com","cognitivlabs.com","cogocast.net","coguan.com","cohesionapps.com","coinads.online","coinmedia.co","coinprediction.ai","cointraffic.io","coinzilla.io","coll2onf.com","collarity.com","collecting.click","collserve.com","colorfulalmond.com","colorfulbonsai.com","colorfulcandle.info","colorfulsunset.com","colossusssp.com","cometaster.com","cometbamboo.com","comicad.net","commander1.com","commissionfactory.com.au","commissionmonster.com","company-target.com","compteur.cc","compteur.fr","comscore.com","concretehawk.com","conductrics.com","conductrics.net","conduze.com","conevastly.com","confiant-integrations.net","confidence.dev","confirmational.com","connectad.io","connectif.cloud","connexity.net","connext-fd-gnbrate4fjhjb3f7.z01.azurefd.net","connextra.com","consumable.com","contactmonkey.com","contaxe.com","content-cooperation.com","content-square.net","contentinsights.com","contentiq.com","contentspread.net","contentsquare.net","contextads.live","contextuads.com","contextweb.com","continue.com","convead.io","convergetrack.com","conversionfly.com","conversionlogic.net","conversionly.com","conversionruler.com","convertagain.net","convertcart.com","convertexperiments.com","convertglobal.com","convertlink.com","convertro.com","convrse.media","cookieless.tech","cookpad-ads.com","cooladata.com","coolaspen.me","coolaspen.tech","coolbanjo.com","coolbonsai.com","coolerads.com","coolgarden.mobi","coolgarden.pro","coolretargeting.com","coolsphere.biz","cootlogix.com","copperegg.com","coralogix.com","coralrainbow.biz","core-cen-54.com","coreads.net","coremetrics.com","coremotives.com","cosmosmountain.com","cost1action.com","cougarblossom.com","cougarwind.info","coull.com","count.ly","countby.com","counter.dev","counter.gd","counter247.live","counterapi.dev","counterbot.com","countercentral.com","countergeo.com","counterland.com","counters4u.com","countersforlife.com","countertracker.com","counting4free.com","countomat.com","countz.com","coyoteshell.com","cpaclickz.com","cpagrip.com","cpalead.com","cpays.com","cpcmanager.com","cpfclassifieds.com","cpmleader.com","cpmstar.com","cpx-research.com","cpx.to","cpxinteractive.com","cqcounter.com","cr-relay.com","craftkeys.com","crakmedia.com","craktraffic.com","cramminion.com","crashlytics.com","crazyclickstats.com","crazyegg.com","crazyrocket.io","creatopy.net","creekwillow.com","cricketlilac.com","cricketridge.me","cricketrock.com","crispads.com","criteo.com","criteo.net","crmmetrixwris.com","croea.com","crossengage.io","crosspixel.net","crosswalkmail.com","crowdscience.com","crsspxl.com","crtx.info","crwdcntrl.net","crxcr1.com","cryptocoinsad.com","cryptoecom.care","cryptotrials.care","crystalgrass.com","csdata1.com","ctrhub.com","ctxcollect.com","ctxtfl.com","cuberoot.co","cuelinks.com","curalate.com","curiousbirch.mobi","curiouscanvas.info","curiousjeans.com","curiouskayak.com","currentlyobsessed.me","customads.co","customer.io","customerconversio.com","customerlabs.co","cutletyet.com","cux.io","cvlb.dev","cvtr.io","cxense.com","cya2.net","cybba.solutions","cyberanalytics.nl","cybmas.com","cyclonebamboo.com","czx5eyk0exbhwp43ya.biz","d-1.co","d41.co","da29e6b8-f018-490f-b25f-39a887fc95e7.xyz","dable.io","dacounter.com","dadalytics.it","daffodilacorn.com","daffodilalder.com","daffodilfrost.mobi","daffodilrock.mobi","daintilyrare.com","danbo.org","dapper.net","dapxl.com","dashboard.io","data-dynamic.net","data.u.software","databrain.com","databreakers.com","datacaciques.com","datacoral.com","datacoral.io","datacygnal.io","datadoghq-browser-agent.com","datadoghq.eu","datadsk.com","datafa.st","datafeedfile.com","datafront.co","datam.com","datamilk.app","datamind.ru","dataperforma.com","datapulse.app","dataroid.com","datas3ntinel.com","datastat.me","datasteam.io","dataunlocker.com","datawrkz.com","dataxpand.com","datazoom.io","dating-service.net","datinggold.com","datvantage.com","dawnaspen.biz","dawnsunset.me","dawnsunset.org","dawnwaterfall.biz","dawnwaterfall.mobi","dazzlingalmond.biz","dazzlingbass.com","dazzlingbonnet.biz","db-ip.com","dblks.net","dc-storm.com","dclsrv.com","dcmn.com","ddlnk.net","ddm.io","deadlinefunnel.com","decdna.net","decibelinsight.net","decideinteractive.com","decknetwork.net","dedicatednetworks.com","deep-content.io","deep.bi","deepattention.com","deepchannel.com","deepintent.com","deerstorm.com","deertulip.com","dejavu.mlapps.com","demandbase.com","demandscience.com","demdex.net","departapp.com","deployfondly.com","deqwas.net","derbysoftsec.com","desipearl.com","dev2pub.com","devatics.com","devatics.io","developermedia.com","device9.com","deviceinf.com","dgmaxinteractive.com","di-capt.com","dialogtech.com","dianomi.com","did-it.com","didit.com","didna.io","diffusion-tracker.com","digi-ping.com","digianalytics.fr","digipathmedia.com","digitaladvertisingalliance.org","digitalaudience.io","digitaloptout.com","digitalpush.org","digitaltarget.ru","digitalthrottle.com","digitru.st","dignow.org","dimestore.com","dimml.io","directaclick.com","directavenue.tech","directorym.com","discover-path.com","discovertrail.net","disneyadvertising.com","dispatchunique.com","displaymarketplace.com","displayvertising.com","disqusads.com","distiltag.com","districtm.ca","districtm.io","dkotrack.com","dlxpix.net","dm-event.net","dmanalytics1.com","dmclick.cn","dmepyodjotcuks.com","dmndfrcstng.com","dmpcounter.com","dmpprof.com","dmpxs.com","dmtracker.com","dmxleo.com","dnsdelegation.io","doceree.com","dochase.com","doclix.com","dojomojo.com","dojomojo.ninja","domainadvertising.com","domdex.com","domdog.io","dominocounter.net","domodomain.com","domself.de","donreach.com","dotaki.com","dotomi.com","doubleclick-cn.net","doubleclick.com","doubleclick.net","doublepimp.com","doublestat.info","doubleverify.com","doveridge.biz","dpbolvw.net","dps-reach.com","dragonflybirch.pro","dragonflypond.biz","dratexalt.com","dreamaquarium.com","dreamdata.cloud","driv-analytics.com","drizzleplanet.com","dropkickmedia.com","dsail-tech.com","dsmmadvantage.com","dsmstats.com","dsparking.com","dsply.com","dspx.tv","dsspn.com","dstillery.com","dt00.net","dt07.net","dtasrvr.com","dtc-v6t.com","dti-ranker.com","dttrk.com","dtxngr.com","dubcdn.com","durationmedia.net","dvnfo.com","dwin1.com","dwin2.com","dynad.net","dynatrace-managed.com","dyntrk.com","e-ads.com","e-contenta.com","e-generator.com","e-pagerank.net","e-planning.net","e-referrer.com","e-viral.com","e-webtrack.net","e1e.io","ea6c0ac4.xyz","eacla.com","eadsrv.com","eagerangle.com","eagerbrass.com","eagercandy.com","eagercarrot.com","eagerdish.org","eagle-insight.com","eagleblossom.com","eaglequartz.pro","easy-ads.com","easy-hit-counter.com","easy-hit-counters.com","easyadsapp.com","easycounter.com","easyhitcounters.com","easyhits4u.com","easyinline.com","easyresearch.se","easystone.pro","eazydata.io","ebayclassifiedsgroup.com","ebayobjects.com.au","eboundservices.com","ebtrk1.com","ebuzzing.com","ec-track.com","eclick.vn","ecn-ldr.de","ecommstats.com","ecustomeropinions.com","ed-sys.net","edge-kit.io","edgeadx.net","ediemidnightzombies.com","edigitalsurvey.com","ednplus.com","eekcelebrate.com","efficientbelt.biz","efficientbelt.pro","efficientbook.biz","efficientdenim.com","efficientkiwi.com","efficientlilac.com","efficientsugar.com","efreecode.com","egadvertising.com","egamingonline.com","egamiplatform.tv","eggplant.cloud","egoi.site","ekmpinpoint.co.uk","ekmpinpoint.com","ela-3-tnk.com","elastx.net","elegantbass.biz","elegantcone.com","elitics.com","eluxer.net","email-match.com","ematicsolutions.com","embeddedanalytics.com","emediatrack.com","emjcd.com","emltrk.com","enecto.com","engageclick.com","engagemaster.com","engagetosell.com","engagio.com","engine212.com","engine64.com","enhencer.com","enquisite.com","ensighten.com","entail-insights.com","enterombacerick.com","enthusiastgaming.net","entravision.com","entrecard.s3.amazonaws.com","eolcdn.com","ep4p.com","eperfectdata.com","epilot.com","epitrack.com","eproof.com","eps-analyzer.de","epsilondelta.co","eqads.com","eqy.link","ereportz.com","erionoxcintene.com","ero-advertising.com","eroterest.net","escalated.io","esearchvision.com","eskimi.com","esm1.net","esomniture.com","esputnik.com","essayads.com","essaycoupons.com","estara.com","estat.com","estrack.net","et-code.ru","etahub.com","ethereumads.com","ethicalads.io","ethn.io","ethnio.com","ethyca.com","etology.com","etop.ro","etp-prod.com","etracker.com","etrigue.com","etyper.com","eu-1-id5-sync.com","eu-survey.com","eulerian.net","euleriancdn.net","eum-appdynamics.com","europagerank.com","europuls.eu","europuls.net","euros4click.de","eval.privateapi.click","everestjs.net","everesttech.net","evergage.com","evergreenwood.info","evisitanalyst.com","evolvemediallc.com","evolvenation.com","evorra.net","evyy.net","ew3.io","ewebanalytics.com","exactag.com","exactdrive.com","excellentankle.com","excellentbadge.pro","excellentbrass.com","excellentrobin.com","excellentwave.me","exceptlone.com","exchange4media.com","excited.me","excitedazalea.com","exclusiveclicks.com","exelator.com","exfdg.com","exitbee.com","exitexplosion.com","exitmonitor.com","exmarketplace.com","exoclick.com","exorigos.com","exosrv.com","experianmarketingservices.digital","experianmatch.info","expertcaterers.com","explore-123.com","exponential.com","exposebox.com","extole.com","extrawatch.com","extreme-dm.com","extreme-ip-lookup.com","eyein.com","eyeota.net","eyepowers.com","eyeviewads.com","eyewonder.com","ezec.co.uk","ezstat.ru","ezytrack.com","f27tltnd.de","f92j5.com","fabdolls.com","fableport.quest","fabricww.com","fabulousbreeze.com","fabulousbridge.com","fabulouscandle.com","fabulouscitrus.biz","fabulousclover.com","fabulouskoala.com","fairacorn.pro","fairalley.biz","fairdatacenter.de","fairpatch.com","fairpiano.com","faktor.io","falconcave.com","falcopartners.com","fam-ad.com","famousazalea.com","famousrabbit.com","fancyaster.mobi","fancyotter.info","fancyotter.me","fandommetrics.com","fanplayr.com","fapcat.com","faspox.com","fast-redirecting.com","fast-thinking.co.uk","fast2earn.com","fastanalytic.com","fastclick.net","fastemu.co","fastfinch.co","fastgull.io","fastly-analytics.com","fastly-insights.com","fasttiger.io","fathomseo.com","fcs.ovh","fdgcore.com","feathr.co","feature.fm","featuregates.org","feedcat.net","feedjit.com","feedperfect.com","fernheath.me","fernthunder.com","fernzenith.com","festiveglove.pro","festivehorse.com","ffbbbdc6d3c353211fe2ba39c9f744cd.com","ffe390afd658c19dcbf707e0597b846d.de","fhvfd.com","figpii.com","fiksu.com","filitrac.com","fimserve.com","finalid.com","finalyticsdata.com","find-ip-address.org","finebucket.info","finecereal.com","finecomet.biz","finelotus.com","finerecord.mobi","finerecord.org","fireflyengagement.com","fireworkadservices.com","fireworkanalytics.com","firstimpression.io","firstlightera.com","firstpromoter.com","fisari.com","fixionmedia.com","flagcounter.com","flaghit.com","flairadscpc.com","flameshell.com","flash-counter.com","flashb.id","flaviar.com","flaxalder.com","flaxstar.mobi","flaxstar.pro","flcounter.com","flexlinkspro.com","flixfacts.co.uk","flixsyndication.net","flockrocket.io","flocktory.com","floors.dev","flower-ads.com","floxis.tech","fluencymedia.com","fluidsurveys.com","flurry.com","flx1.com","flx2.pnl.agency","flxpxl.com","flyersquare.com","flyingpt.com","flymyads.com","fml-x.com","fn-pz.com","fndrsp.net","followercounter.com","footprintdns.com","footprintlive.com","forbroken.com","force24.co.uk","foremedia.net","forensics1000.com","foreseeresults.com","forexprostools.com","forkcdn.com","formafore.com","formalytics.dev","formalyzer.com","formisimo.com","forter.com","fouanalytics.com","foundry42.com","fourtimessmelly.com","fout.jp","fpapi.io","fpaudience.com","fpcdn.io","fpctraffic2.com","fpjs.io","fprnt.com","fptls.com","fptls2.com","fptls3.com","fptls4.com","fqsecure.com","fran.pro","fraud0.com","fraudjs.io","free-counter.co.uk","free-counter.com","free-counters.co.uk","free-hit-counters.net","free-website-statistics.com","freebloghitcounter.com","freecountercode.com","freecounterstat.com","freedomadnetwork.com","freegeoip.app","freegeoip.net","freehitscounter.org","freelogs.com","freerotator.com","freesitemapgenerator.com","freestats.com","freetrafficsystem.com","freeusersonline.com","freevisitorcounters.com","freeweblogger.com","freshcoffee.info","freshcoffee.pro","freshcounter.com","freshmarketer.com","freshplum.com","freshporch.info","freshrelevance.com","friendbuy.com","friendlydenim.com","friendlyduck.com","frodx.com","froomle.com","frostplant.me","fruitflan.com","fruitkings.com","fs-loader.com","fsd2.digital","fservr.com","fsrv.io","fstats.xyz","fstrk.net","ftbpro.com","ftlaunchpad.ai","ftz.io","fueldeck.com","fuelx.com","fugetech.com","fullcircleinsights.com","fullstory.com","funneld.com","funnelserv.systems","funnelytics.io","funnyangle.info","funnyangle.pro","funnycocoa.biz","funnycocoa.info","funstage.com","fusestats.com","fusionads.net","fuziontech.net","fw-cdn.com","fwpixel.com","fyreball.com","fzlnk.com","g10102301085.co","g10300385420.co","g10498469755.co","g11686975765.co","g1188506010.co","g11885060100.co","g12083144435.co","g12281228770.co","g1386590346.co","g1584674682.co","g1584674683.co","g1584674684.co","g1782759015.co","g1782759016.co","g1980843350.co","g2575096355.co","g2insights-fd-a0gpgwa4fycxd9d4.z01.azurefd.net","g594253006.co","g792337340.co","g792337341.co","g792337342.co","g792337343.co","g8715710740.co","g8913795075.co","g9111879410.co","g9508048080.co","g9706132415.co","g990421675.co","g9904216750.co","g990421676.co","ga-analytics.com","gaconnector.com","gahfinallytame.com","gaij.app","gainmoneyfast.com","gambling-affiliation.com","game-clicks.com","gameanalytics.com","gammachug.com","gatorleads.co.uk","gaug.es","gayadnetwork.com","gbotvisit.com","gbqofs.com","gc.zgo.at","gcprivacy.com","geckomaple.com","geezduh.com","geezlazily.com","geezyet.com","geistm.com","gemius.pl","genieesspv.jp","geniuslinkcdn.com","gentlecork.com","geo-targetly.com","geobytes.com","geoedge.be","geoip-db.com","geoiplookup.io","geolid.com","geoplugin.net","georiot.com","geotargetly-1a441.appspot.com","geotargetly.co","geozo.com","germaniavid.com","get-trust-vpn.info","getaawp.com","getambassador.com","getbackstory.com","getblue.io","getblueshift.com","getclicky.com","getconversion.net","getdeviceinf.com","getdrip.com","getfreebl.com","getinsights.io","getjan.io","getlasso.co","getrockerbox.com","getsmartcontent.com","getsmartlook.com","getsquirrel.co","getstat.net","getstatistics.se","getstats.org","getviously.com","getwarmly.com","gez.io","giddyuptrk.com","giftedbamboo.com","giftedbasin.info","giftedbuffet.info","gifteddonut.com","giftedflax.info","giftedflax.mobi","giftedflax.org","giftedlemon.com","gigcount.com","gim.co.il","girls.xyz","gitads.dev","gladeriver.pro","gladlythattoady.com","glamipixel.com","glassboxcdn.com","glassboxdigital.io","glbtracker.com","glimr.io","glintboard.help","glitterpumps.com","globalsiteanalytics.com","globalsun.io","globalwebindex.net","globase.com","globel.co.uk","globetrackr.com","glookup.info","gloriousacorn.com","gloriousalder.com","gloriousberry.info","gloriousberry.pro","gloriouscarpet.com","gloriousdenim.pro","glove.fit","glowinghoney.mobi","glowingstream.com","gmads.net","gnpge.com","go-mpulse.net","go2affise.com","goadserver.com","goadservices.com","goatcounter.com","goclicknext.com","godhat.com","godiciardstia.com","goingup.com","gojsmanager.com","goldharbor.biz","goldplain.pro","goldstats.com","goneviral.com","goodcello.com","goodcontentservice.top","goodcounter.org","goodmeasure.io","google-analytics.com","googleads-cn.com","googleadservices-cn.com","googleadservices.com","googleadsserving.cn","googleoptimize.com","googlerank.info","googlesyndication.com","googletagmanager.com","googletagservices.com","googlevads-cn.com","gooo.al","gopjn.com","goqon.com","goshupward.com","gostats.com","gostats.org","gosupersonic.ai","gotoda.co","gourmetads.com","govisibl.io","govmetric.com","gplinks.in","grabo.bg","gracefulbucket.com","gracefulfield.com","gracefulmeadow.biz","gracefulmouse.com","gracefulpony.info","graciamediaweb.com","grafpedia.com","grandband.biz","grandband.pro","grandbook.pro","granify.com","grapeshot.co.uk","grapheffect.com","grassmoss.com","grassviolet.com","gratefulcrane.pro","gratefuldawn.com","gratefulfinch.com","gratefulhill.biz","gratefulmeadow.info","gravity4.com","greatboard.info","greatchime.mobi","greatkitten.biz","greedseed.world","greencolumnhealth.com","gresrv.com","greystripe.com","gripdownload.co","grmtech.net","groovinads.com","group-ib.ru","growth-channel.net","growthrx.in","grv.media","grvmedia.com","gscontxt.net","gsecondscreen.com","gsght.com","gsimedia.net","gsitrix.com","gsspat.jp","gssprt.jp","gtcslt-di2.com","gtopstats.com","guanoo.net","guitaralliance.com","gumgum.com","gumyfui.com","gururevenue.com","gvisit.com","gw-dv.vip","gwmtracking.com","hadronid.net","halldata.com","haloscan.com","handybottle.com","handykayak.com","handyonion.com","handysphere.info","happierleads.com","happydonut.org","harmfulnow.com","harrenmedianetwork.com","harvesttraffic.com","havasedge.com","haveamint.com","havetohave.com","hbiq.net","hbwrapper.com","hdmtools.com","headbidder.net","headerbidding.ai","headerlift.com","healthroundprince.com","healthtrader.com","healthylark.biz","healthylark.info","heap-api.com","heap.io","heapanalytics.com","heatherocean.info","heatmap.com","heatmap.it","hellosherpa.com","helpfulavenue.com","helpfulbrass.com","helpfulbrush.com","helpfulgate.com","helpfulmaple.com","helpfulspring.com","hencebright.com","hencefiner.com","hentaicounter.com","herbgreencolumn.com","herbstarsbuilding.com","heronbranch.biz","heronsunset.com","hexagon-analytics.com","heylink.com","heystaks.com","hf5rbejvpwds.com","hiconversion.com","hif.to","higherengine.com","highlight.io","highlight.run","highmetrics.com","hightouch-events.com","hillspace.pro","hira-meki.jp","hirsung.de","histais.com","histats.com","hit-360.com","hit-counter.info","hit-parade.com","hit2map.com","hitbox.com","hitcounterstats.com","hitmatic.com","hits2u.com","hitslink.com","hitslog.com","hitsniffer.com","hitsprocessor.com","hitstatus.com","hitsteps.com","hittail.com","hittracker.com","hitwake.com","hitwebcounter.com","hlstatus.com","hmphpointed.com","hmstats.com","hockeystack.com","holdonstranger.com","horse-racing-affiliate-program.co.uk","horsedrizzle.me","horzrb.com","hospitality-optimizer.com","host-tracker.com","hostip.info","hot-mob.com","hotelscombined.com.au","hotjar.com","hotjar.io","hotlog.ru","howphooey.com","hprofits.com","hs-analytics.net","hsadspixel.net","hscta.net","hsleadflows.net","htlbid.com","html-load.cc","htplayground.com","httpool.com","hubdigitalads.com","hubvisor.io","hueadsxml.com","hum.works","humanclick.com","humanpresence.app","hunt-leads.com","hurra.com","huzzahfor.com","hwpub.com","hxtrack.com","hybrid.ai","hyfntrak.com","hypehuddle.com","hypelab.com","hyperactivate.com","hyperbanner.net","hypercounter.com","hyperdx.io","hypestat.com","hyros.com","hzstats.com","i218435.net","iaudienc.com","ib-ibi.com","ibannerexchange.com","ibclick.stream","ibeat-analytics.com","ibillboard.com","ibpxl.com","ibpxl.net","ic-live.com","icg-in.com","icg-in.info","ickaside.com","iclive.com","iconmediapixel.com","iconnode.com","icorp.ro","icreate-campaign.com","icstats.nl","iculture.report","id-visitors.com","id-ward.com","id5-sync.com","identitymind.com","identitypxl.app","ideoclick.com","idevaffiliate.com","idio.co","idreammedia.com","idsequoia.ai","idtargeting.com","idx.lat","iesnare.com","ifactz.com","ifvox.com","igaming.biz","ilius.net","iljmp.com","ill-fatedodd.com","illumenix.com","ilogbox.com","imediaaudiences.com","imhd.io","imho.ru","immanalytics.com","imonomy.com","impact-ad.jp","impactcdn.com","impactify.io","impactradius-event.com","imponestvional.com","impresionesweb.com","impression.link","improvedigital.com","imrtrack.com","imrworldwide.com","imtwjwoasak.com","imzahrwl.xyz","inboxtag.com","incentivesnetwork.net","increaserev.com","increasingcustomers-tag.com","index.ru","indexstats.com","indextools.com","indexww.com","indianbannerexchange.com","indianlinkexchange.com","indicative.com","indicia.com","indieclick.com","individuad.net","indofad.com","indoleads.com","industrybrains.com","ineed2s.ro","ineedhits.com","inetstats.org","infectiousmedia.com","inferclick.com","infinigraph.com","infinite-ads.com","infinity-tracking.com","infinity-tracking.net","infinityads.com","infisecure.com","inflectionpointmedia.com","influads.com","infolinks.com","infopro-insight.com","infoprodata.com","informz.net","infostation.digital","ingage.tech","ingest-lr.com","inimbus.com.au","injectoften.com","inmobicdn.net","innerskinresearch.com","innertrends.com","innity.com","innovateads.com","innovid.com","inphonic.com","inpwrd.com","inside-graph.com","insideall.com","insightera.com","insightexpress.com","insightexpressai.com","insightgrit.com","insitemetrics.com","inskinad.com","inspectlet.com","instadia.net","instana.io","instant.page","instantbannercreator.com","instantfox.co","instapagemetrics.com","insteadempty.com","insteadjell.com","insticator.com","instore.biz","instreamvideo.ru","insurads.com","intake-lr.com","intelli-direct.com","intelligenceadx.com","intelligencefocus.com","intellimize.co","intellimizeio.com","intenthq.com","intentiq.com","interact-analytics.com","interactiveads.ai","interadv.net","interceptum.com","interclick.com","intergi.com","intermundomedia.com","interpolls.com","interstateanalytics.com","intervigil.com","interworksmedia.co.kr","intextual.net","intgr.net","intimlife.net","intopicmedia.com","intravert.co","inuvo.com","inuxu.co.in","investingchannel.com","invitemedia.com","invitereferrals.com","inviziads.com","invoc.us","invoca.net","invoca.solutions","involve.asia","io1g.net","iocnt.net","iotechnologies.com","iovation.com","ip-adress.com","ip-label.net","ip-tracker.org","ip2c.org","ip2location.com","ip2map.com","ip2phrase.com","ipaddresslabs.com","ipcatch.com","iper2.com","iperceptions.com","ipfind.com","ipfingerprint.com","ipgp.net","ipinfo.info","ipinfodb.com","ipinyou.com.cn","iplist.cc","iplocationtools.com","ipmeta.io","ipnoid.com","ipredictive.com","ipro.com","iproanalytics.com","ipromote.com","iprotrk.com","iptrack.io","ipv6monitoring.eu","iqdata.ai","iqfp1.com","iqm.com","ironbeast.io","ironrainstorm.me","irs01.com","islandglade.biz","ist-track.com","istrack.com","ithinkthereforeiam.net","itrac.it","itracker360.com","itrackerpro.com","itracmediav4.com","itsstats.wp1.site","ivcbrasil.org.br","ivwbox.de","iwebtrack.com","ixiaa.com","iyfbodn.com","iyfnzgb.com","izatcloud.net","izea.com","izearanks.com","izooto.com","jads.co","jango.com","jcpclick.com","jdoqocy.com","jewishadgroup.com","jewishcontentnetwork.com","jirafe.com","jivox.com","jixie.io","joingroovy.com","jollypine.biz","journera.com","journeymv.com","journity.com","joviallysafely.com","joyousbead.biz","joyouschalk.com","joyouscocoa.com","joyouszebra.info","js-delivr.com","js.clickrank.ai","jstracker.com","jubbie.de","jubna.com","juicyads.me","jumplead.com","jumptap.com","juniperway.xyz","justpremium.com","justuno.com","jwmstats.com","jzkdrpijw30voy0.club","k-analytix.com","kameleoon.com","kameleoon.eu","kaminari.click","kampyle.com","kanoodle.com","kantartns.lt","kaprila.com","kargo.com","kaxsdc.com","keenalto.com","keenlamp.com","keennight.com","keenriver.me","keenyarn.com","keyade.com","keymetric.net","keytiles.com","keywee.co","keywordmax.com","keywordstrategy.org","kickfire.com","kieden.com","kilometrix.de","kiosked.com","kissmetrics.com","kissmetrics.io","kit22.com","kitbit.net","kiwihk.net","klakus.com","klarinsights.net","kleekr.com","klert.com","klldabck.com","km-sea.net","kmtx.io","knorex.com","knotch-cdn.com","knowledgevine.net","koalaaspen.com","koaladesert.me","koalaglade.com","koddi.com","koji-analytics.com","kokos.click","komoona.com","komtrack.com","kopsil.com","krushmedia.com","krxd.net","kspotson.de","ksyrium0014.com","kueezrtb.com","kurzycz.care","kvsadman.com","l2.io","ladsp.com","laim.tv","lakeacorn.mobi","lakeacorn.pro","lakemoss.info","landingpg.com","lanistaconcepts.com","larklilac.com","larkocean.com","larkthunder.me","lasagneandands.com","lasso.link","launchbit.com","lavenderzenith.com","lcwfab1.com","lcwfab2.com","lcwfab3.com","lcwfabt1.com","lcwfabt2.com","lcwfabt3.com","ldgnrtn.com","ldnlyap.com","lead-123.com","leadberry.com","leadbi.com","leadboxer.com","leadchampion.com","leaddyno.com","leadelephant.com","leadfeeder.com","leadforce1.com","leadforensics.com","leadhit.io","leadid.com","leadin.com","leadinfo.eu","leadinfo.net","leadintel.io","leadintelligence.co.uk","leadlab.click","leadmanagerfx.com","leadpipe.com","leadsius.com","leadsleap.com","leadsmonitor.io","leadspace.com","leadsrx.com","leadsy.ai","leafmedia.io","leanplum.com","legolas-media.com","lemnisk.co","lemonadds.com","lemonpi.io","leopardmoss.com","letterboxtrail.com","levexis.com","lexity.com","lfeeder.com","lfov.net","lfstmedia.com","lgrckt-in.com","lgsmartad.com","lhkmedia.in","liadm.com","libelintent.com","liftdna.com","ligatus.com","lijit.com","linenstitch.online","linezing.com","linkbuddies.com","linkconnector.com","linkexchange.com","linkexchangers.net","linkgrand.com","linkifier.com","linkpulse.com","linkreferral.com","links2revenue.com","linkslot.ru","linksnappy.com","linkstorm.net","linksynergy.com","linkwash.de","linkworth.com","linkxchanger.com","liqwid.net","listenlayer.com","litix.io","liveadexchanger.com","liveadoptimizer.com","liveburst.com","livelyalmond.com","livelycanoe.com","livelydonut.biz","livesegmentservice.com","livesession.io","livesmarter.com","livestat.com","livetrafficfeed.com","liveuniversenetwork.com","liveyield.com","llanalytics.com","lloogg.com","lltrck.com","lmepbq.com","lngtd.com","loadwave.io","loc.kr","localytics.com","lockerdome.com","lockview.cn","locotrack.net","loftilywhup.com","log.dance","logaholic.com","logbor.com","logcounter.com","logdy.com","logentries.com","loggerx.com","loggly.com","logicanalytics.io","logicsfort.com","loginfra.com","logmatic.io","lognormal.net","logr-ingest.com","logrocket.com","logrocket.io","logstracker.com","logtail.com","logz.io","lookery.com","looksmart.com","loomi-prod.xyz","loopa.net.au","loopaautomate.com","loopcybersec.com","loopfuse.net","lopley.com","lordoftheentertainingostriches.com","lordofthesuperfrogs.com","losstrack.com","love-banner.com","lovingflag.com","lovingmelon.biz","lovingmetal.com","lovingplant.biz","lovingwave.biz","lp4.io","lporirxe.com","lr-in-prod.com","lr-in.com","lr-ingest.com","lr-ingest.io","lr-intake.com","lrkt-in.com","lsdm.co","lsfinteractive.com","lucidel.com","lucidmedia.com","luckycactus.pro","luckyorange.com","luckyorange.net","luigisbox.tech","lumatag.co.uk","luminate.com","lunaform.site","lwadm.com","lxtrack.com","lyfnh.io","lyngro.com","lypn.com","lypn.net","lytics.io","lytiks.com","lzjl.com","m-pathy.com","m-t.io","m0mentum.net","m2.ai","m2z7r9k4p1.com","m32.media","m365log.com","m6r.eu","mabipa.com","madcpms.com","madkudu.com","magetic.com","maggieeatstheangel.com","magicalanswer.com","magicalcarrot.com","magicalcocoa.com","magicalfern.info","magicalrecord.info","magicalsail.com","magicpixel.io","magiq.com","magnetisemedia.com","magnetmail1.net","magnify360.com","magsrv.com","mahimeta.com","mail-spinner.com","mailstat.us","mangoads.net","mantabreeze.biz","mantavalley.me","mantisadnetwork.com","mapixl.com","maplecoral.com","maploco.com","mapmyuser.com","marblemoss.info","marfeel.com","marigoldgarden.biz","marinsm.com","markadver.com","markethealth.com","marketingcloudfx.com","marketizator.com","marketleverage.com","marketperf.com","marketshot.com","marketshot.fr","marlowdocs.website","marmotwillow.me","marmotwillow.org","marmotwind.com","maropost.com","marsads.com","marvelmetrix.com","masterstats.com","masterworks.digital","match2one.net","matheranalytics.com","mathilde-ads.com","mathtag.com","matomo.cloud","matomo3.org","matterlytics.com","maturequart.com","maxclientstatapi.com","maxepv.com","maxonclick.com","maxtracker.net","maxymiser.com","maxymiser.net","mb-tracking.com","mb4a.com","mbmgivexdvpajr.com","mbotvisit.com","mbsy.co","mbww.com","mcangelus.com","mcontigo.com","mdhv.io","mdstats.fr","mdstats.info","meanwhilelest.com","measure.ly","measureadv.com","measured.com","measuremap.com","measurementapi.com","mechanicallydrug.com","media-analytic.com","media.net","media01.eu","media6degrees.com","mediaarmor.com","mediaconvertly.com","mediacpm.pl","mediaffiliation.com","mediaforce.com","mediaforgews.com","mediafuse.com","mediagauge.com","mediaglacier.com","mediago.io","mediamathrdrt.com","mediametrics.ru","mediaplex.com","mediarithmics.com","mediatarget.com","mediatradecraft.com","mediavine.com","mediaweaver.jp","mediego.com","medleyads.com","medyanetads.com","meendocash.com","mega-stats.com","megpxs.com","mellow.tel","membrana.media","memecounter.com","memo.co","mercadoclics.com","mercent.com","merchant-center-analytics.goog","mercurymouth.com","merrilyoval.com","metarouter.io","meteorsolutions.com","metricode.com","metrics0.com","metricsdirect.com","metricswave.com","metrotogether.com","mezzobit.com","mfadsrvr.com","mgaru.dev","mgid.com","miadates.com","mialbj6.com","michiganrobotflower.com","microad.jp","microanalytics.io","midas-i.com","midas-network.com","mieru-ca.com","mightyraven.me","mildsleepily.com","millionsview.com","mindlytix.com","minewhat.com","minkatu.com","minstats.xyz","mirabelanalytics.com","mirabelsmarketingmanager.com","mistshell.biz","mitour.de","mitself.net","mixadvert.com","mixi.media","mixi.mn","mixpanel.com","mkt3261.com","mkt51.net","mkt6333.com","mkt941.com","mktoresp.com","ml-attr.com","ml-sys.xyz","ml314.com","mlclick.com","mlno6.com","mlytics.com","mm-api.agency","mm-uxrv.com","mm7.net","mmccint.com","mmismm.com","mnbvpo8trk.com","mno.link","mntzrlt.net","moartraffic.com","moatads.com","mobalyzer.net","mobday.com","mobee.xyz","mobildev.in","mobile-10.com","mobilefuse.com","mochibot.com","mockingfish.com","modestblock.com","modulooften.com","momently.com","mon-pagerank.com","monetano.com","monetate.net","monetixads.com","monetizer101.com","mongoosemetrics.com","monicaatron.com","monitis.com","monitus.net","monsido.com","monstat.com","monsy.com","mookie1.com","moosedrizzle.com","mooseflower.com","moosemist.com","mooseviolet.com","mooseway.com","mopinion.com","mosscore.xyz","mossnight.com","mothdesert.com","motionspots.com","motivatenurses.com","motrixi.com","motu-teamblue.services","mountainlashes.com","mountainmoon.me","mountainwillow.pro","mountainzenith.mobi","mouse3k.com","mouseflow.com","mousestats.com","mousestone.biz","mousetrace.com","movable-ink-397.com","movable-ink-6710.com","movad.net","mparticle.com","mpianalytics.com","mpio.io","mplat-ppcprotect.com","mplxtms.com","mpstat.us","mpstech.space","mrjaz.com","mrpdata.net","msecure108.com","msfunction.online","msgapp.com","msgfocus.com","msgtag.com","mstrlytcs.com","mt48.net","mtracking.com","mtrtb.com","multiview.com","murdoog.com","musiciandeals.com","musthird.com","mutinycdn.com","mutinyhq.io","mvilivestats.com","mvtracker.com","mxcdn.net","mxpnl.com","mxptint.net","mxradon.com","myaffiliateprogram.com","myaffiliates.com","myangular.life","mybloglog.com","myfastcounter.com","myfidevs.io","mynewcounter.com","mynsystems.com","myntelligence.com","myomnistar.com","mypagerank.net","myroitracking.com","myseostats.com","mysingleromance.com","mysitetraffic.net","mysocialpixel.com","mytictac.com","mytrack.pro","myusersonline.com","myvisitorcounter.com","myweb3id.io","mywebstats.com.au","mywebstats.org","n-analytics.io","n74s9.com","naayna.com","naitive.pl","naj.sk","nakedanalytics.net","namastedharma.com","nanigans.com","narrativ.com","natero.com","native-track.com","native.ai","nativeads.com","nativeone.pl","nativeroll.tv","nativery.com","nativespot.com","natpal.com","naturalloaf.pro","naturalotter.info","naturalotter.me","naturalstorm.info","naturaltoast.com","naturaltracking.com","navdmp.com","navigator.io","navilytics.com","naytev.com","ncaudienceexchange.com","ndg.io","neatbread.com","neatcosmos.com","neatpiano.com","neatstats.com","neatwheel.com","nedstatbasic.net","nejmqianyan.cn","nelioabtesting.com","neobux.com","neodatagroup.com","neoffic.com","neon.today","nero.live","net-filter.com","netapplications.com","netbiscuits.net","netclickstats.com","netcore.co.in","netcoresmartech.com","netflame.cc","netgraviton.net","netinsight.co.kr","netizen.co","netliker.com","netmining.com","netmng.com","netpub.media","netratings.com","netrefer.com","netseer.com","netshelter.net","netsolads.com","networkad.net","networkmanag.com","networld.hk","neudesicmediagroup.com","neverveto.com","newdosug.eu","newormedia.com","newrelic.com","newrrb.bid","newsadsppush.com","newsnet.in.ua","newstogram.com","newtueads.com","nexac.com","nexeps.com","nextclick.pl","nextoptim.com","nextstat.com","nexx360-static.io","nexx360.io","ngmco.net","niblewren.co","nicelyeven.com","nicequest.com","niftymaps.com","nigelmidnightrappers.com","nik.io","nimblebird.co","nimbleswan.io","ninjacat.io","nitmus.com","nitropay.com","nitroscripts.com","njih.net","nkdyzf.com","nmgassets.com","nmgplatform.com","nmo-ep.nl","nmrodam.com","nnmtools.com","nobleavenue.biz","nobleavenue.org","noblebench.biz","noblebench.org","nobleblouse.com","nobleglove.pro","nodals.io","noibu.com","noisilyinstantly.com","noowho.com","nopecaptivity.com","nordicresearch.com","nordpane.xyz","northbeam.io","northstartravelmedia.com","notifpush.com","notifyvisitors.com","notsy.io","nowinteract.com","nowrampepic.com","npario-inc.net","nprove.com","nr-data.net","nr7.us","nresystems.com","nrich.ai","ns1p.net","nsstatic.com","nsstatic.net","nster.net","nstracking.com","ntent.com","ntv.io","ntvk1.ru","nuggad.net","nullitics.com","nuloox.com","numative.com","numbers.md","numerino.cz","nuseek.com","nxakpj4ac8gkd53.info","nyltx.com","nytlog.com","o-s.io","o.socoms.net","o1ych4jb.com","o333o.com","oboxads.com","observer.marketing","observerapp.com","ocelot.studio","oclus.com","octavius.rocks","octomarket.com","odoscope.com","offerforge.com","offerforge.net","offermatica.com","offerserve.com","offerstrategy.com","ofgreencolumn.com","ogt.jp","ohayoo.io","ohmystats.com","ojrq.net","okanjo.com","okt.to","oktopost.com","ometria.com","omg10.com","omguk.com","omkt.co","omni-dex.io","omniconvert.com","omtrdc.net","onaudience.com","oncemidst.com","onclickads.net","ondu.ru","onedollarstats.com","onefeed.co.uk","onestat.com","onetag-sys.com","oniad.com","online-metrix.net","onlinepbx.ru","onlyalad.net","onscroll.com","onthe.io","oogala.com","oopt.fr","oos4l.com","op-mobile.opera.com","opbandit.com","openbook.net","opencello.me","openclick.com","openfpcdn.io","openhit.com","openlog.in","openstat.net","opentracker.net","openvelvet.pro","openvenue.com","openweb.bid","openx.net","opoxv.com","oppuz.com","oproi.com","opstag.com","opt-intelligence.com","optable.co","opti-digital.com","optiads.org","opticksprotection.com","optidigital.com","optify.net","optimix.asia","optimost.com","optimove.net","optinmonster.com","optistats.ovh","optnx.com","optorb.com","optoutadvertising.com","oracleinfinity.io","orangeclickmedia.com","oranges88.com","orbsrv.com","orcapia.com","organiccdn.io","orhdev.com","oribi.io","oriel.io","origami-web-visitors.com","osiaffiliate.com","ositracker.com","ospreymedialp.com","ostrichesica.com","otm-r.com","otoshiana.com","ottadvisors.com","otterdrizzle.com","ouchwhere.com","ournet-analytics.com","oursprivacy.com","outbid.io","outbrain.com","outbrainimg.com","outcomes.net","overstat.com","overtracking.com","overture.com","owltrack.com","owltulip.com","ownlocal.com","ownpage.fr","ox-bio.com","oxado.com","oxidy.com","oz70ba58w25c.com","p-advg.com","p-digital-server.com","p-td.com","p.raasnet.com","p0.raasnet.com","p7cloud.net","pa-oa.com","pabidding.io","pacevice.com","page-kit.io","pagecrate.io","pagefair.com","pageid.info","pagemetry.com","pages05.net","pagesense.io","pagesinxt.com","pageview.click","paidonresults.net","pakbanners.com","palespork.com","pandastorm.info","papayads.net","paperg.com","paradocs.ru","parametre.online","parkingcrew.net","parklogic.com","parrable.com","parrotclover.com","parrotflame.com","parrotforest.biz","parrotforest.info","parrotforest.me","parsec.media","parsely.com","particularaudience.com","partner-ads.com","partnerearning.com","partnerlinks.io","partnermax.de","partnerstack.com","partycasino.com","partypoker.com","pass-1234.com","passendo.com","passeura.com","paydemic.com","paydotcom.com","payperpost.com","pbbl.co","pbgrd.com","pbstck.com","pbterra.com","pcspeedup.com","pdbu.net","pdmntn.com","peacefulcello.com","peacefulmanta.com","peakbeach.pro","peakquartz.com","peasy.so","pebblemedia.be","peculiargentleman.com","peer39.com","peerius.com","peiq.services","pemsrv.com","penuma.com","pepperjamnetwork.com","percentmobile.com","perf-serving.com","perfalytics.com","perfectalmond.mobi","perfectalto.com","perfectaudience.com","perfiliate.com","perfops.io","performancerevenues.com","perfumedsecret.com","perion.com","perkcanada.com","perlikewiseamid.com","perljs.com","permutive.app","permutive.com","persevered.com","personyze.com","pgammedia.com","pghub.io","pgmediaserve.com","pgpartner.com","phonalytics.com","phone-analytics.com","photorank.me","pi-stats.com","pileugh.com","pinesandsoup.com","ping-fast.com","pingdom.net","pingil.com","pingmeter.com","pingomatic.com","pingometer.com","pinklion.io","pippio.com","piratepx.com","pirsch.io","pix.pub","pixel-tracker.com","pixel.ad","pixel.watch","pixeleze.com","pixelinteractivemedia.com","pixelpop.co","pixelrevenue.com","pixeltracker.co","pixeltracker.im","pixfuture.com","pixmg.com","pixrealm.com","pjatr.com","pjstat.com","pjtra.com","placeiq.com","placemypixel.com","plaincapsize.com","plainsphere.pro","plainsunset.com","planetisland.biz","plantdahlia.com","plantviolet.com","platformpanda.com","plausible-analytics.xyz","plausible.avris.it","plausible.io","plavxml.com","playamopartners.com","playdigo.com","playfulbuffet.com","playfulglove.com","playfulharbor.info","playmatic.video","playtem.com","pleasantalpaca.com","pleasantocean.com","pleasantpony.com","pleasanttulip.com","plecki.com","pleisty.com","plerdy.com","plexop.com","pliblcc.com","plugin.ws","pm0.net","pm14.com","pnstat.com","pntra.com","pntrac.com","pntrs.com","pocketjotters.com","pocustrack.com","podcorn.com","podscribe.com","poeticmetric.com","pointclicktrack.com","pointillist.com","pointmediatracker.com","pointroll.com","points2shop.com","polaranalytics.com","polarcdn-pentos.com","polisnetwork.io","politearch.com","polyvalent.co.in","pop6serve.com","popads.net","popcash.net","popmyads.com","poppyrimpace.com","popsample.com","populr.me","popupdomination.com","popupmaker.com","porngraph.com","portfold.com","positiveankle.com","positivebonnet.info","positivebonnet.org","positivebrook.com","positivecello.com","positivefarm.me","positivehill.org","positivemarble.me","positivepond.com","posst.co","possumleaf.com","postaffiliatepro.com","postrelease.com","powerlinks.com","powerrobotflower.com","ppcwebspy.com","pranmcpkx.com","prchecker.info","prebid.org","prebidcache.com","prebidly.com","prebidmanager.com","prebidwrapper.com","precisioncounter.com","preciso.net","predicta.net","predictiveresponse.net","preflect.com","premiumimpression.com","presage.io","prettykite.com","prettyroad.biz","prezna.com","prf.hn","prfct.co","primis-amp.tech","privymktg.com","prnx.net","pro-market.net","proclivitysystems.com","procroanalytics.com","prod.untd.com","profitmetrics.io","profitsfly.com","progmxs.com","programmatictrader.com","projectsunblock.com","projectwonderful.com","promo-reklama.ru","promobenef.com","promotionengine.com","proofpoint.com","proofpositivemedia.com","propellerads.com","propellerclick.com","proper.io","propermessage.io","protechts.net","proudmango.com","proudradish.com","proudspoon.com","provenpixel.com","providedwell.com","provify.io","prpops.com","prprocess.com","prtracker.com","psstentice.com","pstats.com","pt-trx.com","ptengine.cn","ptengine.com","ptengine.jp","ptmind.com","pto-slb-09.com","ptrk-wn.com","ptztvpremium.com","pub-3d10bad2840341eaa1c7e39b09958b46.r2.dev","pub-referral-widget.current.us","pub.network","pubcircle.ai","pubdirecte.com","pubdream.com","pubexchange.com","pubfluencers.com","pubfuture-ssp.com","pubfuture.com","pubgears.com","pubgenius.io","pubguru.com","publicgood.com","publicidad.net","publicidees.com","publift.com","publir.com","publisher1st.com","publisherdesk.com","publytics.net","pubmatic.com","pubmine.com","pubperf.com","pubplus.com","pubscale.com","pubstack.io","pubwise.io","puffnetwork.com","pulleymarketing.com","pulseinsights.com","pulselog.com","pulsemaps.com","punctualbut.com","purcartz.com","purevideo.com","purple-hit.com","pushauction.com","pushno.com","pushspring.com","pushub.net","pushy.ai","putlockertv.com","puzzledrally.com","pvd.to","pvdpix.com","pxaction.com","pxi.pub","pxlnow.in","pxlstat.com","pymx5.com","pzapi-ij.com","pzapi-kg.com","pzimff.com","pzz.events","q-counter.com","q-stats.nl","q0losid.com","q1media.com","q4x8n6b2t5.com","qashbits.com","qbaka.net","qbop.com","qflm.net","qlitics.com","qnsr.com","qntm.pro","qoijertneio.com","qortex.ai","qovani.com","qsstats.com","quadran.eu","quahowever.com","quailtree.com","qualaroo.com","quanta.la","quantcount.com","quantserve.com","quantumads.com","quantumdex.io","quantummetric.com","quartic.pl","quartzlotus.com","qubitproducts.com","queen-one.net","questradeaffiliates.com","questus.com","quickclover.com","quickkoala.io","quickpcfixer.click","quicktiger.info","quickwillow.com","quietlythough.com","quietnight.info","quietspoon.biz","quillion.com","quintelligence.com","quitcertify.com","quitsnap-blue.com","qzlog.com","r2b2.cz","r2b2.io","r42tag.com","r7ls.net","rabbitcloud.info","rabbitplant.com","radarstats.com","radiateb2b.com","rainstormbloom.com","rainviolet.com","rakutenadvertising.io","rampanel.com","rampfat.com","rampmetrics.com","rankingpartner.com","rankinteractive.com","rapidcounter.com","rapidpanda.io","rapidstats.net","rapidtrk.net","rapidzebra.io","rapt.com","rating.in","ravelin.click","ravenfarm.tech","ravenrainbow.com","ravenwaterfall.com","rdcdn.com","re-ads.com","reachforce.com","reachjunction.com","reachlocalservices.com","reactful.com","reactx.com","readertracking.com","readnotify.com","readpeak.com","readtargeting.com","realbig.media","realclick.co.kr","realcounter.eu","realcounters.com","realhumandeals.com","reallyfreegeoip.org","reallywire.com","realsrv.com","realtimely.io","realtimewebstats.com","realtimewebstats.net","realtracker.com","realytics.io","realzeit.io","recapture.io","recognified.net","recosenselabs.com","recoset.com","recruitics.com","redads.com","redcounter.net","redfastlabs.com","rediads.com","redintelligence.net","redirectingat.com","redistats.com","redstatcounter.com","reedbusiness.net","reelup.io","referer.org","referforex.com","referralrock.com","refersion.com","referwhen.com","refix.ai","reindeeraspen.com","reindeermaple.biz","reindeermaple.mobi","reindeersea.com","reinvigorate.net","relead.com","relevant-digital.com","reliablecounter.com","reliablecrown.com","reliablelinen.com","reliablepapaya.com","reliableparrot.biz","relmaxtop.com","remailtarget.com","remarketstats.com","remind.me","renderbetter.net","repixel.co","replaybird.com","report-uri.com","report-uri.io","reportic.app","republer.com","requestmetrics.com","res-x.com","research-tool.com","researchintel.com","researchnow.com","resetdigital.co","resjscdn.com","responsetap.com","resulticks.com","retargetapp.com","retargeter.com","retargetly.com","retargettracker.com","retentionscience.com","rettica.com","returnpath.net","revbid.net","revcontent.com","revenueflex.com","revenuehits.com","revenuepilot.com","revenueroll.com","revenuescience.com","revenuewire.net","revhunter.tech","revive-adserver.net","revlifter.io","revmasters.com","revoffers.com","revolvermaps.com","rewardtv.com","rexadvert.xyz","rexpush.club","reyden-x.com","reztrack.com","rezync.com","rfpx1.com","rfr-69.com","rhinoseo.com","rhombusads.com","riastats.com","richads.com","richard-group.com","richaudience.com","richmetrics.com","ridgerainstorm.com","ridgewaterfall.com","rightmoveanalytics.co.uk","ripples.sh","riskid.security","rivrai.com","rkdms.com","rktch.com","rktu.com","rlcdn.com","rlets.com","rmtag.com","rnengage.com","rng-snp-003.com","rnlabs.com","robinorchid.com","robotflowermobile.com","robustbass.com","robustcandle.biz","robustkettle.info","robustlamp.com","robustloaf.com","robustwillow.org","rockincontent.net","roeye.com","roeyecdn.com","roi-pro.com","roi-rocket.net","roirevolution.com","roirocket.com","roiservice.com","roispy.com","rollbar.com","rollercoin.com","ronracepub.com","roosterfirework.com","rotaban.ru","roundoddeven.com","rqtrk.eu","rs0.co.uk","rsra-ph.cdn-fileserver.com","rsra.cdn-fileserver.com","rsras-ph.cdn-fileserver.com","rsras.cdn-fileserver.com","rt-pixel.com","rtactivate.com","rtb123.com","rtbhouse.com","rtbiq.com","rtgvwr.com","rtmark.net","rtmscl.com","rtox.net","rtrk.co.nz","rtrk.com","rttrk.com","ru4.com","rubiconproject.com","rubiconredirect.com","rubyblossom.org","rudderlabs.com","ruleacidly.com","rum-ingress-coralogix.com","rumanalytics.com","rumpelstiltskinhead.com","rumt-sg.com","rumt-zh.com","runconverge.com","rybbit.com","rztrkr.com","s-onetag.com","s20dh7e9dh.com","s2d6.com","s3s-main.net","sabavision.com","safe-click.net","safeanalytics.net","safeoffers.pro","safevisit.online","sageanalyst.net","salecycle.com","salesviewer.com","salesviewer.org","salvador24.com","samsungacr.com","samsungads.com","san-spr-01.net","sandpine.me","sandsnow.info","sansyettusk.com","sape.ru","sapha.com","sapphirelilac.com","sarongand.com","sas15k01.com","say.ac","sayutracking.co.uk","sba.about.co.kr","sbaffiliates.com","sbbanalytics.com","sbgsodufuosmmvsdf.info","sc-static.net","scaledb.com","scannary.com","scanscout.com","scarf.sh","scarlet-clicks.info","sceno.ru","sciencerevenue.com","scientificfor.com","scorecardresearch.com","scoutanalytics.net","scrap.me","scrippscontroller.com","script.ac","scripts21.com","scriptshead.com","scriptwrapper.com","sdk.birdeatsbug.com","sea-nov-1.com","seadform.net","sealmetrics.com","sealotus.info","searchenginegenie.com","searchfeed.com","searchignite.com","searchplow.com","seaskypro.com","secretnot.com","secureanalytic.com","securepaths.com","securitytrfx.com","sedoparking.com","sedotracker.com","seedtag.com","seehits.com","seeip.org","seevolution.com","segment.com","segment.io","segmenthub.com","segmentify.com","segmetrics.io","selaris.com","selectad.com","selectmedia.asia","sellhealth.com","sellpoint.net","sellpoints.com","selphiu.com","semasio.net","sematext.com","seminarhost.com","sendtraffic.com","sendwebpush.com","sensible-ads.com","sensorsdata.cn","sentinelbi.com","sentinelpro.com","sentry-cdn.top","sentry.io","seoab.io","seomonitor.ro","seomoz.org","seon.io","seondnsresolve.com","seoparts.net","serious-partners.com","serv-ac.com","servebom.com","servecontent.net","servedbyadbutler.com","serveipqs.com","servemeads.com","servestats.com","serving-sys.com","servrapp.com","servustats.com","sessioncam.com","sessionstack.com","sexcounter.com","sexystat.com","sf-insights.io","sf14g.com","sgmntfy.com","sgstats.com","shareasale-analytics.com","shareasale.com","sharemedia.rs","sharethrough.com","sharkdrizzle.com","sharpspring.com","shdid.me","shellleaf.com","shgcdn3.com","shinyalto.me","shinyalto.mobi","shinybanjo.pro","shinybead.info","shinybloom.me","shinybook.mobi","shinydawn.com","shinysail.com","shinystat.com","shippinginsights.com","shoelace.com","shoofle.tv","shoogloonetwork.com","shop-cart.app","shopalyst.com","shoplytics.com","shoptimally.com","showcasead.com","showheroes.com","showyoursite.com","shrillypants.com","shrinkearn.com","shrtfly.com","sift.com","siftscience.com","signifyd.com","signup-way.com","silverpop.com","silverpush.co","similaroof.com","simonsignal.com","simpio.com","simple-affiliate.com","simpleanalytics.io","simpleanalyticsbadge.com","simpleanalyticscdn.com","simpleanalyticsexternal.com","simpleaura.mobi","simplehitcounter.com","simplereach.com","simplesnow.pro","simpletraffic.co","simpli.fi","simplycast.us","simplyhired.com","simplymeasured.com","sincequick.com","singlefeed.com","singular.net","sirdata.eu","site24x7rum.com","site24x7rum.eu","siteapps.com","sitebro.com","sitebro.net","sitebuilderanalytics.com","sitecompass.com","sitecounter.site","sitedataprocessing.com","siteimprove.com","siteimproveanalytics.com","siteimproveanalytics.io","sitelabweb.com","sitelytics.tech","sitemaji.com","sitemeter.com","siteperformancetest.net","siteplug.com","sitereport.org","sitescout.com","sitesense-oo.com","siteswithcontent.com","sitetag.us","sitetagger.co.uk","sitetracker.com","sitsneezerefreshing.com","sjpf.io","skcrtxr.com","skinected.com","skyglue.com","skymedia.co.uk","skyscrpr.com","skytraffix.net","sl-ct5.com","slfpu.com","slickstream.com","slimspots.com","slingpic.com","slopeaota.com","slothaster.com","slothmeadow.org","smac-ad.com","smadex.com","smalk.ai","smallseotools.com","smart-digital-solutions.com","smart-dmp.com","smart-ip.net","smart-pixl.com","smartadserver.com","smartasset.com","smartclip-services.com","smartctr.com","smarterhq.io","smarterremarketer.net","smartico.ai","smartico.one","smartiwheel.com","smartlook.com","smartmetrics.co.uk","smartocto.com","smartology.co","smartracker.net","smartredirect.de","smartyads.com","smartytouch.co","smartzonessva.com","smashpops.com","smct.co","smilewanted.com","smileyhost.net","smoothalmond.biz","smoothcanoe.com","smoothglove.biz","smoothhmph.com","smoothrose.com","smrk.io","smrtwheel.com","smtrk.net","smugnow.com","snack-media.com","snapdeal.biz","sndkorea.co.kr","sni-dat.com","sni.ps","snigelweb.com","sniperlog.ru","sniphub.com","snitcher.com","snoobi.com","snowdahlia.pro","snowflakemoss.org","snowplain.biz","snowsignal.com","snowwaterfall.com","snplow.net","snptrk.com","soapfighters.com","sobersport.com","social-sb.com","socialprofitmachine.com","socialspark.com","socialtrack.co","sociaplus.com","socketviking.net","socksince.com","socsi.in","sodoit.com","soflopxl.com","softbrass.com","softlypacesock.com","softonic-analytics.net","soicos.com","soillilac.com","soko.ai","sokrati.com","sol-data.com","solidbead.biz","solidbead.info","soliddream.biz","soliddream.org","solidhill.pro","solidjersey.org","solidkettle.com","solidmeadow.biz","solidmeadow.org","solisnote.study","solosegment.com","solutionshindsight.net","sometrics.com","sonobi.com","sophi.io","sophus3.com","soska.us","sovrn.com","spaceaster.com","spamanalyst.com","sparkbeach.me","sparkstudios.com","speakol.com","specialbeanie.com","specialflame.mobi","specialkayak.com","spectate.com","speed-trap.com","speedcurve.com","speedhq.net","speedyfox.io","speedyrhino.co","speetals.com","spherecave.com","sphereflower.com","spherelilac.com","spiceacorn.com","spikeearrings.com","spinnaker-js.com","splash-screen.net","splendidaspen.com","splendidlinen.com","splendidraven.org","splendidstone.com","splendidwave.com","splitbee.io","splittag.com","splyt.com","spokeoaffiliates.com","spotlersearchanalytics.com","spotscenered.info","spotx.tv","spotxchange.com","sprig.com","spring.de","springify.io","springmetrics.com","sprintrade.com","sprtnd.com","spruceplant.biz","sptag.com","sptag1.com","spylog.com","spylog.ru","spywords.com","squeezely.tech","squidanalytics.com","sra-px.cdn-fileserver.com","srmdata-eur.com","srmdata-us.com","srmdata.com","srpx.net","srvgl.com","srvtrck.com","ssevt.com","sskzlabs.com","stack-sonar.com","stackadapt.com","stackup-ai.com","stalkoda.com","stape.io","stapecdn.com","star-cntr-5.com","staregrownup.com","stat-track.com","stat.ovh","stat.re","stat.social","stat24.com","statcounter.com","statcounterfree.com","stated.io","stathat.com","stathound.com","staticiv.com","statinside.com","statisfy.net","statistiche-web.com","statisticsplatform.com","statlytic.net","statowl.com","statpipe.ru","stats.rip","stats2.com","stats21.com","stats4all.com","stats4u.net","stats4you.com","statsbox.nl","statsig.com","statsigapi.net","statsinsight.com","statsit.com","statsmachine.com","statsrely.com","statssheet.com","statswebtown.com","stattooz.com","stattrax.com","statun.com","statuncore.com","steadycoast.biz","steadycrayon.com","steadygarden.pro","steadyglobe.com","steadyhelmet.com","steelhousemedia.com","stellaservice.com","sterlingwoods.com","stickyadstv.com","stippleit.com","stoneaster.com","stonewillow.biz","stormcontainertag.com","stormiq.com","storygize.net","stratos.blue","streamdefence.com","streamsend.com","streem.com.au","streetmetrics.io","stripedcollar.net","stroeerdigitalmedia.de","strongcork.com","stronglark.com","strongpasta.com","strossle.com","strossle.it","strs.jp","studiostack.com","sturton-lation.com","sub2tech.com","submitnet.net","suburbantipi.com","successfultogether.co.uk","sugodeku.com","sumatra.ai","summerhamster.com","sumo.com","sumome.com","sundaysky.com","sunnybasil.info","sunnylinen.biz","sunnylinen.mobi","supafter.com","super-traf.ru","superboosty.com","supercounters.com","superfiliate.com","superpointlesshamsters.com","superspeedapp.com","superstats.com","superstrollers.com","supplyframe.com","suproderistrai.com","surfcounters.com","surfe.pro","surveyscout.com","surveywriter.com","survicate.com","sweetgum.io","sweetlark.biz","sweetlion.me","sweetlion.pro","sweetmetal.biz","sweetradish.biz","swetrix.com","swetrix.org","swiftcedarmeadow.com","swiss-counter.com","swoop.com","sy57d8wi.com","symplr.de","syncingbridge.com","synergy-e.com","synerise.com","synkd.life","synthasite.net","sysomos.com","t-analytics.com","t13.io","t2037ulzqct5.com","taboola.com","tacoda.net","tacticalrepublic.com","tadpull.com","tag4arm.com","tagbucket.cc","tagcommander.com","tagdatax.com","tagdeliver.com","tagdelivery.com","taggrs.io","tagjunction.com","tagmngrs.com","tagsrvcs.com","tagstaticx.com","tailsweep.com","takeads.com","takingbackjuly.com","tallowpress.online","tamealongpast.com","tamgrt.com","tangozebra.com","tanx.com","tapad.app","tapad.com","tapfiliate.com","tapinfluence.com","taplytics.com","tapnative.com","taps.io","tapstream.com","target2sell.mirakl.net","targetemsecure.blob.core.windows.net","targetfuel.com","targetpoint.com","targetspot.com","taskanalytics.com","tatpek.com","tcactivity.net","tcimg.com","tctm.co","td573.com","tdstats.com","teads.tv","tealiumiq.com","teasernet.com","techlab-cdn.com","techpump.com","telize.com","teljari.is","tellapart.com","tend.io","tentaculos.net","tepatonol.com","terabytemedia.com","tercept.com","terracereads.com","terratraf.com","testfilter.com","testin.cn","testingmetriksbre.ru","testnet.nl","tetoolbox.com","text-link-ads.com","tgdaudience.com","tglyr.co","tgtag.io","tgtmedia.com","thank-you.io","thankfulbelt.com","thankfulbucket.biz","thankfulfalcon.com","thankfulscarf.com","thatopenly.com","the-ozone-project.com","theadex.com","theadsparks.com","theagency.com","theardent.group","thebestlinks.com","thecounter.com","thefontzone.com","themoneytizer.com","thepixelpioneer.com","thermstats.com","thesearchagency.net","thinktot.com","thoughtmetric.io","thrad.ai","thrads.ai","thunderhead.com","tidaltv.com","tidybike.com","tidycamel.com","tidycork.com","tidytomato.com","tilljoyfully.com","timestorn.com","tinb.net","tinyadz.com","tinycounter.com","tinylytics.app","tiser.com.au","tjk-njk.com","tkbo.com","tkqlhce.com","tkrconnector.com","tl813.com","tlvmedia.com","tmtrck.com","tmvtp.com","tncid.app","tnctrx.com","tns-counter.ru","tns-cs.net","tollfreeforwarding.com","tonefuse.com","toovaliantly.com","top100bloggers.com","top100webshops.com","top10sportsites.com","topacad.com","topadvert.ru","topblogarea.com","topblogging.com","topdepo.com","toplist.cz","toplist.eu","topmalaysia.com","topofblogs.com","topstat.cn","toptopleads.com","torbit.com","tornadonight.com","tornadorainbow.biz","tornadorainbow.info","tornadorainbow.me","toroadvertising.com","totemcash.com","toucanmaple.biz","toucanmaple.pro","touchclarity.com","touchywires.com","towardmould.com","tp-em.cc","tp88trk.com","trace-2000.com","trace.events","tracead.com","traceless.me","tracemyip.org","traceworks.com","tracify.ai","track-re01.com","track-web.net","trackadshub.com","trackalyzer.com","trackbee.ai","trackcb.com","trackclicks.info","trackcmp.net","trackconsole.com","trackeame.com","trackedlink.net","trackedweb.net","tracker-shr.ortb.net","trackertest.org","trackier.com","tracking202.com","tracking24.net","trackingca.com","trackingpro.pro","trackkas.com","trackmethod.com","trackmytarget.com","trackonomics.net","trackset.com","tracksunrise.com","trackuity.com","trackword.biz","trackyourstats.com","tradeadexchange.com","tradedoubler.com","tradeexpert.net","tradelab.fr","tradescape.biz","tradplusad.com","trafex.net","traffboost.net","traffer.net","traffic-media.co.uk","traffic2bitcoin.com","trafficadbar.com","trafficby.net","trafficengine.net","trafficfactory.biz","trafficfacts.com","trafficforce.com","trafficfuel.com","trafficguard.ai","traffichaus.com","traffichunt.com","trafficjoint.com","trafficjunky.com","trafficjunky.net","trafficregenerator.com","trafficroots.com","trafficsan.com","trafficshop.com","trafficswarm.com","trafic.ro","trafmag.com","trail-web.com","trailheadapp.com","trailpark.biz","trailwind.biz","trailwind.me","trailwind.pro","trakken.de","transactionale.com","transmapp.com","traq.li","travelrobotflower.com","traversedlp.com","trbas.com","treasurealerts.com","tremorhub.com","trendcounter.com","trendemon.com","trendii.com","trialfire.com","tribalfusion.com","tribl.io","triggeredmessaging.com","triggertag.gorillanation.com","triggit.com","trigr.co","trilogyed.com","triplelift.com","triplestat.online","triptease.io","triptease.net","trk-brevinate.com","trk-maiorum.com","trkapi.impact.com","trkbc.com","trker.com","trkjmp.com","trkn.us","trmads.eu","trmit.com","trovo-tag.com","trstplse.com","trtl.ws","tru.am","truconversion.com","truehits.in.th","truehits1.gits.net.th","truffle.bid","truffle.one","truoptik.com","trustedstack.com","trustx.org","trysera.com","tryzens-analytics.com","tscounter.com","tsk4.com","tsk5.com","tsyndicate.com","tubeadvertising.eu","tubemogul.com","tuinfra.com","tulipaspen.com","tulipstone.biz","tulipstone.info","tunahill.com","tunnl.com","turboadv.com","turboeagle.co","turbolion.io","turkeyorchid.info","turn.com","turtleaspen.com","turtlebreeze.me","turtlebreeze.mobi","tvpixel.com","tvsquared.com","tw.cx","twads.gg","twcount.com","twittad.com","tynt.com","tyroo.com","tyxo.com","u-on.eu","u5e.com","uads.cc","uadx.com","ub-analytics.com","ubbrobccheck20.cc","ubercpm.com","ubertags.com","ubertracking.info","uciservice.com","udkcrj.com","ugdturner.com","ughapud.com","ughlongedge.com","uidapi.com","uimarketpro.com","ultrapartners.com","umami.dev","umami.is","umbel.com","unalytics.top","uncommonpantry.com","undertone.com","unibots.in","unibotscdn.com","uniqodo.com","uniquebranch.com","uniquewave.info","united-infos.net","universalads.com","unrulymedia.com","untilhmph.com","unusual.ai","upapi.net","upbeatmeadow.com","upbeatpearl.com","upbeatpuppy.com","upbeatspring.com","uplift-platform.com","upliftengine.io","upscore.com","upsellit.com","upstats.ru","uptain.de","uptracs.com","uptrendsdata.com","upwardlywell.com","uqd.io","uralweb.ru","urlbrief.com","urlcash.net","urldefense.com","usabilitytools.com","usabilla.com","usefulblock.com","usefulorchid.com","usefulotter.com","usefulscarf.com","useinsider.com","useitbetter.com","usemax.de","usenetjunction.com","usepanda.com","useproof.com","user-api.com","user-clicks.com","user-red.com","usercycle.com","userlook.com","usermaven.com","userneeds.dk","userreplay.net","userreport.com","users-api.com","usertracks.live","userzoom.com","usesfathom.com","usrpubtrk.com","ustat.info","usuarios-online.com","utherverse.com","utl-1.com","v12group.com","v3cdn.net","va-endpoint.com","vaguemad.com","validclick.com","valuead.com","valueclick.com","valueclickmedia.com","valuecommerce.com","valuedopinions.co.uk","vbanalytics.com","vcommission.com","vdna-assets.com","vdo.ai","veduy.com","veille-referencement.com","veinteractive.com","velaro.com","velti.com","velvetrill.xyz","vendexo.com","vendri.io","ventivmedia.com","venture-365-inspired.com","venturead.com","venusrevival.com","veoxa.com","veozn3f.com","veradata.network","vercel-analytics.com","vercel-insights.com","verisoul.ai","vertical-leap.co.uk","vertical-leap.net","verticalscope.com","verticalsearchworks.com","vertismedia.co.uk","vertster.com","vervegrid.space","verythekit.com","veselchaga.link","vettafi.com","vfghe.com","vhit.io","viads.com","viads.net","vidcpm.com","video.oms.eu","videoadstech.org","videoamp.com","videoo.tv","videoplayerhub.com","videoroll.net","videos.oms.eu","videostat.com","videostep.com","videovein.com","vidoomy.com","vidverto.io","viewsense.ai","viewtraff.com","vilynx.com","vinlens.com","vinub.com","violetbrook.mobi","violetdrizzle.info","violetdrizzle.mobi","violettrail.pro","viralninjas.com","viralnugget.com","virgul.com","virool.com","virtualnet.co.uk","visibility-stats.com","visiblemeasures.com","visibli.com","visionarycompany52.com","visioncriticalpanels.com","visionsage.com","visistat.com","visit-server.inmobi-choice.io","visithunter.io","visitor-analytics.io","visitor-analytics.net","visitor-speed.com","visitor-track.com","visitorglobe.com","visitorjs.com","visitorpath.com","visitorprofiler.com","visitorqueue.com","visitortracking.com","visitortracklog.com","visitorville.com","visitstreamer.com","vistarsagency.com","visualdna.com","visualrevenue.com","visx.net","vividbucket.com","vividcoast.biz","vividcoast.me","vividtomato.com","vivocha.com","vizisense.net","vizury.com","vkanalytics.net","vlyby.com","vmm-satellite1.com","vmmpxl.com","vmzqqmlpwwmazjnio.com","voicefive.com","volantix.com","volument.com","votistics.com","vpdcp.com","vprza.com","vstats.me","vtracker.net","vupulse.com","w00tmedia.net","w3counter.com","w55c.net","wallabyhusky.com","walmeric.com","walrustrail.com","walrusviolet.com","wandzcdn.com","waplog.net","warmbird.mobi","warmflag.me","warmflag.pro","warmiris.com","warmrobin.com","waterfallalder.com","waterfallplain.com","waudit.cz","wavesnow.pro","wbdx.fr","wbtrk.net","wct-2.com","wdsvc.net","we-stats.com","weatherheath.info","web-counter.net","web-stat.com","web-stat.fr","web-stat.net","web3ads.net","webads.co.nz","webads.nl","webalyse.org","webanalytic.info","webclicktracker.com","webcontentassessor.com","webcounter.co.za","webcounter.ws","webengage.co","webengage.com","webeyez.com","webflowmetrics.com","webforensics.co.uk","webgains.com","webglstats.com","webiqonline.com","webleads-tracker.com","webmasterplan.com","weborama.com","weborama.design","weborama.fr","webpageviews.click","webshark.pl","website-hit-counters.com","websiteceo.com","websiteperform.com","websitewelcome.com","webspectator.com","webstat.com","webstat.fr","webstat.net","webstat.se","webstats.com","webstats4u.com","webtrackingservices.com","webtraffic.se","webtrafficagents.com","webtrafficsource.com","webtraffiq.com","webtrafic.ru","webtraxs.com","webtrekk-asia.net","webtrends-optimize.com","webtrends.com","webtrendslive.com","webtuna.com","webwap.org","wecantrack.com","weforads.com","wewomedia.com","wgsas.com","whale.camera","whale3.io","whaleads.com","whatfastfen.com","whatstheword.co","wheredoyoucomefrom.ovh","wheretill.com","whichfreely.com","whiteningdream.com","whitepixel.com","whizzco.com","whoaremyfriends.com","whoaremyfriends.net","whoboring.com","whoeverhow.com","whoisonline.net","whoisvisiting.com","whollyeven.com","whomyip.com","whosclickingwho.com","wickedreports.com","wideangle.co","widerplanet.com","widgetbe.com","wikia-beacon.com","wirecache.io","wiredminds.de","wirewuss.com","wisetrack.net","withcabin.com","withcubed.com","wizaly.com","wknd.ai","wlct-one.de","wlct-two.de","wlmarketing.com","wlt-alice.de","wlt-jupiter.de","wmcdp.io","wmgroup.us","wmmediacorp.com","womtp.com","woodfrost.info","woodpeckerlog.com","woodsunset.com","woopra-ns.com","woopra.com","wootric.com","wootwhenonly.com","wordego.com","worldflagcounter.com","worldlogger.com","worstcommon.com","worthathousandwords.com","wowanalytics.co.uk","wpdstat.com","wpfc.ml","wrating.com","wt-eu02.net","wt-safetag.com","wts.one","wts2.one","wtstats.com","wundercounter.com","wunderloop.net","wwads.cn","www-google-analytics.l.google.com","www-path.com","wwwpromoter.com","wywy.com","wzrk.co","wzrkt.com","x-stat.de","x7k9m2q4z8r1.com","xad.com","xanalytics.vip","xapads.com","xdisctracking.pw","xg4ken.com","xiti.com","xlisting.jp","xmlmonetize.com","xmtrading.com","xstats.net","xstats.st","xtendmedia.com","xtremline.com","xxxcounter.com","xyztraffic.com","y-track.com","y5kvsuy8wr7c.com","yads.tech","yahoolock.com","yamanoha.com","yardianalytics.com","yaudience.com","ybotvisit.com","yellowbrix.com","yext-pixel.com","yextevents.com","ygsm.com","yieldads.com","yieldbot.com","yieldify.com","yieldkit.com","yieldlab.net","yieldlift.com","yieldlove.com","yieldmanager.net","yieldmo.com","yieldoptimizer.com","yieldsoftware.com","yieldtraffic.com","yjtag.jp","yldr.io","yllix.com","ymetrica1.com","yndhi.com","yoads.net","yottlyscript.com","youborafds01.com","youboranqs01.com","youngbanjo.com","youngbonnet.com","youngcrayon.me","youngdawn.com","your-analytics.org","youradexchange.com","youramigo.com","yourbow.com","yourfirstfunnelchallenge.com","youseasky.com","youvisit.com","yrtace.com","yu987.com","z444o.com","zangocash.com","zanox-affiliate.de","zanox.com","zap.buzz","zarget.com","zdbb.net","zdtag.com","zebracave.com","zebrastorm.com","zedo.com","zedwhyex.com","zeerat.com","zemanta.com","zenaps.com","zenithspice.com","zeniththunder.com","zeotap.com","zeropark.com","zesep.com","zestyalto.com","zestybass.com","zestycreek.com","zestykayak.com","zestynight.com","zeustechnology.com","zeydoo.com","ziffdavis.com","zippyfrog.co","zjptg.com","zm232.com","zodalt.com","zononi.com","zoomanalytics.co","zoomengage.com","zoomino.com","zoosnet.net","zoossoft.net","zowieamid.com","zprk.io","zqtk.net","ztsrv.com","zuzab.com","zwaar.org","zx-adnet.com"],"domainType":"thirdParty"}},
+{"id":2,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||connect.facebook.net/*/fbevents.js"}},
+{"id":3,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||2mdn.net/instream/html5/ima3.js","initiatorDomains":["earthtv.com","zdnet.com"],"resourceTypes":["script"]}},
+{"id":4,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||a.vdo.ai/core/v-m-timesofindia-v3/vdo.ai.js","initiatorDomains":["timesofindia.indiatimes.com"]}},
+{"id":5,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ad.linksynergy.com^","initiatorDomains":["extrarebates.com"],"resourceTypes":["image"]}},
+{"id":6,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adnxs.com/ast/ast.js","initiatorDomains":["zone.msn.com"]}},
+{"id":7,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.adthrive.com/api/","initiatorDomains":["adamtheautomator.com","packhacker.com","packinsider.com"]}},
+{"id":8,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.adthrive.com/builds/core/*/js/adthrive.min.js","initiatorDomains":["adamtheautomator.com","laurelberninteriors.com","packhacker.com","packinsider.com"]}},
+{"id":9,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.adthrive.com/builds/core/*/prebid.min.js","initiatorDomains":["laurelberninteriors.com"]}},
+{"id":10,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.adthrive.com/builds/core/*/vendor/prebid/*/prebid.min.js","initiatorDomains":["laurelberninteriors.com"]}},
+{"id":11,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.adthrive.com/sites/","initiatorDomains":["adamtheautomator.com","packhacker.com","packinsider.com"],"resourceTypes":["script"]}},
+{"id":12,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.adthrive.com/sites/*/ads.min.js","initiatorDomains":["laurelberninteriors.com"]}},
+{"id":13,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.pubmatic.com/adserver/js/","initiatorDomains":["wionews.com","zeebiz.com"],"resourceTypes":["script"]}},
+{"id":14,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.pubmatic.com/AdServer/js/pwtSync/","initiatorDomains":["dnaindia.com","independent.co.uk"],"resourceTypes":["script","sub_frame"]}},
+{"id":15,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads.rubiconproject.com/prebid/","initiatorDomains":["drudgereport.com","everydayhealth.com"],"resourceTypes":["script"]}},
+{"id":16,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adsafeprotected.com/iasPET.","initiatorDomains":["independent.co.uk","reuters.com","wjs.com"],"resourceTypes":["script"]}},
+{"id":17,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adsafeprotected.com/vans-adapter-google-ima.js","initiatorDomains":["gamingbible.co.uk","ladbible.com","reuters.com","wjs.com"],"resourceTypes":["script"]}},
+{"id":18,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adswizz.com/adswizz/js/SynchroClient*.js","domainType":"thirdParty","initiatorDomains":["jjazz.net","lamusica.com"],"resourceTypes":["script"]}},
+{"id":19,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adswizz.com/sca_newenco/","initiatorDomains":["triplem.com.au"]}},
+{"id":20,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||amazon-adsystem.com/aax2/apstag.js","initiatorDomains":["accuweather.com","barstoolsports.com","familyhandyman.com","foxbusiness.com","gamingbible.co.uk","history.com","independent.co.uk","inquirer.com","keloland.com","radio.com","rd.com","si.com","sportbible.com","tasteofhome.com","the-independent.com","thehealthy.com","time.com","wboy.com","wellgames.com","wkrn.com","wlns.com","wvnstv.com"]}},
+{"id":21,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||amazon-adsystem.com/widgets/q?","domainType":"thirdParty","resourceTypes":["image"]}},
+{"id":22,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||aniview.com/api/","initiatorDomains":["gamingbible.co.uk","ladbible.com","stirr.com"],"resourceTypes":["script","xmlhttprequest"]}},
+{"id":23,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.adinplay.com/libs/aiptag/","initiatorDomains":["2v2.io","bigescapegames.com","brofist.io","cuberealm.io","findcat.io","geotastic.net","lordz.io"],"resourceTypes":["script"]}},
+{"id":24,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.adinplay.com/libs/aiptag/pub/","initiatorDomains":["geotastic.net"]}},
+{"id":25,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.adinplay.com/v4/live/","initiatorDomains":["2v2.io","cuberealm.io"],"resourceTypes":["script"]}},
+{"id":26,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||apmebf.com/ad/","initiatorDomains":["betfair.com"]}},
+{"id":27,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||assets.strossle.com^*/strossle-widget-sdk.js","initiatorDomains":["kaaoszine.fi"],"resourceTypes":["script"]}},
+{"id":28,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||bbc.gscontxt.net^","initiatorDomains":["bbc.com"],"resourceTypes":["script"]}},
+{"id":29,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||blueconic.net/capitolbroadcasting.js","initiatorDomains":["wral.com"],"resourceTypes":["script"]}},
+{"id":30,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||capitolbroadcasting.blueconic.net^","initiatorDomains":["wral.com"],"resourceTypes":["image","script","xmlhttprequest"]}},
+{"id":31,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.advertserve.com^","initiatorDomains":["hutchgo.com","hutchgo.com.cn","hutchgo.com.hk","hutchgo.com.sg","hutchgo.com.tw"]}},
+{"id":32,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||client.aps.amazon-adsystem.com/publisher.js","initiatorDomains":["foxnews.com","newsweek.com","thestreet.com"],"resourceTypes":["script"]}},
+{"id":33,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||config.aps.amazon-adsystem.com^","initiatorDomains":["newsweek.com"],"resourceTypes":["script"]}},
+{"id":34,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||delivery-cdn-cf.adswizz.com/adswizz/js/SynchroClient*.js","initiatorDomains":["tunein.com"],"resourceTypes":["script"]}},
+{"id":35,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||doubleclick.net/ddm/","initiatorDomains":["aetv.com","fyi.tv","history.com","mylifetime.com"],"resourceTypes":["image"]}},
+{"id":36,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||doubleclick.net/|","initiatorDomains":["tvnz.co.nz"],"resourceTypes":["xmlhttprequest"]}},
+{"id":37,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||fdyn.pubwise.io^","initiatorDomains":["urbanglasgow.co.uk"],"resourceTypes":["script"]}},
+{"id":38,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads","initiatorDomains":["bloomberg.com","chromatographyonline.com","formularywatch.com","journaldequebec.com","managedhealthcareexecutive.com","medicaleconomics.com","physicianspractice.com","samsclub.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":39,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads*%20Web%20Player","initiatorDomains":["imasdk.googleapis.com"]}},
+{"id":40,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?*%2Ftver.","initiatorDomains":["imasdk.googleapis.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":41,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_Collapse_Autoplay_","initiatorDomains":["imasdk.googleapis.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":42,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_In-Post_ClicktoPlay_","initiatorDomains":["imasdk.googleapis.com"]}},
+{"id":43,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?*&prev_scp=kw%3Diqdspiegel%2Cdigtransform%2Ciqadtile4%2","initiatorDomains":["spiegel.de"],"resourceTypes":["xmlhttprequest"]}},
+{"id":44,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?*.crunchyroll.com","initiatorDomains":["imasdk.googleapis.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":45,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?*RakutenShowtime","initiatorDomains":["imasdk.googleapis.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":46,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?env=","initiatorDomains":["wunderground.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":47,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/live/ads?*tver.","initiatorDomains":["imasdk.googleapis.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":48,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/pagead/ads","initiatorDomains":["sudokugame.org"],"resourceTypes":["sub_frame"]}},
+{"id":49,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/pagead/ads?*&description_url=https%3A%2F%2Fgames.wkb.jp","initiatorDomains":["imasdk.googleapis.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":50,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googleadservices.com/pagead/conversion_async.js","initiatorDomains":["zubizu.com"],"resourceTypes":["script"]}},
+{"id":51,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googleoptimize.com/optimize.js","initiatorDomains":["wallapop.com"],"resourceTypes":["script"]}},
+{"id":52,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||grapeshot.co.uk/main/channels.cgi","initiatorDomains":["telegraph.co.uk"],"resourceTypes":["script"]}},
+{"id":53,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||htlbid.com^*/htlbid.js","initiatorDomains":["hodinkee.com"]}},
+{"id":54,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||hutchgo.advertserve.com^","initiatorDomains":["hutchgo.com","hutchgo.com.cn","hutchgo.com.hk","hutchgo.com.sg","hutchgo.com.tw"]}},
+{"id":55,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||improvedigital.com/pbw/headerlift.min.js","initiatorDomains":["games.co.uk","kizi.com","zigiz.com"]}},
+{"id":56,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||micro.rubiconproject.com/prebid/dynamic/","initiatorDomains":["gamingbible.co.uk","la7.it","ladbible.com","sportbible.com","viki.com"],"resourceTypes":["script","xmlhttprequest"]}},
+{"id":57,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||moatads.com^","initiatorDomains":["imsa.com","nascar.com"],"resourceTypes":["script"]}},
+{"id":58,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ntv.io/serve/load.js","initiatorDomains":["mcclatchydc.com"]}},
+{"id":59,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pagead2.googlesyndication.com/gampad/ads?*laurelberninteriors.com*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_Collapse_Autoplay_","initiatorDomains":["imasdk.googleapis.com"]}},
+{"id":60,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pagead2.googlesyndication.com/gampad/ads?*laurelberninteriors.com*&iu=%2F18190176%2C22509719621%2FAdThrive_Video_In-Post_ClicktoPlay_","initiatorDomains":["imasdk.googleapis.com"]}},
+{"id":61,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pepperjamnetwork.com/banners/","initiatorDomains":["extrarebates.com"],"resourceTypes":["image"]}},
+{"id":62,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pjtra.com/b/","initiatorDomains":["extrarebates.com"],"resourceTypes":["image"]}},
+{"id":63,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||player.aniview.com/script/","initiatorDomains":["odysee.com","pogo.com"],"resourceTypes":["script"]}},
+{"id":64,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pntrac.com/b/","initiatorDomains":["extrarebates.com"],"resourceTypes":["image"]}},
+{"id":65,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pntrs.com/b/","initiatorDomains":["extrarebates.com"],"resourceTypes":["image"]}},
+{"id":66,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||prebid.adnxs.com^","initiatorDomains":["go.cnn.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":67,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pub.doubleverify.com/dvtag/","initiatorDomains":["bbc.com","time.com"],"resourceTypes":["script"]}},
+{"id":68,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||rubiconproject.com/prebid/dynamic/","initiatorDomains":["ask.com","journaldequebec.com"],"resourceTypes":["script"]}},
+{"id":69,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||s.ntv.io/serve/load.js","initiatorDomains":["titantv.com"]}},
+{"id":70,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||solutions.cdn.optable.co/ezoic/sdk.js","initiatorDomains":["open.video"]}},
+{"id":71,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||static.doubleclick.net/instream/ad_status.js","initiatorDomains":["ignboards.com"],"resourceTypes":["script"]}},
+{"id":72,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||survey.g.doubleclick.net^","initiatorDomains":["sporcle.com"],"resourceTypes":["script"]}},
+{"id":73,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||synchrobox.adswizz.com/register2.php","initiatorDomains":["player.amperwave.net","tunein.com"],"resourceTypes":["script"]}},
+{"id":74,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||tpc.googlesyndication.com/pagead/js/*/elements/html/interstitial_ad_frame_","initiatorDomains":["safeframe.googlesyndication.com"],"resourceTypes":["script"]}},
+{"id":75,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||yieldlove.com/v2/yieldlove.js","initiatorDomains":["whatismyip.com"],"resourceTypes":["script"]}},
+{"id":76,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googletagservices.com/tag/js/gpt.js","initiatorDomains":["allestoringen.be","allestoringen.nl","downdetector.ae","downdetector.ca","downdetector.cl","downdetector.co.nz","downdetector.co.uk","downdetector.co.za","downdetector.com","downdetector.com.ar","downdetector.com.au","downdetector.com.br","downdetector.com.co","downdetector.cz","downdetector.dk","downdetector.ec","downdetector.es","downdetector.fi","downdetector.fr","downdetector.gr","downdetector.hk","downdetector.hr","downdetector.hu","downdetector.id","downdetector.ie","downdetector.in","downdetector.it","downdetector.jp","downdetector.mx","downdetector.my","downdetector.no","downdetector.pe","downdetector.ph","downdetector.pk","downdetector.pl","downdetector.pt","downdetector.ro","downdetector.ru","downdetector.se","downdetector.sg","downdetector.sk","downdetector.tw","downdetector.web.tr","xn--allestrungen-9ib.at","xn--allestrungen-9ib.ch","xn--allestrungen-9ib.de"]}},
+{"id":77,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adtng.com/get/","initiatorDomains":["hanime.tv"],"resourceTypes":["sub_frame"]}},
+{"id":78,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adsninja.ca/ads_","initiatorDomains":["androidpolice.com","babygaga.com","backyardboss.net","carbuzz.com","cbr.com","collider.com","dualshockers.com","footballfancast.com","footballleagueworld.co.uk","gamerant.com","givemesport.com","hardcoregamer.com","hotcars.com","howtogeek.com","makeuseof.com","moms.com","movieweb.com","pocket-lint.com","pocketnow.com","screenrant.com","simpleflying.com","thegamer.com","therichest.com","thesportster.com","thethings.com","thetravel.com","topspeed.com","xda-developers.com"],"resourceTypes":["script"]}},
+{"id":79,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adsninja.ca/adsninja_client.js","initiatorDomains":["androidpolice.com","babygaga.com","backyardboss.net","carbuzz.com","cbr.com","collider.com","dualshockers.com","footballfancast.com","footballleagueworld.co.uk","gamerant.com","givemesport.com","hardcoregamer.com","hotcars.com","howtogeek.com","makeuseof.com","moms.com","movieweb.com","pocket-lint.com","pocketnow.com","screenrant.com","simpleflying.com","thegamer.com","therichest.com","thesportster.com","thethings.com","thetravel.com","topspeed.com","xda-developers.com"],"resourceTypes":["script"]}},
+{"id":80,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adsninja.ca^","initiatorDomains":["androidpolice.com","babygaga.com","backyardboss.net","carbuzz.com","cbr.com","collider.com","dualshockers.com","footballfancast.com","footballleagueworld.co.uk","gamerant.com","givemesport.com","hardcoregamer.com","hotcars.com","howtogeek.com","makeuseof.com","moms.com","movieweb.com","pocket-lint.com","pocketnow.com","screenrant.com","simpleflying.com","thegamer.com","therichest.com","thesportster.com","thethings.com","thetravel.com","topspeed.com","xda-developers.com"],"resourceTypes":["stylesheet","xmlhttprequest"]}},
+{"id":81,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googleads.g.doubleclick.net/ads/controlcookies/getcookies","initiatorDomains":["adssettings.google.com"]}},
+{"id":82,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googleads.g.doubleclick.net/ads/preferences/","initiatorDomains":["googleads.g.doubleclick.net"]}},
+{"id":83,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pubads.g.doubleclick.net/ondemand/hls/","initiatorDomains":["history.com"]}},
+{"id":84,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pubads.g.doubleclick.net/ssai/"}},
+{"id":85,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pagead2.googlesyndication.com/tag/js/gpt.js","initiatorDomains":["wunderground.com"],"resourceTypes":["script"]}},
+{"id":86,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/tag/js/gpt.js","initiatorDomains":["accuweather.com","adamtheautomator.com","bestiefy.com","blastingnews.com","blog.nicovideo.jp","bloomberg.com","chromatographyonline.com","cornwalllive.com","devclass.com","digitaltrends.com","edy.rakuten.co.jp","epaper.timesgroup.com","euronews.com","filmweb.pl","formularywatch.com","games.coolgames.com","gearpatrol.com","hoyme.jp","journaldequebec.com","kino.de","laurelberninteriors.com","managedhealthcareexecutive.com","medicaleconomics.com","metropcs.mobi","newsweek.com","nycgo.com","olx.pl","physicianspractice.com","repretel.com","samsclub.com","spiegel.de","standard.co.uk","telsu.fi","thestreet.com","theta.tv","weather.com","wralsportsfan.com"],"resourceTypes":["script","xmlhttprequest"]}},
+{"id":87,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googletagservices.com/tag/js/gpt.js","initiatorDomains":["chegg.com","chelseafc.com","epaper.timesgroup.com","k2radio.com","koel.com","kowb1290.com","nationalreview.com","nationalworld.com","nbcsports.com","scotsman.com","tv-asahi.co.jp","uefa.com","vimeo.com","vlive.tv","voici.fr","windalert.com"]}},
+{"id":88,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gpt/pubads_impl_","initiatorDomains":["accuweather.com","bloomberg.com","chelseafc.com","chromatographyonline.com","cornwalllive.com","digitaltrends.com","downdetector.com","edy.rakuten.co.jp","epaper.timesgroup.com","formularywatch.com","game.anymanager.io","games.coolgames.com","managedhealthcareexecutive.com","medicaleconomics.com","nationalreview.com","nationalworld.com","nbcsports.com","nycgo.com","physicianspractice.com","scotsman.com","telsu.fi","voici.fr","weather.com"]}},
+{"id":89,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/pagead/managed/js/gpt/","initiatorDomains":["adamtheautomator.com","allestoringen.be","allestoringen.nl","aussieoutages.com","canadianoutages.com","downdetector.ae","downdetector.ca","downdetector.co.nz","downdetector.co.uk","downdetector.co.za","downdetector.com","downdetector.com.ar","downdetector.com.br","downdetector.dk","downdetector.es","downdetector.fi","downdetector.fr","downdetector.hk","downdetector.ie","downdetector.in","downdetector.it","downdetector.jp","downdetector.mx","downdetector.no","downdetector.pl","downdetector.pt","downdetector.ru","downdetector.se","downdetector.sg","downdetector.tw","downdetector.web.tr","euronews.com","filmweb.pl","hoyme.jp","ictnews.org","journaldequebec.com","kino.de","samsclub.com","spiegel.de","thestar.co.uk","thestreet.com","xn--allestrungen-9ib.at","xn--allestrungen-9ib.ch","xn--allestrungen-9ib.de","yorkshirepost.co.uk"],"resourceTypes":["script"]}},
+{"id":90,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/pagead/managed/js/gpt/*/pubads_impl.js","initiatorDomains":["blog.nicovideo.jp","laurelberninteriors.com","metropcs.mobi"]}},
+{"id":91,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googleads.g.doubleclick.net/pagead/html/*/zrt_lookup_","initiatorDomains":["ycp.synk-casualgames.com"],"resourceTypes":["sub_frame"]}},
+{"id":92,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js","initiatorDomains":["allb.game-db.tw","battlecats-db.com","cpu-world.com","game.anymanager.io","games.wkb.jp","html5.gamedistribution.com","knowfacts.info","lacoste.com","megagames.com","megaleech.us","newson.us","radioviainternet.nl","real-sports.jp","slideplayer.com","sudokugame.org","tampermonkey.net","thefreedictionary.com"]}},
+{"id":93,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pagead2.googlesyndication.com/pagead/managed/js/*/show_ads_impl","initiatorDomains":["battlecats-db.com","game.anymanager.io","games.wkb.jp","sudokugame.org"],"resourceTypes":["script"]}},
+{"id":94,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pagead2.googlesyndication.com/pagead/managed/js/adsense/*/slotcar_library_","initiatorDomains":["game.anymanager.io","sudokugame.org"],"resourceTypes":["script"]}},
+{"id":95,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||pagead2.googlesyndication.com/pagead/managed/js/gpt/*/pubads_impl.js?","initiatorDomains":["wunderground.com"],"resourceTypes":["script"]}},
+{"id":96,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/pagead/ppub_config","initiatorDomains":["bloomberg.com","independent.co.uk","repretel.com","telsu.fi","weather.com"]}},
+{"id":97,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads-twitter.com/uwt.js","initiatorDomains":["aussiebum.com","factory.pixiv.net"]}},
+{"id":98,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ads-twitter.com/oct.js","initiatorDomains":["ncsoft.jp"]}},
+{"id":99,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adtraction.com^","initiatorDomains":["ebjudande.se"],"resourceTypes":["image"]}},
+{"id":100,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||assoc-amazon.com/widgets/cm?","initiatorDomains":["atcoder.jp"],"resourceTypes":["sub_frame"]}},
+{"id":101,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||c.ad6media.fr/l.js","initiatorDomains":["scan-manga.com"]}},
+{"id":102,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||clj.valuecommerce.com/*/vcushion.min.js"}},
+{"id":103,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||econcal.forexprostools.com^","initiatorDomains":["bloomberg.com"]}},
+{"id":104,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||forexprostools.com^","initiatorDomains":["fx-rashinban.com"],"resourceTypes":["sub_frame"]}},
+{"id":105,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/ads?","initiatorDomains":["blog.nicovideo.jp","edy.rakuten.co.jp","tv-tokyo.co.jp","voici.fr"]}},
+{"id":106,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||g.doubleclick.net/gampad/live/ads?*%2Flemino_instr%","initiatorDomains":["imasdk.googleapis.com"]}},
+{"id":107,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googleadservices.com/pagead/conversion.js","initiatorDomains":["ncsoft.jp"]}},
+{"id":108,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ladsp.com/script-sf/","initiatorDomains":["str.toyokeizai.net"],"resourceTypes":["script"]}},
+{"id":109,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||s0.2mdn.net/ads/studio/Enabler.js","initiatorDomains":["yuukinohana.co.jp"]}},
+{"id":110,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||safeframe.googlesyndication.com/safeframe/","initiatorDomains":["blog.nicovideo.jp"]}},
+{"id":111,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||search.spotxchange.com/vmap/*&content_page_url=www.bsfuji.tv","initiatorDomains":["imasdk.googleapis.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":112,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||smartadserver.com/genericpost","initiatorDomains":["filmweb.pl"]}},
+{"id":113,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||stats.g.doubleclick.net/dc.js","initiatorDomains":["chintaistyle.jp","gyutoro.com"],"resourceTypes":["script"]}},
+{"id":114,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||tpc.googlesyndication.com/archive/","initiatorDomains":["adstransparency.google.com"],"resourceTypes":["image","sub_frame","xmlhttprequest"]}},
+{"id":115,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||tpc.googlesyndication.com/archive/sadbundle/","initiatorDomains":["tpc.googlesyndication.com"],"resourceTypes":["image"]}},
+{"id":116,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||tpc.googlesyndication.com/pagead/js/","initiatorDomains":["googleads.g.doubleclick.net"]}},
+{"id":117,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||trj.valuecommerce.com/vcushion.js"}},
+{"id":118,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||valuecommerce.com^","initiatorDomains":["pointtown.com"],"resourceTypes":["image"]}},
+{"id":119,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||tpc.googlesyndication.com^","initiatorDomains":["ads.google.com"]}},
+{"id":120,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adobedc.demdex.net/ee/v1/identity/","initiatorDomains":["cibc.com","westjet.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":121,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||analytics.amplitude.com^","domainType":"firstParty"}},
+{"id":122,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api-mg2.db-ip.com^","initiatorDomains":["journal-news.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":123,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.amplitude.com^","initiatorDomains":["insiderintelligence.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":124,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.ipinfodb.com^","initiatorDomains":["management30.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":125,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.lab.amplitude.com/v1/vardata?","initiatorDomains":["gaiagps.com"]}},
+{"id":126,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.sprig.com/sdk/1/environments/","initiatorDomains":["developer.salesforce.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":127,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.useinsider.com/api/web/","resourceTypes":["xmlhttprequest"]}},
+{"id":128,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||appdynamics.com/adrum/adrum-","initiatorDomains":["telecharge.com"],"resourceTypes":["script"]}},
+{"id":129,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||asb.co.nz.ssl.d2.sc.omtrdc.net^","initiatorDomains":["asb.co.nz"],"resourceTypes":["xmlhttprequest"]}},
+{"id":130,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||autocomplete.clearbit.com^","resourceTypes":["xmlhttprequest"]}},
+{"id":131,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||bam.nr-data.net^","initiatorDomains":["kapwing.com"],"resourceTypes":["script"]}},
+{"id":132,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||blueconic.net/bostonglobemedia.js","initiatorDomains":["bostonglobe.com"]}},
+{"id":133,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||browser-intake-datadoghq.eu^","initiatorDomains":["sncf-connect.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":134,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||c.lytics.io/api/tag/","initiatorDomains":["time.com"],"resourceTypes":["script"]}},
+{"id":135,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||c.webtrends-optimize.com/acs/","initiatorDomains":["tvlicensing.co.uk"],"resourceTypes":["image","script"]}},
+{"id":136,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn-net.com/cc.js"}},
+{"id":137,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.deviceinf.com^","initiatorDomains":["etail.market"]}},
+{"id":138,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.getblueshift.com/blueshift.js","initiatorDomains":["rentcafe.com"],"resourceTypes":["script"]}},
+{"id":139,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.heapanalytics.com^","initiatorDomains":["libertymutual.com"],"resourceTypes":["script"]}},
+{"id":140,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.intellimize.co/snippet/","initiatorDomains":["talkspace.com"],"resourceTypes":["script"]}},
+{"id":141,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.matomo.cloud/tekuchi.matomo.cloud/matomo.js","initiatorDomains":["berkeleygroup.digital"]}},
+{"id":142,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.mxpnl.com/libs/","initiatorDomains":["get.pumpkin.care"],"resourceTypes":["script"]}},
+{"id":143,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.segment.com/analytics-next/"}},
+{"id":144,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.segment.com/analytics.js/","initiatorDomains":["abstractapi.com","accounts-bc.com","app.cryptotrader.tax","app.joinhandshake.com","driversed.com","fender.com","finerdesk.com","foxbusiness.com","foxnews.com","givingassistant.org","inxeption.io","reuters.com","squaretrade.com","swatches.interiordefine.com"],"resourceTypes":["script"]}},
+{"id":145,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.segment.com/next-integrations/integrations/"}},
+{"id":146,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.segment.com/v1/projects/"}},
+{"id":147,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cdn.sophi.io/assets/","initiatorDomains":["nationalpost.com"],"resourceTypes":["script"]}},
+{"id":148,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||chart-embed.service.newrelic.com^","resourceTypes":["sub_frame","xmlhttprequest"]}},
+{"id":149,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cohesionapps.com/cohesion/cohesion-latest.min.js","initiatorDomains":["frontier.com"]}},
+{"id":150,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cohesionapps.com/preamp/","initiatorDomains":["frontier.com"],"resourceTypes":["sub_frame","xmlhttprequest"]}},
+{"id":151,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||console.statsig.com/_next/","domainType":"firstParty"}},
+{"id":152,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||coremetrics.com*/eluminate.js"}},
+{"id":153,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cqcounter.com^","initiatorDomains":["cqcounter.com"]}},
+{"id":154,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||criteo.com/delivery/","initiatorDomains":["canadiantire.ca"]}},
+{"id":155,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||d41.co/tags/ff-2.min.js","initiatorDomains":["ads.spotify.com"]}},
+{"id":156,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||data.adxcel-ec2.com^","initiatorDomains":["laguardia.edu"],"resourceTypes":["image"]}},
+{"id":157,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||datadoghq-browser-agent.com^","initiatorDomains":["bbcgoodfood.com","cdn.spatialbuzz.com","dashboard.getdriven.app","espn.com","goindigo.in","hungryroot.com","usa.experian.com","wirecutterstore.nytimes.com"],"resourceTypes":["script"]}},
+{"id":158,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ensighten.com^*/Bootstrap.js","initiatorDomains":["americanexpress.com","ba.com","bestbuy.com","britishairways.com","capitalone.com","caranddriver.com","cart.autodesk.com","citi.com","citigold.com.sg","citizensbank.com","dell.com","fidelity.com","france24.com","hp.com","norton.com","rfi.fr","sbs.com.au","sfgate.com","staples.com","target.com","verizonwireless.com","williamhill.com","womenshealthmag.com","zales.com"]}},
+{"id":159,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ensighten.com^*/code/","resourceTypes":["script"]}},
+{"id":160,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ensighten.com^*/scode/","initiatorDomains":["norton.com"],"resourceTypes":["script"]}},
+{"id":161,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ensighten.com^*/serverComponent.php?","resourceTypes":["script"]}},
+{"id":162,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||evergage.com/api2/event/","initiatorDomains":["mbusa.com"]}},
+{"id":163,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||extreme-ip-lookup.com^","initiatorDomains":["bulkbarn.ca"],"resourceTypes":["script"]}},
+{"id":164,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||fastly-analytics.com/debug_resolver","initiatorDomains":["fastly-debug.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":165,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||friendbuy.com^","initiatorDomains":["butcherbox.com"]}},
+{"id":166,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||geoip-db.com/jsonp/","domainType":"thirdParty","resourceTypes":["script"]}},
+{"id":167,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||glookup.info/api/json/","initiatorDomains":["grabify.link"]}},
+{"id":168,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||go-mpulse.net^","initiatorDomains":["costcobusinessdelivery.com"]}},
+{"id":169,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||guce.advertising.com/collectIdentifiers","domainType":"firstParty"}},
+{"id":170,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||identity.mparticle.com^","resourceTypes":["xmlhttprequest"]}},
+{"id":171,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ipv4.seeip.org/jsonip","initiatorDomains":["empire-streaming.app"]}},
+{"id":172,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||js-agent.newrelic.com^","initiatorDomains":["alliantcreditunion.com","giftcards.com","kapwing.com","live.griiip.com"]}},
+{"id":173,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||kameleoon.eu/kameleoon.js","initiatorDomains":["buttercloth.com","jules.com"],"resourceTypes":["script"]}},
+{"id":174,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||lab.eu.amplitude.com^","initiatorDomains":["bluelightcard.co.uk"],"resourceTypes":["xmlhttprequest"]}},
+{"id":175,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||leanplum.com^","initiatorDomains":["arkadium.com"]}},
+{"id":176,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||live.rezync.com^","initiatorDomains":["batteriesplus.com"],"resourceTypes":["script"]}},
+{"id":177,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||lr-ingest.io/LogRocket.min.js","initiatorDomains":["smartcare.com"]}},
+{"id":178,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||mixpanel.com/public/","initiatorDomains":["iframely.net"],"resourceTypes":["sub_frame"]}},
+{"id":179,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||mparticle.com/js/v2/*/mparticle.js","initiatorDomains":["bk.com","bravotv.com","cnbc.com","gymshark.com","motortrendondemand.com","nbcsports.com"],"resourceTypes":["script"]}},
+{"id":180,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||mxpnl.com/libs/mixpanel-*.min.js","initiatorDomains":["change.org","frigidaire.com"]}},
+{"id":181,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||mxpnl.com^","initiatorDomains":["mixpanel.com"]}},
+{"id":182,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||netcoresmartech.com/smartechclient.js","initiatorDomains":["hdfcfund.com"]}},
+{"id":183,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||newrelic.com/nr-*.min.js","initiatorDomains":["surveymonkey.co.uk","surveymonkey.com","surveymonkey.de"]}},
+{"id":184,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||odb.outbrain.com/utils/get?url=","initiatorDomains":["cnn.com"],"resourceTypes":["script"]}},
+{"id":185,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||online-metrix.net/fp/tags.js","initiatorDomains":["donorschoose.org"]}},
+{"id":186,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||openfpcdn.io/botd/v1","initiatorDomains":["collinsdictionary.com"],"resourceTypes":["script"]}},
+{"id":187,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||optimove.net^","initiatorDomains":["app.touchnote.com"]}},
+{"id":188,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ots.webtrends-optimize.com/","initiatorDomains":["tvlicensing.co.uk"],"resourceTypes":["xmlhttprequest"]}},
+{"id":189,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||outbrain.com/outbrain.js","initiatorDomains":["cnn.com"]}},
+{"id":190,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||parsely.com/keys/","initiatorDomains":["wmmr.com","wrif.com"],"resourceTypes":["script"]}},
+{"id":191,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||plausible.io/js/plausible.js","initiatorDomains":["sammobile.com"],"resourceTypes":["script"]}},
+{"id":192,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||prod-backend.jls-sto1.elastx.net/graphql","initiatorDomains":["webcamcollections.com"]}},
+{"id":193,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||reallyfreegeoip.org/json/","initiatorDomains":["thekitchensafe.com"]}},
+{"id":194,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||res-x.com^*/Resonance.aspx?"}},
+{"id":195,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||researchintel.com^*/feedback.asp","initiatorDomains":["intel.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":196,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||rollbar.com^*/rollbar.min.js","initiatorDomains":["rollingstone.com","variety.com","wwd.com"]}},
+{"id":197,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||scorecardresearch.com^*/streamingtag_plugin_jwplayer.js"}},
+{"id":198,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||sephora-track.inside-graph.com/gtm/","initiatorDomains":["sephora.com"]}},
+{"id":199,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||sephora-track.inside-graph.com/ig.js","initiatorDomains":["sephora.com"]}},
+{"id":200,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||simpleanalyticsexternal.com^","initiatorDomains":["inleo.io"],"resourceTypes":["script"]}},
+{"id":201,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||src.litix.io/shakaplayer/*/shakaplayer-mux.js"}},
+{"id":202,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||src.litix.io/videojs/*/videojs-mux.js"}},
+{"id":203,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||statcounter.com/css/packed/statcounter-","domainType":"firstParty","resourceTypes":["stylesheet"]}},
+{"id":204,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||statcounter.com/js/packed/statcounter-","domainType":"firstParty","resourceTypes":["script"]}},
+{"id":205,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||taboola.com/libtrc/*/loader.js","initiatorDomains":["dailymail.co.uk","foxsports.com"]}},
+{"id":206,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||tagcommander.com^*/tc_","resourceTypes":["script"]}},
+{"id":207,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||taplytics.com^","initiatorDomains":["royalbank.com"]}},
+{"id":208,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||trackonomics.net/client/","initiatorDomains":["popsugar.com"],"resourceTypes":["script"]}},
+{"id":209,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||vivocha.com^*/vivocha.js?","initiatorDomains":["kartell.com"],"resourceTypes":["script"]}},
+{"id":210,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||we-stats.com/scripts/","initiatorDomains":["discover.com"],"resourceTypes":["script"]}},
+{"id":211,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||webtrends.com/js/webtrends.min.js","initiatorDomains":["tvlicensing.co.uk"],"resourceTypes":["script"]}},
+{"id":212,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||wpfc.ml/b.gif","initiatorDomains":["holybooks.com"],"resourceTypes":["image"]}},
+{"id":213,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||youvisit.com/SmartScript/","initiatorDomains":["uaf.edu"],"resourceTypes":["script"]}},
+{"id":214,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||youvisit.com/tour/","initiatorDomains":["uaf.edu"],"resourceTypes":["script","sub_frame"]}},
+{"id":215,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||amplitude.com/libs/","initiatorDomains":["b2c.voegol.com.br","elconfidencial.com","kink.com","pdfexpert.com","xe.com"],"resourceTypes":["script"]}},
+{"id":216,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||api.lab.amplitude.com^","initiatorDomains":["watch.outsideonline.com"]}},
+{"id":217,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||flag.lab.amplitude.com^","initiatorDomains":["watch.outsideonline.com"]}},
+{"id":218,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googletagmanager.com/gtm.js","initiatorDomains":["3djuegosguias.com","3djuegospc.com","9to5mac.com","acehardware.com","acornonline.com","adorama.com","ads.spotify.com","aena.es","aeon.co.jp","aeromexico.com","afisha.timepad.ru","airhaifa.com","aliexpress.com","almamedia.fi","ampparit.com","anacondastores.com","animeanime.jp","anond.hatelabo.jp","app.joinhandshake.com","applesfera.com","aruba.it","arvopaperi.fi","atgtickets.com","atlasobscura.com","atptour.com","aussiebum.com","auth.max.com","autobild.de","autoplus.fr","autorevue.cz","avis.com","axeptio.eu","b2c.voegol.com.br","backcountry.com","baywa-re.com","bbcgoodfood.com","benesse-style-care.co.jp","besplatka.ua","beterbed.nl","betten.de","biletix.com","binglee.com.au","bombas.com","book.impress.co.jp","bsa-whitelabel.com","bunte.de","businessinsider.jp","butcherblockco.com","bybit.com","bybitglobal.com","caminteresse.fr","campograndenews.com.br","canadiantire.ca","capital.it","carcareplus.jp","carhartt-wip.com","casa.it","cashier.dmm.co.jp","cashier.dmm.com","ccleaner.com","cdek.ru","cdon.fi","checkout.ao.com","chipotle.com","chronopost.fr","cinemacafe.net","cityheaven.net","ckdtrialfinder.natera.com","clickup.com","cmoa.jp","como.fi","complex.com","compradiccion.com","computerbild.de","coolermaster.com","cora.fr","cosmo-hairshop.de","costco.co.jp","costco.co.uk","courses.monoprix.fr","cram.com","crello.com","currys.co.uk","cyclestyle.net","cyclingnews.com","cypress.io","dazeddigital.com","de.hgtv.com","deejay.it","dengekionline.com","dholic.co.jp","digitalocean.com","directoalpaladar.com","directv.com","dlsite.com","dmax.de","dmv.ca.gov","doodle.com","dropps.com","e15.cz","easternbank.com","eat.co.nz","ecmweb.com","ecovacs.com","edwardjones.com","eki-net.com","elcorteingles.es","elnuevodia.com","enmotive.com","episodi.fi","eprice.it","ergotron.com","espinof.com","euronics.ee","euronics.it","expressvpn.com","famesupport.com","fandom.com","farmaciabolli1833.it","feex.co.il","festoolusa.com","finanzen.at","finanzen.ch","finanzen.net","findernet.com","flets.com","flytap.com","focus.de","formula1.com","fortress.com.hk","fortune.com","freenet-funk.de","froxy.com","fum.fi","gamebusiness.jp","gamespark.jp","genbeta.com","glamusha.ru","globalblue.com","globo.com","gorillamind.com","grandhood.dk","gravitydefyer.com","gumtree.com","harveynorman.co.nz","harveynorman.com.au","hatenacorp.jp","headlightrevolution.com","hepsiburada.com","herculesstands.com","hobbyhall.fi","hobbystock.jp","hokkaido-np.co.jp","homeinspector.org","hostingvergelijker.nl","hotelfountaingate.com.au","idealo.at","idealo.co.uk","idealo.de","idealo.es","idealo.fr","idealo.it","iexprofs.nl","iltalehti.fi","independent.co.uk","inferno.fi","inside-games.jp","insiderstore.com.br","insightsoftware.com","investor.natera.com","iodonna.it","iphoneitalia.com","ireland.ie","j-wave.co.jp","jalan.net","jbhifi.co.nz","jbhifi.com.au","jn.pt","join.kazm.com","journaldunet.com","jreastmall.com","junonline.jp","kakuyomu.jp","karriere.at","karriere.heldele.de","kauppalehti.fi","kedronparkhotel.com.au","kfc.co.jp","kilian-metall.de","kinepolis.be","kinepolis.ch","kinepolis.es","kinepolis.fr","kinepolis.lu","kinepolis.nl","kitamura.jp","komputronik.pl","konami.com","kontan.co.id","la7.it","ladepeche.fr","larousse.fr","lastampa.it","lasvegasentuidioma.com","lbc.co.uk","lecker.de","lequipeur.com","level.travel","libellud.com","life.fi","lift.co.za","linternaute.com","lippu.fi","locautorent.com","loopearplugs.com","luko.eu","m1.com","m2o.it","magazineluiza.com.br","mainichi.jp","makitani.net","mall.heiwa.jp","mangaseek.net","marks.com","mcgeeandco.com","mecindo.no","mediamarkt.nl","medibank.com.au","medibankoshc.com.au","mediuutiset.fi","mercell.com","meritonsuites.com.au","midilibre.fr","mikrobitti.fi","mirapodo.de","mobilmania.cz","montcopa.org","morimotohid.com","mustar.meitetsu.co.jp","mycar-life.com","mysmartprice.com","nanikanokami.github.io","nap-camp.com","net-chuko.com","netcombo.com.br","news-postseven.com","newscafe.ne.jp","nexon.com","nflgamepass.com","ngv.vic.gov.au","nielsendodgechryslerjeepram.com","nihontsushin.com","noelleeming.co.nz","nordvpn.com","nourison.com","nove.tv","nowtv.com.tr","o2.co.uk","oakandfort.com","odia.ig.com.br","oetker-shop.de","okwave.jp","olx.ro","onepodcast.it","online-shop.mb.softbank.jp","online.ysroad.co.jp","onlineshop.ocn.ne.jp","order.fiveguys.com","orpi.com","oxylabs.io","papajohns.com","pccomponentes.com","petsathome.com","petzl.com","pgatoursuperstore.com","philips.com","pioneer.eu","plaion.com","plantsome.ca","plex.tv","pohjanmaanhyvinvointi.fi","poprosa.com","porsche.com","portofoonwinkel.nl","post.ch","posti.fi","pptvhd36.com","primeoak.co.uk","prisjakt.nu","prisonfellowship.org","prizehometickets.com.au","proxyscrape.com","qrcode-monkey.com","radiko.jp","radiobob.de","radiorur.de","rbbtoday.com","reanimal.jp","remax.com.ar","resemom.jp","response.jp","rhbgroup.com","rocketnews24.com","rtl.de","rumba.fi","rustih.ru","rydercup.com","sanwacompany.co.jp","saraiva.com.br","saturn.at","savethechildren.it","scan.netsecurity.ne.jp","sciencesetavenir.fr","scotsman.com","service.smt.docomo.ne.jp","servicing.loandepot.com","shonenjumpplus.com","shop.clifbar.com","shop.moen.com","shoprite.com","sloways.eu","smartbox.com","soranews24.com","soundguys.com","soundi.fi","spektrum.de","sport1.de","sportingnews.com","sportiva.shueisha.co.jp","sportmaster.ru","spyder7.com","stage.parco.jp","store-jp.nintendo.com","str.toyokeizai.net","stressless.com","stuttgarter-nachrichten.de","subscribe.greenbuildingadvisor.com","sunnybankhotel.com.au","superesportes.com.br","support.bose.com","support.brother.com","support.creative.com","support.knivesandtools.com","swarajyamag.com","swb.de","talent.lowes.com","talouselama.fi","tbsradio.jp","teddyfood.com","tekniikkatalous.fi","telia.no","thecw.com","theretrofitsource.com","thesandshotel.com.au","tickethour.com","ticketmaster.ae","ticketmaster.at","ticketmaster.be","ticketmaster.ca","ticketmaster.ch","ticketmaster.cl","ticketmaster.co.il","ticketmaster.co.nz","ticketmaster.co.uk","ticketmaster.co.za","ticketmaster.com","ticketmaster.com.au","ticketmaster.com.br","ticketmaster.com.mx","ticketmaster.cz","ticketmaster.de","ticketmaster.dk","ticketmaster.es","ticketmaster.fi","ticketmaster.fr","ticketmaster.gr","ticketmaster.ie","ticketmaster.it","ticketmaster.nl","ticketmaster.no","ticketmaster.pe","ticketmaster.pl","ticketmaster.se","ticketmaster.sg","tickets.georgiaaquarium.org","tide.com","tilt.fi","time.com","tivi.fi","tixcraft.com","tn.com.ar","tomshw.it","topper.com.br","toyota-forklifts.se","trademe.co.nz","tradera.com","transa.ch","tredz.co.uk","trendencias.com","trendenciashombre.com","trendyol-milla.com","trendyol.com","trespa.info","tribuna.com","truckspring.com","tugatech.com.pt","tumi.com","tv-asahi.co.jp","type.jp","uclabruins.com","unieuro.it","uniqlo.com","upc.pl","upwork.com","uqr.to","uusisuomi.fi","veho.fi","vidaextra.com","video.lacnews24.it","video.repubblica.it","vip.de","virginmedia.com","vitonica.com","viviennewestwood-tokyo.com","vox.de","vtvgo.vn","vuokraovi.com","wamiz.com","watson.ch","watsons.com.tr","willyweather.com.au","workingclassheroes.co.uk","wowma.jp","wpb.shueisha.co.jp","www.gov.pl","xatakamovil.com","xxl.se","ybt.sapporobeer.jp","ymobile.jp","yotsuba-shop.com","youpouch.com","zakzak.co.jp","zazzle.com","zennioptical.com","zf1.tohoku-epco.co.jp","zinio.com","zipair.net","zive.cz","zozo.jp"]}},
+{"id":219,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||google-analytics.com/analytics.js","initiatorDomains":["beinsports.com","brooklinen.com","carnesvizzera.ch","cmoa.jp","ecmweb.com","enmotive.com","healthrangerstore.com","hobbyhall.fi","infoconso-multimedia.fr","jackbox.tv","k2radio.com","koel.com","kowb1290.com","ligtv.com.tr","meritonsuites.com.au","nabortu.ru","news.gamme.com.tw","novatv.bg","papajohns.com","poiskstroek.ru","rzd.ru","saturn.at","schweizerfleisch.ch","skaties.lv","stressless.com","teddyfood.com","tracking.narvar.com","tradera.com","tribuna.com","truwin.com","tuasaude.com","unicef.de","viandesuisse.ch","vox.de","westernunion.com","worldsbiggestpacman.com","xxl.se"]}},
+{"id":220,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googletagmanager.com/gtag/js","initiatorDomains":["17track.net","5ch.io","9to5mac.com","academy.com","acornonline.com","aena.es","afisha.timepad.ru","aliexpress.com","app.joinhandshake.com","carhartt-wip.com","cbslocal.com","checkout.ao.com","cmoa.jp","cnet.com","cram.com","devclass.com","dholic.co.jp","ecmweb.com","ejgiftcards.com","enmotive.com","espressif.com","euronics.ee","factory.pixiv.net","fanpage.it","farmaciabolli1833.it","game.anymanager.io","gamelog.apexlegends-leaksnews.com","globo.com","gmanetwork.com","herculesstands.com","homeinspector.org","honeystinger.com","hostingvergelijker.nl","huion.com","inforesist.org","kawasaki.com","kinepolis.be","kinepolis.ch","kinepolis.es","kinepolis.fr","kinepolis.lu","kinepolis.nl","liene-life.com","livongo.com","m.putlocker.how","malegislature.gov","mall.heiwa.jp","mirrativ.com","modehasen.de","mond.how","montcopa.org","mopar.com","msm-wroclaw.pl","nihontsushin.com","o2.co.uk","oko.sh","oxylabs.io","panflix.com.br","papajohns.com","plex.tv","pptvhd36.com","proxyorb.com","radiosarajevo.ba","redstoneonline.jp","rhbgroup.com","rintraccialamiaspedizione.it","royalcams.com","schwab.com","seatmaps.com","showroom-live.com","skylar.com","slink.ptit.edu.vn","sloways.eu","square-enix.com","starblast.io","supplementmart.com.au","ticketmaster.com","timparty.tim.it","toptal.com","trespa.info","truckspring.com","virginmedia.com","virginplus.ca","webstatus.dev","winefolly.com","winhappy.com","wps.com","xl-bygg.no","zf1.tohoku-epco.co.jp","zipair.net"]}},
+{"id":221,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googletagmanager.com/gtag/destination?","initiatorDomains":["sloways.eu"]}},
+{"id":222,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googleoptimize.com/optimize.js","initiatorDomains":["binglee.com.au","grasshopper.com","in.bookmyshow.com","inquirer.com","investing.com","lacomer.com.mx","lodgecastiron.com","tentree.ca","virginmedia.com"]}},
+{"id":223,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||google-analytics.com/mp/collect?","initiatorDomains":["startse.com"]}},
+{"id":224,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||google-analytics.com/plugins/ua/ec.js","initiatorDomains":["saturn.at","teddyfood.com","xxl.se"]}},
+{"id":225,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||google-analytics.com/plugins/ua/linkid.js","initiatorDomains":["ecmweb.com"]}},
+{"id":226,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||google-analytics.com/ga.js","initiatorDomains":["meritonsuites.com.au","realpage.com"]}},
+{"id":227,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cxense.com/document/search?"}},
+{"id":228,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cxense.com/persisted/execute","initiatorDomains":["nippon.com"]}},
+{"id":229,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cxense.com/public/widget/","initiatorDomains":["bizjournals.com","businessinsider.de","businessinsider.jp","computerbild.de","cxpublic.com","cyclestyle.net","diamond.jp","friday.gold","friday.kodansha.co.jp","handelsblatt.com","harpersbazaar.com","hochi.news","inquirer.com","j-cast.com","journaldemontreal.com","journaldequebec.com","ksml.fi","mainichi.jp","marketwatch.com","nikkansports.com","nippon.com","rikejo.jp","savonsanomat.fi","shueisha.co.jp","tn.com.ar","tvnet.lv","wsj.com"]}},
+{"id":230,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cxense.com/cx.cce.js","initiatorDomains":["bizjournals.com","businessinsider.de","cxpublic.com","diamond.jp","handelsblatt.com","harpersbazaar.com","hochi.news","inquirer.com","j-cast.com","mainichi.jp","marketwatch.com","nikkansports.com","shueisha.co.jp","tarzanweb.jp","tn.com.ar","tvnet.lv","wsj.com"]}},
+{"id":231,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||cxense.com/cx.js","initiatorDomains":["13.cl","bizjournals.com","businessinsider.de","businessinsider.jp","computerbild.de","cyclestyle.net","diamond.jp","gizmodo.jp","handelsblatt.com","harpersbazaar.com","hochi.news","inquirer.com","j-cast.com","journaldequebec.com","ksml.fi","mainichi.jp","marketwatch.com","nikkansports.com","nippon.com","savonsanomat.fi","shueisha.co.jp","str.toyokeizai.net","tarzanweb.jp","tn.com.ar","tv-tokyo.co.jp","tvnet.lv","wsj.com"]}},
+{"id":232,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||imrworldwide.com/novms/js/2/ggc","initiatorDomains":["9now.com.au","adelaidenow.com.au","advertiser.com.au","bestrecipes.com.au","byronnews.com.au","cairnspost.com.au","coffscoastadvocate.com.au","couriermail.com.au","dailyexaminer.com.au","espn.com","frasercoastchronicle.com.au","gattonstar.com.au","geelongadvertiser.com.au","gladstoneobserver.com.au","goldcoastbulletin.com.au","heraldsun.com.au","ipswichadvertiser.com.au","la7.it","news-mail.com.au","news.com.au","noosanews.com.au","ntnews.com.au","sky.it","sunshinecoastdaily.com.au","theaustralian.com.au","themercury.com.au","theweeklytimes.com.au","townsvillebulletin.com.au","tvnow.de","video.corriere.it","weeklytimesnow.com.au","whitsundaytimes.com.au"],"resourceTypes":["script"]}},
+{"id":233,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||imrworldwide.com/conf/","initiatorDomains":["nbcolympics.com"],"resourceTypes":["script"]}},
+{"id":234,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||imrworldwide.com/v60.js","initiatorDomains":["adelaidenow.com.au","advertiser.com.au","bestrecipes.com.au","byronnews.com.au","cairnspost.com.au","coffscoastadvocate.com.au","corriereadriatico.it","couriermail.com.au","dailyexaminer.com.au","fanpage.it","frasercoastchronicle.com.au","gattonstar.com.au","geelongadvertiser.com.au","gladstoneobserver.com.au","goldcoastbulletin.com.au","heraldsun.com.au","huffingtonpost.it","ilgazzettino.it","ilmattino.it","ilmessaggero.it","ipswichadvertiser.com.au","la7.it","last.fm","leggo.it","musicfeeds.com.au","news-mail.com.au","noosanews.com.au","ntnews.com.au","nzherald.co.nz","quotidianodipuglia.it","realestateview.com.au","sf.se","sunshinecoastdaily.com.au","theaustralian.com.au","themercury.com.au","theweeklytimes.com.au","threenow.co.nz","townsvillebulletin.com.au","video.deejay.it","video.espresso.repubblica.it","video.ilsecoloxix.it","video.lastampa.it","video.repubblica.it","weatherchannel.com.au","weeklytimesnow.com.au","whitsundaytimes.com.au"]}},
+{"id":235,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||mpsnare.iesnare.com^","initiatorDomains":["aswbe.ana.co.jp","citi.com","citibank.com","jbhifi.com.au","login.skype.com","oreillyauto.com","power.fi","princessauto.com","ringcentral.com","screwfix.com","secure.coventrybuildingsociety.co.uk","usbank.com","verkkokauppa.com","vitacost.com","westernunion.com"],"resourceTypes":["script"]}},
+{"id":236,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ingest.sentry.io/api/","initiatorDomains":["core.app","orionprotocol.io","play.tv3.lv","tesco.com","tesco.hu"],"resourceTypes":["xmlhttprequest"]}},
+{"id":237,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||ci-mpsnare.iovation.com/snare.js","initiatorDomains":["equifax.ca"]}},
+{"id":238,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||omtrdc.net^*/mbox/json?","initiatorDomains":["absa.co.za","att.com","pnc.com","vodafone.it"],"resourceTypes":["xmlhttprequest"]}},
+{"id":239,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||gs.statcounter.com/chart.php","domainType":"thirdParty","resourceTypes":["script"]}},
+{"id":240,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||statcounter.com/js//fusioncharts.charts.js"}},
+{"id":241,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||statcounter.com/js/fusioncharts.js"}},
+{"id":242,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||www.statcounter.com/images/","domainType":"thirdParty","resourceTypes":["image"]}},
+{"id":243,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||googletagmanager.com/gtm.js","initiatorDomains":["blaklader.at","blaklader.be","blaklader.ca","blaklader.com","blaklader.cz","blaklader.de","blaklader.dk","blaklader.ee","blaklader.es","blaklader.fi","blaklader.fr","blaklader.ie","blaklader.it","blaklader.nl","blaklader.no","blaklader.pl","blaklader.se","blaklader.uk"]}},
+{"id":244,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||bugsnag.com^","domainType":"firstParty","initiatorDomains":["app.bugsnag.com"]}},
+{"id":245,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||adobe.com.ssl.d1.sc.omtrdc.net^","initiatorDomains":["www.adobe.com"],"resourceTypes":["xmlhttprequest"]}},
+{"id":246,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||online-metrix.net^","initiatorDomains":["eki-net.com"],"resourceTypes":["script"]}},
+{"id":247,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||p11.techlab-cdn.com^","initiatorDomains":["wizzair.com"]}},
+{"id":248,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||sc.omtrdc.net^","initiatorDomains":["cibc.com"]}},
+{"id":249,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||omtrdc.net/b/ss/","initiatorDomains":["ba.com","britishairways.com","halifax-online.co.uk"],"resourceTypes":["image"]}},
+{"id":250,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||omtrdc.net/rest/","resourceTypes":["xmlhttprequest"]}},
+{"id":251,"priority":2,"action":{"type":"allow"},"condition":{"urlFilter":"||heatmap.it^","initiatorDomains":["heatmap.com","heatmap.it","heatmap.me","heatmap.org"]}}
 ]

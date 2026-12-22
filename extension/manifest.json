@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Nook",
-  "version": "2.0.1",
-  "description": "Limpieza y rendimiento web: anuncios, cookies, notificaciones, YouTube, Twitch, URLs y control de video. Ligero, local, sin telemetría.",
+  "version": "2.1.0",
+  "description": "Limpieza web: anuncios, cookies, notificaciones, YouTube, Twitch, URLs y control de video. Ligero, local, sin telemetría.",
   "permissions": ["storage", "declarativeNetRequest"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
@@ -12,7 +12,10 @@
   },
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
   "declarative_net_request": {
-    "rule_resources": [{ "id": "ads", "enabled": true, "path": "rules.json" }]
+    "rule_resources": [
+      { "id": "ads", "enabled": true, "path": "rules.json" },
+      { "id": "urls", "enabled": true, "path": "rules-urls.json" }
+    ]
   },
   "content_scripts": [
     {
@@ -21,7 +24,6 @@
         "content/_toggle.js",
         "content/cosmetic.js",
         "content/cookies.js",
-        "content/perf.js",
         "content/cleanurls.js",
         "content/videocontrol.js",
         "content/notif-ctrl.js"

@@ -1,10 +1,23 @@
-// Helper compartido: inyecta/retira una hoja de estilo según un interruptor de storage.
-// Se incluye al inicio de cada bundle de content scripts (es idempotente).
+// Helpers compartidos. Se incluyen al inicio de cada bundle de content scripts (idempotente).
 (() => {
-  if (globalThis.nookStyle) return;
+  if (globalThis.nookSetting) return;
 
-  globalThis.nookStyle = function (key, defaultOn, css, id) {
-    function apply(on) {
+  const paused = (list) =>
+    list.some((h) => location.hostname === h || location.hostname.endsWith("." + h));
+
+  // Llama a cb(encendido) al cargar y en cada cambio. Un sitio en pausa cuenta como apagado.
+  globalThis.nookSetting = (key, defaultOn, cb) => {
+    const read = () =>
+      chrome.storage.local.get({ [key]: defaultOn, paused: [] }, (r) => cb(r[key] && !paused(r.paused)));
+    read();
+    chrome.storage.onChanged.addListener((c, a) => {
+      if (a === "local" && (c[key] || c.paused)) read();
+    });
+  };
+
+  // Inyecta o retira una hoja de estilo según el ajuste.
+  globalThis.nookStyle = (key, defaultOn, css, id) =>
+    nookSetting(key, defaultOn, (on) => {
       const el = document.getElementById(id);
       if (on && !el) {
         const s = document.createElement("style");
@@ -14,10 +27,5 @@
       } else if (!on && el) {
         el.remove();
       }
-    }
-    chrome.storage.local.get({ [key]: defaultOn }, (r) => apply(r[key]));
-    chrome.storage.onChanged.addListener((c, a) => {
-      if (a === "local" && c[key]) apply(c[key].newValue);
     });
-  };
 })();

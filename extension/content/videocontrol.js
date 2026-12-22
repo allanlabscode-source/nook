@@ -41,8 +41,5 @@
     true
   );
 
-  chrome.storage.local.get({ videocontrol: false }, (r) => (on = r.videocontrol));
-  chrome.storage.onChanged.addListener((c, a) => {
-    if (a === "local" && c.videocontrol) on = c.videocontrol.newValue;
-  });
+  nookSetting("videocontrol", false, (v) => (on = v));
 })();

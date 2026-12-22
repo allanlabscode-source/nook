@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>Ocho tweaks. Una extensión. Cero ruido.</b><br>
+  <b>Siete tweaks. Una extensión. Cero ruido.</b><br>
   <sub>
     <a href="#qué-es">Qué es</a> ·
     <a href="#tweaks">Tweaks</a> ·
@@ -26,9 +26,9 @@
 
 Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks pequeños**, cada uno hace una sola cosa, empaquetados en una única extensión para no multiplicar procesos de fondo.
 
-- **Ultraligero.** ~33 KB en total, ~16 KB de JavaScript. Sin paso de compilación, sin librerías.
+- **Ultraligero.** Unos 15 KB de JavaScript, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
-- **Modular.** Cada tweak tiene su interruptor. Un tweak apagado no trabaja: su script sale en la primera línea.
+- **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
 
 <br>
 
@@ -36,11 +36,10 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 
 | | Tweak | Qué hace | Por defecto |
 |:-:|---|---|:-:|
-| <img src="assets/tweaks/adblock.svg" width="22" alt=""> | **Anuncios** | Bloquea 58 dominios de anuncios y rastreo a nivel de red, y colapsa los huecos que dejan en la página. | `ON` |
+| <img src="assets/tweaks/adblock.svg" width="22" alt=""> | **Anuncios** | Bloquea 5.398 dominios de anuncios y rastreo a nivel de red, con excepciones para no romper sitios, y colapsa los huecos que dejan en la página. | `ON` |
 | <img src="assets/tweaks/cookies.svg" width="22" alt=""> | **Cookies** | Oculta los banners de consentimiento y sus capas oscuras, y te devuelve el scroll. | `ON` |
 | <img src="assets/tweaks/notif.svg" width="22" alt=""> | **Notificaciones** | Silencia el "¿permitir notificaciones?". Los sitios que ya autorizaste siguen funcionando. | `ON` |
-| <img src="assets/tweaks/perf.svg" width="22" alt=""> | **Rendimiento** | Difiere imágenes e iframes fuera de pantalla y el render de bloques largos. Lo visible carga primero. | `ON` |
-| <img src="assets/tweaks/cleanurls.svg" width="22" alt=""> | **Enlaces** | Quita `utm_*`, `fbclid`, `gclid`, `si` y compañía de las URLs que copias. | `ON` |
+| <img src="assets/tweaks/cleanurls.svg" width="22" alt=""> | **Enlaces** | Quita `utm_*`, `fbclid`, `gclid`, `si` y compañía de las URLs que copias, y los más comunes también al abrir un enlace. | `ON` |
 | <img src="assets/tweaks/ytclean.svg" width="22" alt=""> | **YouTube** | Fuera Shorts, pantallas finales, mixes automáticos, modo ambiente y botones que nadie usa. | `ON` |
 | <img src="assets/tweaks/twclean.svg" width="22" alt=""> | **Twitch** | Fuera banners de subs y Drops, Prime Loot, overlays sobre el video y carruseles promocionales. | `ON` |
 | <img src="assets/tweaks/videocontrol.svg" width="22" alt=""> | **Video** | Velocidad y Picture-in-Picture por teclado en cualquier `<video>`. | `OFF` |
@@ -75,7 +74,8 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
     <td>
       Un clic en el icono abre una lista de interruptores. Nada más.<br><br>
       Sin pestañas, sin ajustes escondidos, sin onboarding. El panel sigue el tema claro u oscuro de tu sistema, y los cambios se aplican al instante en las pestañas abiertas.<br><br>
-      Pasa el cursor sobre un tweak para ver qué hace exactamente.
+      Pasa el cursor sobre un tweak para ver qué hace exactamente.<br><br>
+      ¿Una web se ve mal? <b>Pausar en este sitio</b> apaga Nook solo ahí, bloqueo de red incluido.
     </td>
   </tr>
 </table>
@@ -116,9 +116,9 @@ Nook pide solo lo que usa:
 
 | Permiso | Para qué |
 |---|---|
-| `storage` | Guardar en tu navegador qué tweaks están encendidos. |
-| `declarativeNetRequest` | Bloquear dominios de anuncios con reglas que evalúa el propio navegador. Nook nunca ve tus peticiones. |
-| Acceso a sitios | Aplicar los tweaks dentro de las páginas. YouTube y Twitch reciben su script solo en sus propios dominios. |
+| `storage` | Guardar en tu navegador qué tweaks están encendidos y qué sitios están en pausa. |
+| `declarativeNetRequest` | Bloquear dominios de anuncios y limpiar URLs con reglas que evalúa el propio navegador. Nook nunca ve tus peticiones. |
+| Acceso a sitios | Aplicar los tweaks dentro de las páginas y saber qué sitio pausar. YouTube y Twitch reciben su script solo en sus propios dominios. |
 
 No pide `tabs`, `history`, `cookies` ni `webRequest`. No hay una sola petición de red saliente en el código.
 
@@ -130,14 +130,14 @@ No pide `tabs`, `history`, `cookies` ni `webRequest`. No hay una sola petición 
 extension/
 ├── manifest.json        Manifest V3
 ├── background.js        enciende/apaga las reglas de red
-├── rules.json           59 reglas: 1–35 anuncios · 101–123 rastreadores · 200 pixel de Facebook
+├── rules.json           bloqueo: 5.398 dominios + 249 excepciones (lo genera tools/build-rules.py)
+├── rules-urls.json      parámetros de rastreo que se quitan al navegar
 ├── content/
-│   ├── _toggle.js       helper compartido: inyecta o retira CSS según el interruptor
+│   ├── _toggle.js       helpers compartidos: ajustes, pausa por sitio e inyección de CSS
 │   ├── cosmetic.js      ┐
 │   ├── cookies.js       │ tweaks de solo CSS: una línea cada uno
 │   ├── youtube.js       │
 │   ├── twitch.js        ┘
-│   ├── perf.js          carga diferida y content-visibility
 │   ├── cleanurls.js     limpieza al copiar
 │   ├── videocontrol.js  atajos de video
 │   ├── notif-ctrl.js    puente entre el ajuste y la página
@@ -146,7 +146,7 @@ extension/
 └── icons/               icon.svg + 16 · 48 · 128 px
 ```
 
-La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o no) una hoja de estilo. Solo Rendimiento, Enlaces, Video y Notificaciones ejecutan lógica, y lo justo.
+La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o no) una hoja de estilo. Solo Enlaces, Video y Notificaciones ejecutan lógica, y lo justo.
 
 **Lenguajes**
 
@@ -171,8 +171,9 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 - **YouTube y Twitch cambian su HTML a menudo.** Algún selector puede dejar de funcionar hasta la siguiente versión.
 - **Cookies oculta, no rechaza.** El banner desaparece, pero el sitio no recibe un "rechazo" formal.
 - **Notificaciones impide autorizar sitios nuevos.** Para permitir uno, apaga el tweak un momento o usa los ajustes del sitio.
-- **Enlaces solo limpia el texto que copias de la página.** "Copiar dirección del enlace" y la barra de direcciones pertenecen al navegador.
+- **"Copiar dirección del enlace" no se limpia.** Ese menú pertenece al navegador; el enlace se limpia al abrirlo.
 - **Video no alcanza reproductores dentro de iframes de otro dominio.**
+- **Los anuncios dentro de los videos de YouTube no se bloquean.** Cambian a menudo y exigen mantenimiento constante.
 - **No suspende pestañas.** Para eso está el Ahorro de memoria de Chrome, en `chrome://settings/performance`.
 - Requiere Chrome/Edge 111+ o Firefox 128+.
 
@@ -183,6 +184,8 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 ## Licencia
 
 Nook es software libre: puedes descargarlo y usarlo sin coste. El código se publica bajo la [GNU Affero General Public License v3.0](LICENSE).
+
+La lista de bloqueo deriva de [EasyList y EasyPrivacy](https://easylist.to/), de The EasyList authors, usadas bajo GPLv3. La selección de dominios se apoya en la lista de [Peter Lowe](https://pgl.yoyo.org/adservers/).
 
 <br>
 
