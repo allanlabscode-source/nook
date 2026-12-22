@@ -1,5 +1,15 @@
 # Historial de versiones
 
+## 2.2.0
+
+**Nuevo**
+- Dos ediciones gratuitas: **Nook Lite** (lo esencial) y **Nook Pro** (todo), cada una con su icono.
+- **Búsqueda**, **Flotantes** y **Movimiento**.
+- Política de privacidad y aviso legal.
+
+**Corregido**
+- El README anunciaba compatibilidad con Firefox sin haberla probado. Se retira.
+
 ## 2.1.0
 
 **Nuevo**

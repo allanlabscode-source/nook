@@ -6,7 +6,7 @@
 </head>
 <body>
   <header>
-    <span class="brand">Nook</span>
+    <span class="brand">Nook Pro</span>
     <span class="ver" id="ver"></span>
   </header>
 
@@ -27,6 +27,7 @@
       <span>Enlaces<small>sin rastreo</small></span>
       <input type="checkbox" id="cleanurls"></label></li>
 
+    <!-- <pro> -->
     <li><label title="Shorts, pantallas finales, mixes y botones promocionales">
       <span>YouTube<small>limpieza</small></span>
       <input type="checkbox" id="ytclean"></label></li>
@@ -35,15 +36,29 @@
       <span>Twitch<small>limpieza</small></span>
       <input type="checkbox" id="twclean"></label></li>
 
+    <li><label title="Oculta los resultados patrocinados de Google y Bing">
+      <span>Búsqueda<small>sin patrocinados</small></span>
+      <input type="checkbox" id="search"></label></li>
+
+    <li><label title="Oculta burbujas de chat de soporte y el aviso de inicio de sesión con Google">
+      <span>Flotantes<small>chats y avisos</small></span>
+      <input type="checkbox" id="floating"></label></li>
+
+    <li><label title="Las animaciones de las páginas saltan al final">
+      <span>Movimiento<small>menos animaciones</small></span>
+      <input type="checkbox" id="motion"></label></li>
+
     <li><label title="Alt+1/2/3/4 velocidad · Alt+P Picture-in-Picture">
       <span>Video<small>Alt+1…4 · Alt+P</small></span>
       <input type="checkbox" id="videocontrol"></label></li>
+    <!-- </pro> -->
   </ul>
 
-  <button type="button" id="pause" title="Apaga Nook solo en este sitio y recarga la página" hidden></button>
+  <button type="button" id="pause" class="btn" title="Apaga Nook solo en este sitio y recarga la página" hidden></button>
 
   <p class="note" id="notifNote">Bloquea nuevas solicitudes de notificación.</p>
 
+  <script src="../defaults.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

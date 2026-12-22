@@ -1,12 +1,4 @@
-const DEFAULTS = {
-  adblock: true,
-  ytclean: true,
-  twclean: true,
-  cookies: true,
-  notif: true,
-  cleanurls: true,
-  videocontrol: false
-};
+importScripts("defaults.js");
 
 // Ajuste → conjunto de reglas de red que enciende.
 const RULESETS = { adblock: "ads", cleanurls: "urls" };

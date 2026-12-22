@@ -1,13 +1,3 @@
-const DEFAULTS = {
-  adblock: true,
-  cookies: true,
-  notif: true,
-  cleanurls: true,
-  ytclean: true,
-  twclean: true,
-  videocontrol: false
-};
-
 const note = document.getElementById("notifNote");
 const pause = document.getElementById("pause");
 

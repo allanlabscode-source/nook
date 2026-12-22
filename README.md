@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>Siete tweaks. Una extensión. Cero ruido.</b><br>
+  <b>Dos ediciones. Gratis. Cero ruido.</b><br>
   <sub>
     <a href="#qué-es">Qué es</a> ·
     <a href="#tweaks">Tweaks</a> ·
@@ -26,7 +26,16 @@
 
 Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks pequeños**, cada uno hace una sola cosa, empaquetados en una única extensión para no multiplicar procesos de fondo.
 
-- **Ultraligero.** Unos 15 KB de JavaScript, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
+| | <img src="tools/lite-icons/icon.svg" width="36" alt=""><br>**Nook Lite** | <img src="extension/icons/icon.svg" width="36" alt=""><br>**Nook Pro** |
+|---|:-:|:-:|
+| Anuncios · Cookies · Notificaciones · Enlaces | ✓ | ✓ |
+| Pausar en un sitio | ✓ | ✓ |
+| YouTube · Twitch · Búsqueda | | ✓ |
+| Flotantes · Movimiento · Video | | ✓ |
+
+Las dos son gratis, de código abierto y piden los mismos permisos. Instala solo una: Pro ya incluye todo lo de Lite.
+
+- **Ultraligero.** Unos 16 KB de JavaScript (9 KB en Lite), sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
 
@@ -42,6 +51,9 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 | <img src="assets/tweaks/cleanurls.svg" width="22" alt=""> | **Enlaces** | Quita `utm_*`, `fbclid`, `gclid`, `si` y compañía de las URLs que copias, y los más comunes también al abrir un enlace. | `ON` |
 | <img src="assets/tweaks/ytclean.svg" width="22" alt=""> | **YouTube** | Fuera Shorts, pantallas finales, mixes automáticos, modo ambiente y botones que nadie usa. | `ON` |
 | <img src="assets/tweaks/twclean.svg" width="22" alt=""> | **Twitch** | Fuera banners de subs y Drops, Prime Loot, overlays sobre el video y carruseles promocionales. | `ON` |
+| <img src="assets/tweaks/search.svg" width="22" alt=""> | **Búsqueda** | Oculta los resultados patrocinados de Google y Bing. | `ON` |
+| <img src="assets/tweaks/floating.svg" width="22" alt=""> | **Flotantes** | Oculta burbujas de chat de soporte y el aviso "Iniciar sesión con Google". | `OFF` |
+| <img src="assets/tweaks/motion.svg" width="22" alt=""> | **Movimiento** | Las animaciones de las páginas saltan al final. | `OFF` |
 | <img src="assets/tweaks/videocontrol.svg" width="22" alt=""> | **Video** | Velocidad y Picture-in-Picture por teclado en cualquier `<video>`. | `OFF` |
 
 <details>
@@ -88,25 +100,18 @@ Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
 
 **Chrome · Edge · Brave · Opera · Vivaldi**
 
-1. Descarga el `.zip` desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
+1. Descarga `nook-pro` o `nook-lite` (`.zip`) desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
 2. Abre `chrome://extensions` (en Edge, `edge://extensions`).
 3. Activa **Modo de desarrollador**, arriba a la derecha.
-4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta **`nook`**, la que contiene `manifest.json`.
+4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta descomprimida, la que contiene `manifest.json`.
 5. Fija el icono desde el menú de extensiones 🧩.
 
 > [!IMPORTANT]
 > El navegador lee la extensión desde esa carpeta. Si la mueves o la borras, Nook deja de funcionar.
 
-**Firefox 128+**
-
-1. Abre `about:debugging#/runtime/this-firefox`.
-2. **Cargar complemento temporal** → elige `nook/manifest.json`.
-
-La instalación temporal se pierde al cerrar Firefox; para dejarla permanente hay que firmar el paquete en addons.mozilla.org.
-
 **Actualizar**
 
-Descarga la nueva versión desde Releases, reemplaza la carpeta `nook` y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`.
+Descarga la nueva versión desde Releases, reemplaza la carpeta y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`.
 
 <br>
 
@@ -122,6 +127,8 @@ Nook pide solo lo que usa:
 
 No pide `tabs`, `history`, `cookies` ni `webRequest`. No hay una sola petición de red saliente en el código.
 
+Detalle completo en la [política de privacidad](PRIVACIDAD.md) y el [aviso legal](AVISO-LEGAL.md).
+
 <br>
 
 ## Cómo está hecho
@@ -130,6 +137,7 @@ No pide `tabs`, `history`, `cookies` ni `webRequest`. No hay una sola petición 
 extension/
 ├── manifest.json        Manifest V3
 ├── background.js        enciende/apaga las reglas de red
+├── defaults.js          valores por defecto
 ├── rules.json           bloqueo: 5.398 dominios + 249 excepciones (lo genera tools/build-rules.py)
 ├── rules-urls.json      parámetros de rastreo que se quitan al navegar
 ├── content/
@@ -137,7 +145,10 @@ extension/
 │   ├── cosmetic.js      ┐
 │   ├── cookies.js       │ tweaks de solo CSS: una línea cada uno
 │   ├── youtube.js       │
-│   ├── twitch.js        ┘
+│   ├── twitch.js        │
+│   ├── search.js        │
+│   ├── floating.js      │
+│   ├── motion.js        ┘
 │   ├── cleanurls.js     limpieza al copiar
 │   ├── videocontrol.js  atajos de video
 │   ├── notif-ctrl.js    puente entre el ajuste y la página
@@ -147,6 +158,8 @@ extension/
 ```
 
 La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o no) una hoja de estilo. Solo Enlaces, Video y Notificaciones ejecutan lógica, y lo justo.
+
+`python3 tools/build.py` genera los zip de las dos ediciones desde esta misma carpeta.
 
 **Lenguajes**
 
@@ -175,7 +188,7 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 - **Video no alcanza reproductores dentro de iframes de otro dominio.**
 - **Los anuncios dentro de los videos de YouTube no se bloquean.** Cambian a menudo y exigen mantenimiento constante.
 - **No suspende pestañas.** Para eso está el Ahorro de memoria de Chrome, en `chrome://settings/performance`.
-- Requiere Chrome/Edge 111+ o Firefox 128+.
+- Requiere Chrome o Edge 111+. Firefox no está soportado por ahora.
 
 </details>
 

@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Nook",
-  "version": "2.1.0",
-  "description": "Limpieza web: anuncios, cookies, notificaciones, YouTube, Twitch, URLs y control de video. Ligero, local, sin telemetría.",
+  "name": "Nook Pro",
+  "version": "2.2.0",
+  "description": "Limpieza web: anuncios, cookies, notificaciones, YouTube, Twitch, búsqueda, enlaces y control de video. Ligero, local, sin telemetría.",
+  "minimum_chrome_version": "111",
   "permissions": ["storage", "declarativeNetRequest"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
@@ -26,7 +27,9 @@
         "content/cookies.js",
         "content/cleanurls.js",
         "content/videocontrol.js",
-        "content/notif-ctrl.js"
+        "content/notif-ctrl.js",
+        "content/floating.js",
+        "content/motion.js"
       ],
       "run_at": "document_start"
     },
@@ -39,6 +42,11 @@
     {
       "matches": ["*://*.youtube.com/*"],
       "js": ["content/_toggle.js", "content/youtube.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://www.google.com/*", "*://www.google.cl/*", "*://www.google.es/*", "*://www.google.com.mx/*", "*://www.google.com.ar/*", "*://www.google.com.co/*", "*://www.google.com.pe/*", "*://www.bing.com/*"],
+      "js": ["content/_toggle.js", "content/search.js"],
       "run_at": "document_start"
     },
     {
