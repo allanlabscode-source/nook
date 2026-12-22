@@ -4,7 +4,8 @@ nookStyle(
   true,
   // --- barra del reproductor: botones redundantes ---
   ".ytp-size-button,.ytp-miniplayer-button,.ytp-remote-button," +
-    ".ytp-autonav-toggle-button-container," +
+    // el botón entero, no solo su contenido: si no, queda un hueco de 48px que aún recibe clics
+    ".ytp-autonav-toggle,.ytp-button:has(>.ytp-autonav-toggle-button-container)," +
     "button.ytp-button[aria-label*='Cast'],button.ytp-button[aria-label*='Transmitir']" +
     "{display:none!important}" +
     // --- modo ambiente (resplandor tras el video) ---
@@ -34,6 +35,7 @@ nookStyle(
     "ytd-badge-supported-renderer[aria-label*='Promo' i]" +
     "{display:none!important}" +
     // --- botones promocionales bajo el video (Gracias/Clip/Descargar) ---
+    "ytd-watch-metadata ytd-download-button-renderer," +
     "ytd-watch-metadata yt-button-view-model:has(button[aria-label*='Clip' i])," +
     "ytd-watch-metadata yt-button-view-model:has(button[aria-label*='Thanks' i])," +
     "ytd-watch-metadata yt-button-view-model:has(button[aria-label*='Gracias' i])," +

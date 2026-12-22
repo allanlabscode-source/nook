@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nook",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Limpieza y rendimiento web: anuncios, cookies, notificaciones, YouTube, Twitch, URLs y control de video. Ligero, local, sin telemetría.",
   "permissions": ["storage", "declarativeNetRequest"],
   "host_permissions": ["<all_urls>"],
