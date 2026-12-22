@@ -26,14 +26,16 @@ for name, (title, blocks, unused, description) in EDITIONS.items():
     for doc in ("LICENSE", "PRIVACIDAD.md", "AVISO-LEGAL.md"):
         shutil.copy(ROOT / doc, out)
     m = json.loads((out / "manifest.json").read_text())
+    for f in unused:
+        (out / f).unlink()
+    for p in [p for p in out.rglob("*") if p.suffix in (".js", ".html", ".css")]:
+        s = p.read_text()
+        for b in blocks:
+            s = re.sub(rf"[^\n]*<{b}>.*?</{b}>[^\n]*\n", "", s, flags=re.S)
+        # los marcadores de bloque no se publican, ni en Developer
+        s = re.sub(r"[^\n]*</?(?:dev|pro)>[^\n]*\n", "", s)
+        p.write_text(s.replace(">Nook Developer<", f">{title}<").rstrip() + "\n")
     if blocks:
-        for f in unused:
-            (out / f).unlink()
-        for p in [p for p in out.rglob("*") if p.suffix in (".js", ".html", ".css")]:
-            s = p.read_text()
-            for b in blocks:
-                s = re.sub(rf"[^\n]*<{b}>.*?</{b}>[^\n]*\n", "", s, flags=re.S)
-            p.write_text(s.replace(">Nook Developer<", f">{title}<").rstrip() + "\n")
         shutil.copytree(ROOT / "tools" / f"{name[5:]}-icons", out / "icons", dirs_exist_ok=True)
         m["name"], m["description"], m["minimum_chrome_version"] = title, description, "111"
         m["permissions"] = ["storage", "declarativeNetRequest"]
