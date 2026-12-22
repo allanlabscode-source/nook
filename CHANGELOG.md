@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 2.0.1
+
+**Corregido**
+- **YouTube**: ocultar la reproducción automática dejaba un hueco en la barra del reproductor. También se oculta el botón Descargar en su formato actual.
+- **Twitch**: Prime Loot vuelve a ocultarse, y los paneles de extensiones bajo el stream ya no desaparecen.
+- **Cookies**: ya no altera el scroll de todas las webs, solo cuando lo bloquea un gestor de cookies conocido. Tampoco oculta elementos ajenos cuyo texto contiene "cookie".
+
 ## 2.0 — Nook
 
 El proyecto cambia de nombre (antes LiteKit) y se reorganiza alrededor de una idea: tweaks pequeños e independientes.

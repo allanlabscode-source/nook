@@ -88,7 +88,7 @@ Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
 
 **Chrome · Edge · Brave · Opera · Vivaldi**
 
-1. Descarga `nook-v2.0.0.zip` desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
+1. Descarga el `.zip` desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
 2. Abre `chrome://extensions` (en Edge, `edge://extensions`).
 3. Activa **Modo de desarrollador**, arriba a la derecha.
 4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta **`nook`**, la que contiene `manifest.json`.
