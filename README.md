@@ -203,9 +203,7 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 
 ## Limitaciones
 
-<details>
-<summary>Lo que Nook no hace, y por qué</summary>
-<br>
+Lo que Nook no hace, y por qué:
 
 - **No reemplaza a uBlock Origin.** Es un bloqueador liviano con lista curada. Para bloqueo exhaustivo, usa uBlock Origin y apaga el tweak Anuncios; los demás tweaks conviven sin problema.
 - **Los anuncios pre-roll de Twitch no se bloquean.** Llegan dentro del flujo de video, fuera del alcance de CSS.
@@ -220,8 +218,6 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 - **Tablas a CSV solo lee lo que está cargado.** Si la tabla tiene varias páginas, hay que descargar cada una.
 - Requiere Chrome o Edge 111+ (116+ en Developer). Firefox no está soportado por ahora.
 
-</details>
-
 <br>
 
 ## Licencia
@@ -233,6 +229,8 @@ La lista de bloqueo deriva de [EasyList y EasyPrivacy](https://easylist.to/), de
 <br>
 
 <p align="center">
-  <img src="tools/lite-icons/icon.svg" width="28" alt=""><br>
+  <img src="tools/lite-icons/icon.svg" width="28" alt="Nook Lite">&nbsp;
+  <img src="tools/pro-icons/icon.svg" width="28" alt="Nook Pro">&nbsp;
+  <img src="extension/icons/128.png" width="28" alt="Nook Developer"><br>
   <sub>Hecho para pesar poco. <a href="CHANGELOG.md">Historial de versiones</a> · © 2026 Allan</sub>
 </p>
