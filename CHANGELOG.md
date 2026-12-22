@@ -1,5 +1,12 @@
 # Historial de versiones
 
+## 2.3.0
+
+**Nuevo**
+- **Nook Developer**, tercera edición gratuita: perfiles, notas, calculadora, tablas a CSV, cuentagotas, autoplay, contador de bloqueos, anuncios por sitio, y color y tamaño del panel.
+
+Lite y Pro no cambian respecto a la 2.2.0.
+
 ## 2.2.0
 
 **Nuevo**

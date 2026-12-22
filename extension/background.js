@@ -24,3 +24,18 @@ chrome.runtime.onStartup.addListener(syncRulesets);
 chrome.storage.onChanged.addListener((c, area) => {
   if (area === "local" && (c.adblock || c.cleanurls)) syncRulesets();
 });
+
+// <dev>
+// Contador en el icono: lo lleva el navegador, por pestaña. Nook no ve qué se bloqueó.
+async function syncCounter() {
+  const { counter } = await chrome.storage.local.get({ counter: true });
+  await chrome.declarativeNetRequest.setExtensionActionOptions({ displayActionCountAsBadgeText: counter });
+  await chrome.action.setBadgeBackgroundColor({ color: "#3a3a42" });
+  await chrome.action.setBadgeTextColor({ color: "#ffffff" });
+}
+chrome.runtime.onInstalled.addListener(syncCounter);
+chrome.runtime.onStartup.addListener(syncCounter);
+chrome.storage.onChanged.addListener((c, area) => {
+  if (area === "local" && c.counter) syncCounter();
+});
+// </dev>

@@ -3,12 +3,25 @@
 <head>
   <meta charset="utf-8">
   <link rel="stylesheet" href="popup.css">
+  <!-- <dev> -->
+  <script src="theme.js"></script>
+  <!-- </dev> -->
 </head>
 <body>
   <header>
-    <span class="brand">Nook Pro</span>
+    <span class="brand">Nook Developer</span>
     <span class="ver" id="ver"></span>
   </header>
+  <!-- <dev> -->
+  <nav aria-label="Secciones">
+    <button type="button" data-tab="tweaks">Tweaks</button>
+    <button type="button" data-tab="profiles">Perfiles</button>
+    <button type="button" data-tab="notes">Notas</button>
+    <button type="button" data-tab="calc">Calculadora</button>
+    <button type="button" data-tab="tools">Útiles</button>
+  </nav>
+  <section id="tab-tweaks">
+  <!-- </dev> -->
 
   <ul>
     <li><label title="Bloqueo de red y ocultado de anuncios">
@@ -52,13 +65,106 @@
       <span>Video<small>Alt+1…4 · Alt+P</small></span>
       <input type="checkbox" id="videocontrol"></label></li>
     <!-- </pro> -->
+    <!-- <dev> -->
+    <li><label title="Los videos y audios no arrancan hasta que haces clic. YouTube y Twitch quedan fuera">
+      <span>Autoplay<small>videos quietos</small></span>
+      <input type="checkbox" id="autoplay"></label></li>
+
+    <li><label title="Muestra en el icono cuántas peticiones se bloquearon en la página">
+      <span>Contador<small>número en el icono</small></span>
+      <input type="checkbox" id="counter"></label></li>
+    <!-- </dev> -->
   </ul>
 
   <button type="button" id="pause" class="btn" title="Apaga Nook solo en este sitio y recarga la página" hidden></button>
+  <!-- <dev> -->
+  <button type="button" id="adsSite" class="btn" title="Apaga solo el bloqueo de anuncios en este sitio y recarga la página" hidden></button>
+  <!-- </dev> -->
 
   <p class="note" id="notifNote">Bloquea nuevas solicitudes de notificación.</p>
 
+  <!-- <dev> -->
+  </section>
+
+  <section id="tab-profiles" hidden>
+    <p id="profileEmpty" class="hint">Enciende y apaga tweaks a tu gusto y guarda esa combinación con un nombre: Trabajo, Casa…</p>
+    <ul id="profileList"></ul>
+    <form id="profileForm">
+      <input type="text" id="profileName" maxlength="40" aria-label="Nombre del perfil" placeholder="Nombre del perfil">
+      <button id="profileSave" class="btn">Guardar</button>
+    </form>
+  </section>
+
+  <section id="tab-notes" hidden>
+    <textarea id="noteDraft" rows="3" aria-label="Nota nueva" placeholder="Escribe una nota…"></textarea>
+    <button type="button" id="noteSave" class="btn" title="Ctrl+Enter">Guardar nota</button>
+    <ul id="noteList"></ul>
+    <button type="button" id="noteSide" class="btn">Abrir notas al lado</button>
+    <button type="button" id="noteExport" class="btn" hidden>Descargar notas (.txt)</button>
+  </section>
+
+  <section id="tab-calc" hidden>
+    <form id="calcForm">
+      <input type="text" id="calcIn" autocomplete="off" spellcheck="false" aria-label="Operación" placeholder="100.000 + 19%">
+      <p id="calcOut" role="status"></p>
+      <div id="calcKeys">
+        <button type="button" data-k="C" aria-label="Borrar todo">C</button>
+        <button type="button" data-k="(" aria-label="Abrir paréntesis">(</button>
+        <button type="button" data-k=")" aria-label="Cerrar paréntesis">)</button>
+        <button type="button" data-k="⌫" aria-label="Borrar último">⌫</button>
+        <button type="button" data-k="7">7</button>
+        <button type="button" data-k="8">8</button>
+        <button type="button" data-k="9">9</button>
+        <button type="button" data-k="÷" aria-label="Dividir">÷</button>
+        <button type="button" data-k="4">4</button>
+        <button type="button" data-k="5">5</button>
+        <button type="button" data-k="6">6</button>
+        <button type="button" data-k="×" aria-label="Multiplicar">×</button>
+        <button type="button" data-k="1">1</button>
+        <button type="button" data-k="2">2</button>
+        <button type="button" data-k="3">3</button>
+        <button type="button" data-k="−" aria-label="Restar">−</button>
+        <button type="button" data-k="0">0</button>
+        <button type="button" data-k="," aria-label="Coma decimal">,</button>
+        <button type="button" data-k="%" aria-label="Porcentaje">%</button>
+        <button type="button" data-k="+" aria-label="Sumar">+</button>
+        <button type="button" id="calcCopy">Copiar</button>
+        <button id="calcEq" aria-label="Calcular">=</button>
+      </div>
+    </form>
+    <ul id="calcHist"></ul>
+    <button type="button" id="calcClear" class="btn" hidden>Vaciar historial</button>
+  </section>
+
+  <section id="tab-tools" hidden>
+    <h2>Tablas a CSV</h2>
+    <p id="tableEmpty" class="hint">No hay tablas en esta página.</p>
+    <ul id="tableList"></ul>
+    <label>Separador
+      <select id="csvSep">
+        <option value=";">; Excel en español</option>
+        <option value=",">, Excel en inglés y otros</option>
+      </select></label>
+
+    <h2>Cuentagotas</h2>
+    <button type="button" id="pick" class="btn">Elegir un color de la página</button>
+    <p id="pickNote" class="hint" hidden>Solo funciona en páginas https.</p>
+    <div id="colors" class="row"></div>
+    <p id="copied" class="hint" role="status"></p>
+
+    <h2>Apariencia del panel</h2>
+    <div id="accents" class="row" role="radiogroup" aria-label="Color"></div>
+    <div id="scales" class="seg" role="radiogroup" aria-label="Tamaño del panel"></div>
+    <label>Alto contraste <input type="checkbox" id="contrast"></label>
+  </section>
+  <!-- </dev> -->
+
   <script src="../defaults.js"></script>
   <script src="popup.js"></script>
+  <!-- <dev> -->
+  <script src="notes.js"></script>
+  <script src="calc.js"></script>
+  <script src="dev.js"></script>
+  <!-- </dev> -->
 </body>
 </html>

@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Nook Pro",
-  "version": "2.2.0",
-  "description": "Limpieza web: anuncios, cookies, notificaciones, YouTube, Twitch, búsqueda, enlaces y control de video. Ligero, local, sin telemetría.",
-  "minimum_chrome_version": "111",
-  "permissions": ["storage", "declarativeNetRequest"],
+  "name": "Nook Developer",
+  "version": "2.3.0",
+  "description": "Todo lo de Nook Pro más perfiles, notas, tablas a CSV, cuentagotas, contador de bloqueos y control de autoplay. Local, sin telemetría.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "declarativeNetRequest", "scripting", "sidePanel"],
   "host_permissions": ["<all_urls>"],
+  "side_panel": { "default_path": "popup/notes.html" },
   "background": { "service_worker": "background.js" },
   "action": {
     "default_popup": "popup/popup.html",
@@ -37,6 +38,19 @@
       "matches": ["<all_urls>"],
       "js": ["content/notif.js"],
       "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/autoplay-ctrl.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/autoplay.js"],
+      "run_at": "document_start",
+      "all_frames": true,
       "world": "MAIN"
     },
     {
