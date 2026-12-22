@@ -9,6 +9,13 @@
   globalThis.nookSetting = (key, defaultOn, cb) => {
     const read = () =>
       chrome.storage.local.get({ [key]: defaultOn, paused: [] }, (r) => cb(r[key] && !paused(r.paused)));
+    // <dev>
+    // Sitio con anuncios permitidos: apaga solo el ajuste "adblock".
+    if (key === "adblock") {
+      const plain = cb;
+      cb = (on) => chrome.storage.local.get({ adsOff: [] }, (r) => plain(on && !paused(r.adsOff)));
+    }
+    // </dev>
     read();
     chrome.storage.onChanged.addListener((c, a) => {
       if (a === "local" && (c[key] || c.paused)) read();

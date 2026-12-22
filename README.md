@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>Dos ediciones. Gratis. Cero ruido.</b><br>
+  <b>Tres ediciones. Gratis. Cero ruido.</b><br>
   <sub>
     <a href="#qué-es">Qué es</a> ·
     <a href="#tweaks">Tweaks</a> ·
@@ -26,16 +26,18 @@
 
 Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks pequeños**, cada uno hace una sola cosa, empaquetados en una única extensión para no multiplicar procesos de fondo.
 
-| | <img src="tools/lite-icons/icon.svg" width="36" alt=""><br>**Nook Lite** | <img src="extension/icons/icon.svg" width="36" alt=""><br>**Nook Pro** |
-|---|:-:|:-:|
-| Anuncios · Cookies · Notificaciones · Enlaces | ✓ | ✓ |
-| Pausar en un sitio | ✓ | ✓ |
-| YouTube · Twitch · Búsqueda | | ✓ |
-| Flotantes · Movimiento · Video | | ✓ |
+| | <img src="tools/lite-icons/icon.svg" width="36" alt=""><br>**Nook Lite** | <img src="tools/pro-icons/icon.svg" width="36" alt=""><br>**Nook Pro** | <img src="extension/icons/128.png" width="36" alt=""><br>**Nook Developer** |
+|---|:-:|:-:|:-:|
+| Anuncios · Cookies · Notificaciones · Enlaces | ✓ | ✓ | ✓ |
+| Pausar en un sitio | ✓ | ✓ | ✓ |
+| YouTube · Twitch · Búsqueda | | ✓ | ✓ |
+| Flotantes · Movimiento · Video | | ✓ | ✓ |
+| Perfiles · Notas · Calculadora · Tablas a CSV · Cuentagotas | | | ✓ |
+| Autoplay · Contador · Anuncios por sitio · Color y tamaño del panel | | | ✓ |
 
-Las dos son gratis, de código abierto y piden los mismos permisos. Instala solo una: Pro ya incluye todo lo de Lite.
+Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
-- **Ultraligero.** Unos 16 KB de JavaScript (9 KB en Lite), sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
+- **Ultraligero.** Unos 9 KB de JavaScript en Lite, 16 KB en Pro y 40 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
 
@@ -73,6 +75,29 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
 
 <br>
 
+## Solo en Developer
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/developer-dark.png">
+    <img src="assets/developer-light.png" alt="Pestañas Perfiles, Notas, Calculadora y Útiles de Nook Developer" width="100%">
+  </picture>
+</p>
+
+| Función | Qué hace |
+|---|---|
+| **Perfiles** | Guarda una combinación de tweaks con un nombre y cámbiala con un clic. |
+| **Notas** | Escribe mientras navegas. Cada nota recuerda la página. "Abrir notas al lado" las deja fijas junto a la web. |
+| **Calculadora** | Con teclado o botones, porcentajes de mesa (`100.000 + 19%` = 119.000) y las últimas 10 operaciones. Usa coma decimal y punto de miles. |
+| **Tablas a CSV** | Descarga las tablas de la página, también las de iframes, listas para Excel. |
+| **Cuentagotas** | Copia el color de cualquier punto de la página y guarda los últimos 8. |
+| **Autoplay** | Los videos y audios no arrancan hasta que interactúas. YouTube, Twitch y las videollamadas quedan fuera. |
+| **Contador** | Muestra en el icono cuántas peticiones se bloquearon en la página. |
+| **Permitir anuncios en un sitio** | Apaga solo el bloqueo de anuncios ahí. Los demás tweaks siguen. |
+| **Color y tamaño** | Seis colores, alto contraste y cuatro tamaños de panel: 0,75×, 1×, 1,25× y 1,5×. |
+
+<br>
+
 ## El panel
 
 <table>
@@ -85,7 +110,7 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
     </td>
     <td>
       Un clic en el icono abre una lista de interruptores. Nada más.<br><br>
-      Sin pestañas, sin ajustes escondidos, sin onboarding. El panel sigue el tema claro u oscuro de tu sistema, y los cambios se aplican al instante en las pestañas abiertas.<br><br>
+      Sin ajustes escondidos, sin onboarding. Developer añade cuatro pestañas: Perfiles, Notas, Calculadora y Útiles. El panel sigue el tema claro u oscuro de tu sistema, y los cambios se aplican al instante en las pestañas abiertas.<br><br>
       Pasa el cursor sobre un tweak para ver qué hace exactamente.<br><br>
       ¿Una web se ve mal? <b>Pausar en este sitio</b> apaga Nook solo ahí, bloqueo de red incluido.
     </td>
@@ -100,7 +125,7 @@ Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
 
 **Chrome · Edge · Brave · Opera · Vivaldi**
 
-1. Descarga `nook-pro` o `nook-lite` (`.zip`) desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
+1. Descarga `nook-lite`, `nook-pro` o `nook-developer` (`.zip`) desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
 2. Abre `chrome://extensions` (en Edge, `edge://extensions`).
 3. Activa **Modo de desarrollador**, arriba a la derecha.
 4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta descomprimida, la que contiene `manifest.json`.
@@ -121,8 +146,10 @@ Nook pide solo lo que usa:
 
 | Permiso | Para qué |
 |---|---|
-| `storage` | Guardar en tu navegador qué tweaks están encendidos y qué sitios están en pausa. |
+| `storage` | Guardar en tu navegador tus ajustes y sitios en pausa. En Developer, también perfiles, notas y colores. |
 | `declarativeNetRequest` | Bloquear dominios de anuncios y limpiar URLs con reglas que evalúa el propio navegador. Nook nunca ve tus peticiones. |
+| `scripting` | Solo Developer: leer tablas y abrir el cuentagotas, cuando lo pides. |
+| `sidePanel` | Solo Developer: notas al lado de la web. |
 | Acceso a sitios | Aplicar los tweaks dentro de las páginas y saber qué sitio pausar. YouTube y Twitch reciben su script solo en sus propios dominios. |
 
 No pide `tabs`, `history`, `cookies` ni `webRequest`. No hay una sola petición de red saliente en el código.
@@ -152,14 +179,15 @@ extension/
 │   ├── cleanurls.js     limpieza al copiar
 │   ├── videocontrol.js  atajos de video
 │   ├── notif-ctrl.js    puente entre el ajuste y la página
+│   ├── autoplay*.js     (Developer) frena la reproducción automática
 │   └── notif.js         corre en la página y silencia requestPermission
-├── popup/               panel de interruptores
-└── icons/               icon.svg + 16 · 48 · 128 px
+├── popup/               panel; calc.js, dev.js, notes.* y theme.js son de Developer
+└── icons/               16 · 48 · 128 px (los de Lite y Pro, en tools/)
 ```
 
-La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o no) una hoja de estilo. Solo Enlaces, Video y Notificaciones ejecutan lógica, y lo justo.
+La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o no) una hoja de estilo. Solo Enlaces, Video, Autoplay y Notificaciones ejecutan lógica, y lo justo.
 
-`python3 tools/build.py` genera los zip de las dos ediciones desde esta misma carpeta.
+`python3 tools/build.py` genera los zip de las tres ediciones. `extension/` es Developer; Pro y Lite salen de ahí, recortadas.
 
 **Lenguajes**
 
@@ -188,7 +216,9 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 - **Video no alcanza reproductores dentro de iframes de otro dominio.**
 - **Los anuncios dentro de los videos de YouTube no se bloquean.** Cambian a menudo y exigen mantenimiento constante.
 - **No suspende pestañas.** Para eso está el Ahorro de memoria de Chrome, en `chrome://settings/performance`.
-- Requiere Chrome o Edge 111+. Firefox no está soportado por ahora.
+- **Autoplay deja pasar lo que arranque justo después de un clic.** Durante unos segundos el navegador no distingue si ese clic pedía el video.
+- **Tablas a CSV solo lee lo que está cargado.** Si la tabla tiene varias páginas, hay que descargar cada una.
+- Requiere Chrome o Edge 111+ (116+ en Developer). Firefox no está soportado por ahora.
 
 </details>
 
@@ -203,6 +233,6 @@ La lista de bloqueo deriva de [EasyList y EasyPrivacy](https://easylist.to/), de
 <br>
 
 <p align="center">
-  <img src="extension/icons/icon.svg" width="28" alt=""><br>
+  <img src="tools/lite-icons/icon.svg" width="28" alt=""><br>
   <sub>Hecho para pesar poco. <a href="CHANGELOG.md">Historial de versiones</a> · © 2026 Allan</sub>
 </p>

@@ -1,5 +1,9 @@
 // Valores por defecto de cada tweak. Lo cargan background.js y el panel.
 const DEFAULTS = {
+  // <dev>
+  autoplay: true,
+  counter: true,
+  // </dev>
   adblock: true,
   cookies: true,
   notif: true,

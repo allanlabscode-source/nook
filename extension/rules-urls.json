@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "priority": 50,
     "action": {
       "type": "redirect",
       "redirect": { "transform": { "queryTransform": { "removeParams": [

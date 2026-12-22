@@ -1,4 +1,4 @@
-# Política de privacidad de Nook (Lite y Pro)
+# Política de privacidad de Nook (Lite, Pro y Developer)
 
 Última actualización: 22 de diciembre de 2026
 
@@ -12,6 +12,11 @@ Todo queda en tu navegador (`chrome.storage.local`). El autor no puede verlo.
 |---|---|
 | Qué tweaks están encendidos | Recordar tu configuración |
 | Sitios en pausa | No actuar en ellos |
+| Sitios con anuncios permitidos (Developer) | No bloquear anuncios en ellos |
+| Perfiles, últimas 10 operaciones de la calculadora, colores recogidos y aspecto del panel (Developer) | Recordarlos |
+| Notas, con la dirección, el título y la hora de la página donde las guardaste (Developer) | Mostrártelas |
+
+Las notas se guardan sin cifrar: quien use tu perfil del navegador puede leerlas. No anotes contraseñas.
 
 Se borra al desinstalar la extensión.
 
@@ -19,6 +24,7 @@ Se borra al desinstalar la extensión.
 
 - **Dirección de la página:** se compara con tu lista de sitios en pausa. Al abrir el panel, se muestra el dominio actual.
 - **Texto que copias:** si contiene enlaces, se quitan los parámetros de rastreo antes de llegar al portapapeles.
+- **Tablas de la página (Developer):** se leen al abrir la pestaña Útiles y solo se guardan si descargas el archivo.
 - **Peticiones de red:** las filtra el propio navegador con reglas fijas. Nook no recibe esas peticiones.
 
 ## Permisos
@@ -27,6 +33,8 @@ Se borra al desinstalar la extensión.
 |---|---|
 | `storage` | Guardar la configuración |
 | `declarativeNetRequest` | Bloquear anuncios y limpiar enlaces |
+| `scripting` (Developer) | Leer tablas y abrir el cuentagotas |
+| `sidePanel` (Developer) | Mostrar las notas al lado de la web |
 | Acceso a sitios | Aplicar los tweaks en las páginas |
 
 ## Uso limitado
