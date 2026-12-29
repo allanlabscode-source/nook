@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nook Developer",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Todo lo de Nook Pro más perfiles, notas, tablas a CSV, cuentagotas, contador de bloqueos y control de autoplay. Local, sin telemetría.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "declarativeNetRequest", "scripting", "sidePanel"],
@@ -23,6 +23,7 @@
     {
       "matches": ["<all_urls>"],
       "js": [
+        "defaults.js",
         "content/_toggle.js",
         "content/cosmetic.js",
         "content/cookies.js",
@@ -54,17 +55,17 @@
     },
     {
       "matches": ["*://*.youtube.com/*"],
-      "js": ["content/_toggle.js", "content/youtube.js"],
+      "js": ["content/youtube.js"],
       "run_at": "document_start"
     },
     {
       "matches": ["*://www.google.com/*", "*://www.google.cl/*", "*://www.google.es/*", "*://www.google.com.mx/*", "*://www.google.com.ar/*", "*://www.google.com.co/*", "*://www.google.com.pe/*", "*://www.bing.com/*"],
-      "js": ["content/_toggle.js", "content/search.js"],
+      "js": ["content/search.js"],
       "run_at": "document_start"
     },
     {
       "matches": ["*://*.twitch.tv/*"],
-      "js": ["content/_toggle.js", "content/twitch.js"],
+      "js": ["content/twitch.js"],
       "run_at": "document_start"
     }
   ]

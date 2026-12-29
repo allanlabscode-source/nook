@@ -2,14 +2,16 @@
 // Nota: ocultar no equivale a rechazar formalmente el consentimiento.
 nookStyle(
   "cookies",
-  true,
-  // banners; nunca la página ni lo que envuelve su contenido, aunque su clase calce
+  // gestores de cookies conocidos; nunca html ni body, aunque su clase calce
   ":is(#onetrust-banner-sdk,#onetrust-consent-sdk,#CybotCookiebotDialog," +
     "#cookiescript_injected,#cookie-law-info-bar,.cc-window,.cc-banner," +
     ".qc-cmp2-container,#usercentrics-root,.fc-consent-root," +
-    "#didomi-popup,.didomi-popup-container,#truste-consent-track," +
-    ".cookie-notice,.cookie-consent,.cookie-banner," +
-    "[id*='cookie-banner'],[class*='cookie-consent'],[role='dialog'][aria-label*='cookie' i]):not(html,body,:has(main,article,[role='main']))" +
+    "#didomi-popup,.didomi-popup-container,#truste-consent-track):not(html,body)," +
+    // clases genéricas: también las usa el envoltorio de la página, que se reconoce por su contenido
+    ":is(.cookie-notice,.cookie-consent,.cookie-banner," +
+    "[id*='cookie-banner'],[class*='cookie-consent']:not([class*='has-cookie-consent'])," +
+    "[role='dialog'][aria-label*='cookie' i]:not([aria-label*='recet' i],[aria-label*='recipe' i]))" +
+    ":not(html,body,:has(main,article,[role='main'],h1))" +
     "{display:none!important}" +
     // capas oscuras huérfanas que quedan bloqueando clics
     ":is(.onetrust-pc-dark-filter,#CybotCookiebotDialogBodyUnderlay,.cli-modal-backdrop," +

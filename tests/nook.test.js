@@ -23,7 +23,14 @@ const HTML = {
   "blog.test": `<div id="articulo"><p>Texto</p><ins class="adsbygoogle">x</ins><p>Más texto</p></div>
     <div id="suelto">Texto suelto <ins class="adsbygoogle">x</ins></div>
     <div id="envoltorio" style="min-height:250px;padding:9px"><script></script><ins class="adsbygoogle">x</ins><script></script></div>
-    <div id="app" class="has-cookie-consent no-advertisement"><main>Contenido</main></div>`,
+    <div id="app" class="has-cookie-consent no-advertisement"><main>Contenido</main></div>
+    <div id="con-h1" class="cookie-consent ad-wrapper"><div><h1>Título</h1></div></div>
+    <div id="con-h2" class="ad-wrapper"><article><h2>Título</h2></article></div>
+    <div id="lista" class="ad-wrapper"><article>1</article><article>2</article></div>
+    <div id="politica" class="advertisement-policy-content">Política</div>
+    <div id="receta" role="dialog" aria-label="Receta de cookies de avena">Harina</div>
+    <div id="nativo" class="ad-container"><article><h3>Oferta</h3></article></div>
+    <div id="dialogo" role="dialog" aria-label="Uso de cookies">x</div>`,
   "video.test": `<video src="/a.wav" autoplay muted onpause="console.log('frenado ' + this.autoplay)"></video>`,
   "www.youtube.com": `<ytd-rich-item-renderer id="normal">x</ytd-rich-item-renderer>
     <ytd-rich-item-renderer id="ad"><ytd-ad-slot-renderer>x</ytd-ad-slot-renderer></ytd-rich-item-renderer>
@@ -93,6 +100,12 @@ const hidden = (page, sel) => until(async () => !(await shown(page, sel)), sel +
 const visible = (page, sel) => until(() => shown(page, sel), sel + " visible");
 const went = (url) => hits.some((h) => h.startsWith(url));
 
+test("README: la versión y las descargas son las del manifiesto", () => {
+  const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, "extension/manifest.json")));
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+  assert.deepEqual([...new Set(readme.match(/\d+\.\d+\.\d+(?=-10b981|\/nook-|\.zip|\*\*)/g))], [version]);
+});
+
 const TWEAKS = { "nook-lite": 4, "nook-pro": 10, "nook-developer": 12 };
 for (const [edition, count] of Object.entries(TWEAKS)) {
   test(edition, async (t) => {
@@ -109,6 +122,19 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await panel.close();
     });
 
+    await t.test("Personalizar: quita la ficha del panel sin apagar el tweak", async () => {
+      let panel = await n.openPanel();
+      const box = () => panel.evaluateHandle(() => [...document.querySelectorAll("#customList label")].find((l) => l.textContent === "Cookies").firstChild);
+      const tile = () => panel.$eval("#cookies", (e) => e.closest("li").classList.contains("off"));
+      await (await box()).evaluate((e) => e.click());
+      await panel.reload();
+      assert(await tile());
+      assert.equal(await sw.evaluate(async () => (await chrome.storage.local.get("cookies")).cookies), true);
+      await (await box()).evaluate((e) => e.click());
+      assert(!(await tile()));
+      await panel.close();
+    });
+
     await t.test("anuncios y cookies: ocultan lo suyo, nunca la página", async () => {
       hits.length = 0;
       await page.goto("https://sitio.test/");
@@ -121,7 +147,8 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
     await t.test("anuncio dentro del texto: el artículo sigue visible y el envoltorio vacío no deja hueco", async () => {
       await page.goto("https://blog.test/");
       await hidden(page, "ins");
-      for (const s of ["#articulo", "#suelto", "#app"]) assert(await shown(page, s), s);
+      for (const s of ["#nativo", "#dialogo"]) await hidden(page, s);
+      for (const s of ["#articulo", "#suelto", "#app", "#con-h1", "#con-h2", "#lista", "#politica", "#receta"]) assert(await shown(page, s), s);
       assert.equal(await page.$eval("#envoltorio", (e) => e.offsetHeight), 0);
       await page.goto("https://sitio.test/");
     });
@@ -155,11 +182,16 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       for (const [from, to] of [
         ["https://a.test/?utm_campaign=(x)&id=2", "https://a.test/?id=2"],
         ["https://a.test/?id=1&utm_term=[x]&k=2", "https://a.test/?id=1&k=2"],
+        ["https://a.test/?utm_campaign=((x))&id=2", "https://a.test/?id=2"],
+        ["https://a.test/?utm_content=it's&id=2", "https://a.test/?id=2"],
+        ["fetch('https://a.test/?utm_id=1')", "fetch('https://a.test/')"],
+        ["https://a.test/?ga_source=1&pk_campaign=2&at_medium=3&mc_cid=4&_hsenc=5&id=6", "https://a.test/?id=6"],
         ["Mira https://a.test/?utm_source=x. Fin", "Mira https://a.test/. Fin"],
         ["(https://a.test/?utm_source=x), ya", "(https://a.test/), ya"],
         ["[a](https://a.test/?utm_id=1)[b](https://b.test/?utm_id=1&z=1)", "[a](https://a.test/)[b](https://b.test/?z=1)"]
       ]) assert.equal(await copy(from), to);
-      assert.equal(await copy("https://a.test/?campaign_id=42"), "", "campaign_id suele identificar la página");
+      for (const p of ["campaign_id", "ga_id", "pk_id", "at_date", "mc_page"])
+        assert.equal(await copy(`https://a.test/?${p}=42`), "", p + " puede ser del sitio");
       assert.equal(await copy("https://a.test/?si=1"), "", "sin rastreo no se toca el portapapeles");
 
       const rich = await page.evaluate(() => {
@@ -293,50 +325,77 @@ async function developer(t, { page, sw, set, openPanel, press }) {
       assert.equal(await calc(op), res, op);
   });
 
-  await t.test("Notas: guarda, edita y se recupera de un error al guardar", async () => {
-    const notes = () => sw.evaluate(async () => (await chrome.storage.local.get({ notes: [] })).notes.map((n) => n.text));
+  const notes = () => panel.evaluate(() => readNotes().map((n) => n.text));
+
+  await t.test("Notas: las de la 2.4.1 se conservan al actualizar", async () => {
+    const note = (id) => ({ id, text: id, at: 1, url: "https://sitio.test/", title: "Sitio" });
+    const old = () => sw.evaluate(async () => Object.keys(await chrome.storage.local.get(["notes", "notesBackup"])));
+    await set({ notes: [note("vieja"), note("otra")] });
+    await panel.reload();
+    await until(async () => (await notes()).join() === "vieja,otra");
+    await until(async () => (await old()).join() === "notesBackup", "queda el respaldo");
+    await panel.evaluate(() => localStorage.removeItem("notes")); // el navegador se cerró antes de escribir en disco
+    await panel.reload();
+    await until(async () => (await notes()).join() === "vieja,otra", "vuelven desde el respaldo");
+    await until(async () => (await old()).length === 0, "el respaldo se borra después");
+    await panel.evaluate(() => { writeNotes([]); renderNotes(); });
+    await panel.reload();
+    assert.deepEqual(await notes(), [], "lo borrado no vuelve");
+
+    await set({ notes: [note("vieja")] });
+    await panel.addInitScript(() => { if (sessionStorage.lleno) Storage.prototype.setItem = () => { throw new Error("lleno"); }; });
+    await panel.evaluate(() => (sessionStorage.lleno = "1"));
+    await panel.reload();
+    await until(() => panel.$eval("#toast", (e) => /No hay espacio/.test(e.textContent)));
+    assert.equal((await old()).join(), "notes", "sin espacio, el original no se toca");
+    await panel.evaluate(() => delete sessionStorage.lleno);
+    await panel.reload();
+    await until(async () => (await notes()).join() === "vieja");
+    await panel.evaluate(() => { writeNotes([]); renderNotes(); });
+  });
+
+  await t.test("Notas: guarda, edita, y si no hay espacio conserva el borrador", async () => {
     await tab("notes");
     await panel.fill("#noteDraft", "uno");
-    await panel.evaluate(() => document.getElementById("noteSave").click());
-    await until(async () => (await notes()).join() === "uno");
-    await panel.evaluate(() => editNotes(() => { throw new Error("falla simulada"); }).catch(() => {}));
-    await panel.locator("#noteList textarea").fill("dos");
-    await until(async () => (await notes()).join() === "dos", "la nota editada se guardó");
-  });
-
-  await t.test("Notas: un doble clic en Guardar no la duplica", async () => {
-    const count = () => sw.evaluate(async () => (await chrome.storage.local.get({ notes: [] })).notes.length);
-    const before = await count();
-    await panel.fill("#noteDraft", "doble");
     await panel.evaluate(() => { const b = document.getElementById("noteSave"); b.click(); b.click(); });
-    await until(async () => (await count()) > before);
-    await new Promise((r) => setTimeout(r, 300));
-    assert.equal(await count(), before + 1);
+    await until(async () => (await notes()).join() === "uno", "un doble clic no la duplica");
+    await panel.locator("#noteList textarea").fill("dos");
+    assert.equal((await notes()).join(), "dos");
+    await panel.evaluate(() => { window.real = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error("lleno"); }; });
+    await panel.fill("#noteDraft", "tres");
+    await panel.evaluate(() => document.getElementById("noteSave").click());
+    await until(() => panel.$eval("#toast", (e) => !e.hidden && /No hay espacio/.test(e.textContent)));
+    assert.equal(await panel.inputValue("#noteDraft"), "tres");
+    await panel.evaluate(() => (Storage.prototype.setItem = window.real));
+    await panel.fill("#noteDraft", "");
   });
 
-  await t.test("Notas: panel y panel lateral a la vez no se pisan", async () => {
-    const stored = () => sw.evaluate(async () => (await chrome.storage.local.get({ notes: [] })).notes.length);
+  await t.test("Notas: no pasan por chrome.storage, que avisa a todas las pestañas", async () => {
+    await sw.evaluate(() => { self.seen = 0; chrome.storage.onChanged.addListener(() => self.seen++); });
+    await panel.locator("#noteList textarea").pressSequentially(" más texto");
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(await sw.evaluate(() => self.seen), 0);
+  });
+
+  await t.test("Notas: borrar se puede deshacer, y las dos vistas quedan al día", async () => {
     const side = await page.context().newPage();
     await side.goto(sw.url().replace("background.js", "popup/notes.html"));
-    const before = await stored();
-    const add = (view) => view.evaluate(() => Promise.all(Array.from({ length: 10 }, () =>
-      editNotes((all) => [{ id: crypto.randomUUID(), text: "x", at: 1, url: "", title: "" }, ...all]))).then(() => {}));
-    await Promise.all([add(panel), add(side)]);
-    assert.equal(await stored(), before + 20);
+    const seen = () => side.locator("#noteList li").count();
+    await until(async () => (await seen()) === 1);
+    const before = await notes();
+    await panel.evaluate(() => document.querySelector("#noteList .foot button").click());
+    assert.deepEqual(await notes(), []);
+    await until(async () => (await seen()) === 0);
+    await panel.evaluate(() => document.querySelector("#toast button").click());
+    assert.deepEqual(await notes(), before);
+    await until(async () => (await seen()) === 1);
 
     // El cursor quedó en una nota del panel lateral, pero se escribe en el panel.
-    const seen = () => side.locator("#noteList li").count();
-    await until(async () => (await seen()) === before + 20);
-    await side.locator("#noteList textarea").first().focus();
+    await side.locator("#noteList textarea").focus();
     await side.evaluate(() => (document.hasFocus = () => false)); // Playwright simula foco en todas las pestañas
-    await add(panel);
-    await until(async () => (await seen()) === before + 30, "el panel lateral muestra lo nuevo");
-
-    await side.locator("#noteList li button").first().dblclick();
-    await new Promise((r) => setTimeout(r, 300));
-    assert.equal(await stored(), before + 30, "un doble clic en Borrar no borra");
-    await side.locator("#noteList li button").first().click({ delay: 600 });
-    await until(async () => (await stored()) === before + 29, "un segundo clic confirma");
+    await panel.fill("#noteDraft", "nueva");
+    await panel.evaluate(() => document.getElementById("noteSave").click());
+    await until(async () => (await seen()) === 2, "el panel lateral muestra lo nuevo");
     await side.close();
     await page.bringToFront(); // el panel actúa sobre la pestaña activa
   });
@@ -349,6 +408,11 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await set({ cookies: false });
     await panel.evaluate(() => document.querySelector("#profileList .pick").click());
     await until(() => sw.evaluate(async () => (await chrome.storage.local.get("cookies")).cookies === true));
+    const names = () => panel.locator("#profileList .pick").count();
+    await panel.locator("#profileList .link").click({ force: true });
+    await until(async () => (await names()) === 0);
+    await panel.locator("#toast button").click({ force: true });
+    await until(async () => (await names()) === 1, "deshacer lo devuelve");
   });
 
   await t.test("Tablas a CSV: tildes, separador y fórmulas", async () => {

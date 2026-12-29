@@ -5,10 +5,12 @@
   let on = document.documentElement.dataset.nookCleanurls !== "0";
   window.addEventListener("nook-cleanurls", (e) => (on = e.detail));
 
-  const PREFIX = /^(utm_|ga_|mc_|hsa_|_hs|pk_|mtm_|matomo_|at_|oly_)/i;
+  // Prefijos que solo usa una herramienta de medición. Los cortos (ga_, pk_, at_, mc_) van con nombre completo:
+  // algo como "pk_id" puede ser del sitio.
+  const TRACK = /^((utm|hsa|mtm|matomo|oly)_.+|_hs.+|ga_(source|medium|term|content|campaign|place)|mc_[ce]id|pk_(campaign|kwd|keyword|source|medium|content|cid)|at_(medium|campaign|campaign_type|format|ptr_name|link_\w+|custom\d+))$/i;
   const EXACT = new Set([
     "fbclid", "gclid", "gbraid", "wbraid", "msclkid", "dclid", "yclid", "twclid", "ttclid",
-    "igshid", "mc_cid", "mc_eid", "s_kwcid", "ref_src", "ref_url", "icid",
+    "igshid", "s_kwcid", "ref_src", "ref_url", "icid",
     "vero_id", "_openstat", "spm", "scm", "cmpid", "trk", "trkCampaign"
   ]);
 
@@ -25,16 +27,19 @@
     const all = query.split("&");
     const keep = all.filter((p) => {
       const k = p.split("=")[0];
-      return !(PREFIX.test(k) || EXACT.has(k.toLowerCase()) || (k === "si" && si));
+      return !(TRACK.test(k) || EXACT.has(k.toLowerCase()) || (k === "si" && si));
     });
     return keep.length === all.length ? null : base + (keep.length ? "?" + keep.join("&") : "") + hash;
   }
 
+  const URLS = /https?:\/\/(?:[^\s<>"'`()[\]]|'(?=[\w%&=])|\((?:[^\s<>"`()]|\([^\s<>"`()]*\))*\)|\[[^\s<>"`[\]]*\])+(?<![.,;:!?])/g;
+
   function cleanText(text) {
     let changed = false;
-    // Un paréntesis o corchete es del enlace solo si cierra dentro de él; el punto o la coma final es de la frase.
-    // shortcut: no admite paréntesis anidados; ampliar si aparece un enlace real así.
-    const out = text.replace(/https?:\/\/(?:[^\s<>"'`()[\]]|\([^\s<>"'`()[\]]*\)|\[[^\s<>"'`()[\]]*\])+(?<![.,;:!?])/g, (m) => {
+    // Un paréntesis o corchete es del enlace solo si cierra dentro de él, y un apóstrofo, si el enlace sigue.
+    // El punto o la coma final es de la frase.
+    // shortcut: admite paréntesis dentro de paréntesis, no un tercer nivel; ampliar si aparece un enlace real así.
+    const out = text.replace(URLS, (m) => {
       const c = cleanUrl(m);
       if (c) { changed = true; return c; }
       return m;

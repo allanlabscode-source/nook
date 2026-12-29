@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versi%C3%B3n-2.4.1-10b981" alt="versión 2.4.1">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-2.5.0-10b981" alt="versión 2.5.0">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="licencia AGPL-3.0">
   <img src="https://img.shields.io/badge/telemetr%C3%ADa-0-brightgreen" alt="telemetría 0">
@@ -22,9 +22,9 @@
 
 <p align="center">
   <b>↓ Descargar:</b>
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.4.1/nook-lite-v2.4.1.zip"><b>Lite</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.4.1/nook-pro-v2.4.1.zip"><b>Pro</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.4.1/nook-developer-v2.4.1.zip"><b>Developer</b></a>
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.5.0/nook-lite-v2.5.0.zip"><b>Lite</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.5.0/nook-pro-v2.5.0.zip"><b>Pro</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.5.0/nook-developer-v2.5.0.zip"><b>Developer</b></a>
   <br><sub>¿No sabes cuál? Empieza por Lite.</sub>
 </p>
 
@@ -42,11 +42,11 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 | Flotantes · Movimiento · Video | | ✓ | ✓ |
 | Perfiles · Notas · Calculadora · Tablas a CSV · Cuentagotas | | | ✓ |
 | Autoplay · Contador · Anuncios por sitio · Apariencia del panel | | | ✓ |
-| **Descargar 2.4.1** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.4.1/nook-lite-v2.4.1.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.4.1/nook-pro-v2.4.1.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.4.1/nook-developer-v2.4.1.zip) |
+| **Descargar 2.5.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.5.0/nook-lite-v2.5.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.5.0/nook-pro-v2.5.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.5.0/nook-developer-v2.5.0.zip) |
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
-- **Ultraligero.** Unos 16 KB de JavaScript en Lite, 24 KB en Pro y 51 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
+- **Ultraligero.** Unos 17 KB de JavaScript en Lite, 25 KB en Pro y 54 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
 
@@ -156,7 +156,7 @@ Nook pide solo lo que usa:
 
 | Permiso | Para qué |
 |---|---|
-| `storage` | Guardar en tu navegador tus ajustes y sitios en pausa. En Developer, también perfiles, notas y apariencia. |
+| `storage` | Guardar en tu navegador tus ajustes y sitios en pausa. En Developer, también perfiles y colores. |
 | `declarativeNetRequest` | Bloquear dominios de anuncios y limpiar URLs con reglas que evalúa el propio navegador. Nook nunca ve tus peticiones. |
 | `scripting` | Solo Developer: leer tablas y abrir el cuentagotas, cuando lo pides. |
 | `sidePanel` | Solo Developer: notas al lado de la web. |

@@ -2,7 +2,6 @@
 const $ = (id) => document.getElementById(id);
 const store = chrome.storage.local;
 const activeTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
-const isWeb = (tab) => /^https?:/.test(tab?.url || "");
 
 // --- Pestañas ---
 const tabs = [...document.querySelectorAll("nav button")];
@@ -19,11 +18,9 @@ function show(name) {
 
 // --- Anuncios por sitio: la página queda sin bloqueo, pero con los demás tweaks ---
 (async () => {
-  const tab = await activeTab();
-  if (!isWeb(tab)) return;
-  const page = new URL(tab.url).hostname;
-  const host = page.replace(/^www\./, "");
-  const covers = (h) => page === h || page.endsWith("." + h);
+  const site = await currentSite;
+  if (!site) return;
+  const { tab, host, covers } = site;
   const { adsOff, paused } = await store.get({ adsOff: [], paused: [] });
   if (paused.some(covers)) return; // en pausa ya no se bloquea nada
   const off = adsOff.some(covers);
@@ -55,13 +52,15 @@ async function renderProfiles() {
     use.className = "pick";
     use.textContent = p.name;
     const n = document.createElement("small");
-    n.textContent = KEYS.filter((k) => p.set[k]).length + " encendidos";
+    const count = KEYS.filter((k) => p.set[k]).length;
+    n.textContent = count + (count === 1 ? " encendido" : " encendidos");
     use.append(n);
     use.setAttribute("aria-pressed", KEYS.every((k) => (p.set[k] ?? r[k]) === r[k]));
     use.onclick = () => store.set(p.set);
-    const del = document.createElement("button");
-    twoStep(del, "Borrar", () => saveProfiles((all) => all.filter((x) => x.name !== p.name)));
-    li.append(use, del);
+    li.append(use, deleteButton("perfil " + p.name, async () => {
+      await saveProfiles((all) => all.filter((x) => x.name !== p.name));
+      notify("Perfil borrado", () => saveProfiles((all) => (all.some((x) => sameName(x.name, p.name)) ? all : [...all, p])));
+    }));
     return li;
   }));
   syncProfileForm(r.profiles);
@@ -251,7 +250,7 @@ $("noteSide").addEventListener("click", async () => {
 });
 
 // --- Color ---
-const syncAccent = () => { $("accent").value = localStorage.accent || "#10b981"; $("accentReset").hidden = !localStorage.accent; };
+const syncAccent = () => { $("accent").value = localStorage.accent || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(); $("accentReset").hidden = !localStorage.accent; };
 $("accent").addEventListener("input", () => { localStorage.accent = $("accent").value; applyTheme(); syncAccent(); });
 $("accentReset").addEventListener("click", () => { localStorage.removeItem("accent"); applyTheme(); syncAccent(); });
 syncAccent();

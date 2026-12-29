@@ -10,7 +10,8 @@
   <textarea id="noteDraft" rows="4" aria-label="Nota nueva" placeholder="Escribe una nota…"></textarea>
   <button type="button" id="noteSave" class="btn" title="Ctrl+Enter">Guardar nota</button>
   <ul id="noteList"></ul>
-  <button type="button" id="noteExport" class="btn" hidden>Descargar notas (.txt)</button>
+  <div class="actions"><button type="button" id="noteExport" class="link" hidden>Descargar notas (.txt)</button></div>
+  <div id="toast" role="status" hidden></div>
   <script src="notes.js"></script>
 </body>
 </html>

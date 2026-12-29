@@ -42,7 +42,7 @@ for name, (title, blocks, unused, description) in EDITIONS.items():
         del m["side_panel"]
         for c in m["content_scripts"]:
             c["js"] = [j for j in c["js"] if j not in unused]
-        m["content_scripts"] = [c for c in m["content_scripts"] if c["js"] and c["js"] != ["content/_toggle.js"]]
+        m["content_scripts"] = [c for c in m["content_scripts"] if c["js"]]
         (out / "manifest.json").write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
     assert all((out / j).exists() for c in m["content_scripts"] for j in c["js"]), "script del manifiesto sin archivo"
     z = pathlib.Path(shutil.make_archive(str(DIST / f"{name}-v{m['version']}"), "zip", DIST / name, name))

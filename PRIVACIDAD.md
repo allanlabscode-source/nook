@@ -20,6 +20,8 @@ Todo queda en tu navegador (`chrome.storage.local` y el almacenamiento local del
 
 Las notas se guardan sin cifrar: quien use tu perfil del navegador puede leerlas. No anotes contraseñas.
 
+Las páginas que visitas no reciben tus notas.
+
 Se borra al desinstalar la extensión.
 
 ## Qué procesa sin guardarlo

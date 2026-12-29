@@ -2,7 +2,6 @@
 // Limitación: los anuncios pre-roll del stream NO se bloquean por DOM/CSS.
 nookStyle(
   "twclean",
-  true,
   // --- chat y laterales: subs, regalos, Drops, Prime Loot, eventos patrocinados ---
   "[data-test-selector='gift-banner'],[data-test-selector='sub-banner']," +
     ".community-highlight-stack,.community-highlight," +

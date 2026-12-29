@@ -32,7 +32,7 @@
     <!-- </dev> -->
     <h2>Qué se ve en el panel</h2>
     <p class="hint">Lo que ocultes sigue funcionando igual.</p>
-    <ul id="customList" class="tiles"></ul>
+    <ul id="customList" class="checks"></ul>
   </section>
   <!-- <dev> -->
   <nav aria-label="Secciones">
@@ -49,7 +49,7 @@
     <span id="host"></span>
     <button type="button" id="pause" class="btn" title="Apaga Nook solo en este sitio y recarga la página"></button>
     <!-- <dev> -->
-    <button type="button" id="adsSite" class="btn" title="Apaga solo el bloqueo de anuncios en este sitio y recarga la página" hidden></button>
+    <button type="button" id="adsSite" class="link" title="Apaga solo el bloqueo de anuncios en este sitio y recarga la página" hidden></button>
     <!-- </dev> -->
   </div>
 
@@ -88,8 +88,10 @@
     <textarea id="noteDraft" rows="3" aria-label="Nota nueva" placeholder="Escribe una nota…"></textarea>
     <button type="button" id="noteSave" class="btn" title="Ctrl+Enter">Guardar nota</button>
     <ul id="noteList"></ul>
-    <button type="button" id="noteSide" class="btn">Abrir notas al lado</button>
-    <button type="button" id="noteExport" class="btn" hidden>Descargar notas (.txt)</button>
+    <div class="actions">
+      <button type="button" id="noteSide" class="link">Abrir notas al lado</button>
+      <button type="button" id="noteExport" class="link" hidden>Descargar notas (.txt)</button>
+    </div>
   </section>
 
   <section id="tab-calc" hidden>
@@ -122,14 +124,14 @@
       </div>
     </form>
     <ul id="calcHist"></ul>
-    <button type="button" id="calcClear" class="btn" hidden>Vaciar historial</button>
+    <button type="button" id="calcClear" class="link" hidden>Vaciar historial</button>
   </section>
 
   <section id="tab-tools" hidden>
     <h2>Tablas a CSV</h2>
     <p id="tableEmpty" class="hint">No hay tablas en esta página.</p>
     <ul id="tableList"></ul>
-    <button type="button" id="tableMore" class="btn" hidden></button>
+    <button type="button" id="tableMore" class="link" hidden></button>
     <label>Separador
       <select id="csvSep">
         <option value=";">; Excel en español</option>
@@ -142,6 +144,7 @@
     <div id="colors" class="row"></div>
     <p id="copied" class="hint" role="status"></p>
   </section>
+  <div id="toast" role="status" hidden></div>
   <!-- </dev> -->
 
   <script src="../defaults.js"></script>

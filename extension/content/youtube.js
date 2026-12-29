@@ -1,7 +1,6 @@
 // Limpieza de YouTube: botones redundantes, Shorts, ruido del reproductor, mixes y promos.
 nookStyle(
   "ytclean",
-  true,
   // --- barra del reproductor: botones redundantes ---
   ".ytp-size-button,.ytp-miniplayer-button,.ytp-remote-button," +
     // el botón entero, no solo su contenido: si no, queda un hueco de 48px que aún recibe clics

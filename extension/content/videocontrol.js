@@ -41,5 +41,5 @@
     true
   );
 
-  nookSetting("videocontrol", false, (v) => (on = v));
+  nookSetting("videocontrol", (v) => (on = v));
 })();

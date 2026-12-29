@@ -2,6 +2,22 @@
 
 Lo que no indica edición vale para las tres.
 
+## 2.5.0
+
+**Nuevo**
+- **Deshacer** (Developer): al borrar una nota o un perfil, puedes recuperarlo durante 6 segundos. Reemplaza la confirmación.
+
+**Mejorado**
+- **Panel**: más contraste, columnas parejas, el sitio y "Pausar aquí" en una sola fila, y acciones secundarias más discretas.
+- **Personalizar** usa casillas comunes, para no confundir "visible" con "encendido".
+- **Notas** (Developer): ahora se guardan solo en el panel. Antes, cada tecla avisaba el cambio a todas las pestañas abiertas. Las notas que ya tenías se conservan.
+- Cada página lee los ajustes una sola vez.
+
+**Corregido**
+- **Anuncios**: los anuncios que contienen un `article` vuelven a ocultarse, y se protege la página que tiene un título principal o varios artículos.
+- **Anuncios y Cookies**: ya no se oculta un texto sobre la política de publicidad ni una receta de cookies.
+- **Enlaces**: ya no se quitan parámetros que pueden ser del sitio, como `pk_id`, `ga_id` o `at_date`. Los rastreadores con apóstrofo o doble paréntesis ya no rompen el enlace copiado.
+
 ## 2.4.1
 
 **Corregido**
