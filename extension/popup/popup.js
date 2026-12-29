@@ -44,6 +44,7 @@ document.getElementById("customList").append(...customizable.map(([key, el, name
 customBtn.addEventListener("click", () => {
   const on = document.body.classList.toggle("customizing");
   document.getElementById("customize").hidden = !on;
+  customBtn.textContent = on ? "Listo" : "Personalizar";
   customBtn.setAttribute("aria-expanded", on);
   // <dev>
   if (document.querySelector("nav .off[aria-current=true]")) show("tweaks"); // se ocultó la pestaña abierta

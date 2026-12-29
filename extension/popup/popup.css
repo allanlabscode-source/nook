@@ -8,9 +8,6 @@
   --rule: #dcdde2;  /* separadores */
   --hover: color-mix(in srgb, var(--fg) 6%, var(--tile));
   --accent: #0b8a61;
-  --edge: var(--fg); /* contorno de la "n" encendida */
-  /* La "n" del logo, con sus proporciones y sus pies redondos, en 16 × 19. */
-  --n: path("M0 17V8a8 8 0 0 1 16 0v9a2 2 0 0 1-4 0V8a4 4 0 0 0-8 0v9a2 2 0 0 1-4 0z");
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -21,7 +18,6 @@
     --line: #7c7e89;
     --rule: #3d3f47;
     --accent: #34d399;
-    --edge: var(--line);
   }
 }
 
@@ -47,21 +43,18 @@ h2 { margin: 12px 0 4px; font-size: 13px; font-weight: 600; }
 .hint:empty { display: none; }
 
 :is(button, a, label, select, textarea, input):focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-.link { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; min-height: 24px; cursor: pointer; }
-.link:hover { color: var(--fg); text-decoration: underline; }
-/* Personalizar: la "n" del logo. El margen negativo alinea el trazo, no el botón, con el borde del panel. */
-#customBtn { width: 24px; height: 24px; margin: 0 -4px 0 auto; padding: 2px 4px; border: 0; border-radius: 6px; background: none; color: var(--dim); cursor: pointer; }
-#customBtn::before { content: ""; display: block; height: 19px; background: currentColor; clip-path: var(--n); }
-#customBtn:is(:hover, :focus-visible, [aria-expanded=true]) { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
+#customBtn, .link { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; min-height: 24px; cursor: pointer; }
+#customBtn { margin-left: auto; }
+#customBtn:hover, .link:hover { color: var(--fg); text-decoration: underline; }
 .customizing > :not(header, #customize), .off { display: none !important; }
 
-/* Interruptores: cada uno es una ficha. Su icono es la "n" del logo en tres capas: el recorte, el color que sube por dentro (::before) y el contorno (::after). */
+/* Interruptores: cada uno es una ficha. El arco es la "n" del logo; encendido, se llena de color. */
 ul { list-style: none; margin: 0; padding: 0; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tiles label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   padding: 7px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -69,28 +62,22 @@ ul { list-style: none; margin: 0; padding: 0; }
   cursor: pointer;
 }
 .tiles label:hover { background: var(--hover); color: var(--fg); }
-.tiles label:has(:checked) { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); background: var(--tile); color: var(--fg); }
+.tiles label:has(:checked) { border-color: var(--rule); background: var(--tile); color: var(--fg); }
 .tiles label:has(:checked):hover { background: var(--hover); }
 .tiles label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px; }
 .tiles input {
   flex: none;
-  width: 16px;
-  height: 19px;
-  margin: -1px 0;
+  width: 14px;
+  height: 17px;
+  margin: 0;
   appearance: none;
-  clip-path: var(--n);
-  forced-color-adjust: none; /* el contraste forzado del sistema borraría el relleno */
+  border-radius: 7px 7px 2px 2px;
+  box-shadow: inset 0 0 0 2px var(--dim); /* no es un borde: así el relleno llega al filo sin dejar una unión */
+  forced-color-adjust: none; /* el contraste forzado del sistema borraría la sombra */
   outline: none;
   cursor: pointer;
 }
-.tiles input::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--dim);
-  clip-path: path(evenodd, "M0 17V8a8 8 0 0 1 16 0v9a2 2 0 0 1-4 0V8a4 4 0 0 0-8 0v9a2 2 0 0 1-4 0zM1 17V8a7 7 0 0 1 14 0v9a1 1 0 0 1-2 0V8a5 5 0 0 0-10 0v9a1 1 0 0 1-2 0z");
-}
-.tiles input:checked::after { background: var(--edge); }
+.tiles input:checked { box-shadow: inset 0 0 0 2px var(--accent); }
 .paused .tiles li { opacity: .55; }
 
 /* Vaso de agua: el relleno sube al encender y baja al apagar. Solo se mueve cuando hay cursor o foco,
@@ -141,6 +128,17 @@ ul { list-style: none; margin: 0; padding: 0; }
 #site .btn { flex: none; width: auto; margin: 0; }
 
 /* <dev> */
+/* La interfaz propia de Developer. Lite y Pro conservan el arco y el agua de arriba. */
+:root {
+  --edge: var(--fg); /* contorno del visor encendido */
+  /* La "n" del logo, con sus proporciones y sus pies redondos, en 16 × 19. */
+  --n: path("M0 17V8a8 8 0 0 1 16 0v9a2 2 0 0 1-4 0V8a4 4 0 0 0-8 0v9a2 2 0 0 1-4 0z");
+}
+@media (prefers-color-scheme: dark) { :root { --edge: var(--line); } }
+/* Personalizar es la "n": el texto sigue ahí, sin tamaño. El margen negativo alinea el trazo, no el botón, con el borde del panel. */
+#customBtn { width: 24px; height: 24px; margin-right: -4px; padding: 2px 4px; border-radius: 6px; font-size: 0; }
+#customBtn::before { content: ""; display: block; height: 19px; background: currentColor; clip-path: var(--n); }
+#customBtn:is(:hover, :focus-visible, [aria-expanded=true]) { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
 /* Developer: las pestañas encajan desde abajo. */
 :root { --off: translateY(100%); --in: 140ms; --ease: cubic-bezier(.2, 0, 0, 1); }
 /* Las fichas llevan un visor al borde izquierdo, con una muesca angular. Al encender, el color barre desde el lado y la muesca se endereza hasta calzar. */
@@ -151,10 +149,15 @@ ul { list-style: none; margin: 0; padding: 0; }
   --off: translateX(-170%) skewX(-25deg);
   width: 13px;
   height: 31px; /* el alto interior de la ficha */
-  margin: -7px 3px -7px -8px;
+  margin: -7px 1px -7px -8px;
+  border-radius: 0;
+  clip-path: var(--n);
 }
+.tiles input, .tiles input:checked { box-shadow: none; }
 .tiles input::before { clip-path: var(--n); transform-origin: center; }
-.tiles input::after { clip-path: path(evenodd, "M0 0H13V9L7 15.5 13 22V31H0zM0 0H11.5V8.4L5 15.5 11.5 22.6V31H0z"); }
+.tiles input::after { content: ""; position: absolute; inset: 0; background: var(--dim); clip-path: path(evenodd, "M0 0H13V9L7 15.5 13 22V31H0zM0 0H11.5V8.4L5 15.5 11.5 22.6V31H0z"); }
+.tiles input:checked::after { background: var(--edge); }
+.tiles label:has(:checked) { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); }
 @media (prefers-reduced-motion: no-preference) {
   .tiles:is(:hover, :focus-within) :is(label:not(:has(:checked)), input:not(:checked))::before { transition-duration: 90ms; }
 }

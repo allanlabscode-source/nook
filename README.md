@@ -158,7 +158,7 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
       Un clic en el icono abre una lista de interruptores. Nada más.<br><br>
       Sin onboarding. Developer añade cuatro pestañas: Perfiles, Notas, Calculadora y Útiles. El panel sigue el tema claro u oscuro de tu sistema, y los cambios se aplican al instante en las pestañas abiertas.<br><br>
       Pasa el cursor sobre un tweak para ver qué hace exactamente.<br><br>
-      ¿Demasiadas opciones? <b>Personalizar</b> (la «n» arriba a la derecha) quita del panel lo que no uses, sin apagarlo.<br><br>
+      ¿Demasiadas opciones? <b>Personalizar</b> (en Developer, la «n» arriba a la derecha) quita del panel lo que no uses, sin apagarlo.<br><br>
       ¿Una web se ve mal? <b>Pausar aquí</b> apaga Nook solo ahí, bloqueo de red incluido.
     </td>
   </tr>

@@ -37,6 +37,7 @@ const HTML = {
     <article id="anuncio-article" class="ad-slot">x</article>
     <div id="nativo" class="ad-container"><article><h3>Oferta</h3></article></div>
     <div id="dialogo" role="dialog" aria-label="Uso de cookies">x</div>`,
+  "reescrita.test": `<div id="anuncio" class="ad-slot">x</div><div id="aviso" class="cookie-banner">x</div>`,
   "www.marca.test": `<div id="anuncio" class="ad-slot">x</div>`,
   "otro.marca.test": `<div id="anuncio" class="ad-slot">x</div>`,
   "atras.test": `<div id="anuncio" class="ad-slot">x</div><script>onpageshow = (e) => (document.body.dataset.cache = e.persisted)</script>`,
@@ -168,9 +169,9 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await panel.evaluate(() => document.getElementById("cookies").click());
       await until(async () => (await fill()) === state("vacío", OUT), "se vacía");
       assert.equal(await panel.$eval("#cookies", (e) => new DOMMatrix(getComputedStyle(e, "::before").transform).d), dev ? 1 : 0);
-      // Developer: el visor, con su muesca. Lite y Pro: la "n" del logo, encendida y apagada, en todos los tamaños: patas y arco sí; hueco y esquinas de los pies, no.
+      // Developer: el visor, con su muesca. Lite y Pro: el arco cerrado, encendida y apagada, en todos los tamaños: patas y arco sí; hueco y esquinas de los pies, no.
       const points = dev ? [[3, 3], [12, 5], [3, 15.5], [12, 26], [12, 15.5], [9, 15.5]]
-        : [[2, 14], [14, 14], [8, 1], [2, 18.5], [8, 10], [8, 18], [0.3, 18.7], [15.7, 18.7]];
+        : [[2, 14], [12, 14], [7, 1], [7, 10], [7, 16], [0.3, 0.3]];
       const open = await panel.evaluate((points) => ["1", "1.25", "1.5"].flatMap((z) => {
         document.documentElement.style.zoom = z;
         return ["adblock", "cookies"].map((id) => {
@@ -178,9 +179,9 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
           return points.map(([x, y]) => document.elementFromPoint(r.left + x * z, r.top + y * z) === e).map(Number).join("");
         });
       }), points);
-      assert.deepEqual(open, Array(6).fill(dev ? "111100" : "11110000"));
+      assert.deepEqual(open, Array(6).fill(dev ? "111100" : "111110"));
       const layers = await panel.$$eval("#adblock, #cookies", (a) => a.map((e) => ["::before", "::after"].map((p) => getComputedStyle(e, p).backgroundColor)));
-      assert(layers.every(([color, line]) => color !== line), "el contorno no toma el color del relleno");
+      if (dev) assert(layers.every(([color, line]) => color !== line), "el contorno no toma el color del relleno");
       await panel.evaluate(() => (document.documentElement.style.zoom = 1));
       for (let i = 0; i < 2; i++) { // apagado y encendido: el único relleno es el agua, sin fondo que la tape ni la retrase
         assert.equal(await panel.$eval("#cookies", (e) => { const s = getComputedStyle(e); return s.backgroundColor + s.transitionDelay; }), "rgba(0, 0, 0, 0)0s");
@@ -196,10 +197,13 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
 
     await t.test("Personalizar: quita la ficha del panel sin apagar el tweak", async () => {
       let panel = await n.openPanel();
-      assert.deepEqual(await panel.$eval("#customBtn", (e) => [e.ariaLabel, e.title, e.textContent]), ["Personalizar", "Personalizar", ""]);
+      const dev = edition === "nook-developer"; // texto en Lite y Pro; icono en Developer
+      const button = () => panel.$eval("#customBtn", (e) => [e.innerText, getComputedStyle(e).fontSize, e.ariaLabel, e.title]);
+      assert.deepEqual(await button(), dev ? ["Personalizar", "0px", "Personalizar", "Personalizar"] : ["Personalizar", "13px", null, ""]);
       for (const on of [true, false]) { // el mismo icono abre y cierra
         await panel.click("#customBtn");
         assert.deepEqual([await panel.getAttribute("#customBtn", "aria-expanded"), await panel.isVisible("#customize")], [String(on), on]);
+        assert.equal((await button())[0], on ? "Listo" : "Personalizar");
       }
       const box = () => panel.evaluateHandle(() => [...document.querySelectorAll("#customList label")].find((l) => l.textContent === "Cookies").firstChild);
       const tile = () => panel.$eval("#cookies", (e) => e.closest("li").classList.contains("off"));
@@ -227,6 +231,29 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       for (const s of ["#nativo", "#dialogo", "#anuncio-article"]) await hidden(page, s);
       for (const s of ["#articulo", "#suelto", "#app", "#con-h1", "#con-h2", "#lista", "#politica", "#receta", "#un-articulo", "#main-propio", "#h1-propio", "#articulo-propio", "#form-propio"]) assert(await shown(page, s), s);
       assert.equal(await page.$eval("#envoltorio", (e) => e.offsetHeight), 0);
+      await page.goto("https://sitio.test/");
+    });
+
+    await t.test("una página que se reescribe entera sigue limpia, y no se pelea con la que quita los estilos", async () => {
+      const body = '<div id="anuncio" class="ad-slot">x</div><div id="aviso" class="cookie-banner">x</div>';
+      for (const how of [
+        (b) => { document.open(); document.write(b); document.close(); },
+        (b) => { document.documentElement.innerHTML = b; },
+        (b) => { const h = document.createElement("html"); h.innerHTML = b; document.documentElement.replaceWith(h); }
+      ]) {
+        await page.goto("https://reescrita.test/");
+        for (const s of ["#anuncio", "#aviso"]) await hidden(page, s);
+        await page.evaluate(how, body);
+        for (const s of ["#anuncio", "#aviso"]) await hidden(page, s);
+        assert.equal(await page.locator("#nook-cosmetic").count(), 1);
+        await set({ adblock: false });
+        await visible(page, "#anuncio");
+        await set({ adblock: true });
+        await hidden(page, "#anuncio");
+      }
+      await page.evaluate(() => new MutationObserver(() => document.getElementById("nook-cosmetic")?.remove()).observe(document.documentElement, { childList: true }));
+      await page.evaluate(() => document.getElementById("nook-cosmetic").remove());
+      await visible(page, "#anuncio");
       await page.goto("https://sitio.test/");
     });
 

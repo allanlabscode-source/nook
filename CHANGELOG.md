@@ -12,10 +12,10 @@ Lo que no indica edición vale para las tres.
 
 **Mejorado**
 - **Panel**: más contraste, columnas parejas, el sitio y "Pausar aquí" en una sola fila, y acciones secundarias más discretas.
-- **Personalizar** se abre desde un icono, la «n» arriba a la derecha, y usa casillas comunes, para no confundir "visible" con "encendido".
+- **Personalizar** usa casillas comunes, para no confundir "visible" con "encendido". En Developer se abre desde un icono, la «n» arriba a la derecha.
 - **Tablas a CSV** (Developer): la lista viene plegada, con la cantidad de tablas a la vista.
 - **Notas** (Developer): ahora se guardan solo en el panel. Antes, cada tecla avisaba el cambio a todas las pestañas abiertas. Las notas que ya tenías se conservan.
-- **Interruptores**: en Lite y Pro se llenan como un vaso de agua. El icono es la «n» del logo: apagada, solo el contorno; encendida, el color la llena por dentro. En Developer son un visor al costado de la ficha, con una muesca angular que se desliza y calza; las pestañas también encajan, y el sello destella cuando algo se guarda o se recupera, también en las notas al lado. Sin movimiento si tu sistema pide reducir animaciones.
+- **Interruptores**: en Lite y Pro el arco se llena como un vaso de agua. En Developer son un visor al costado de la ficha, con una muesca angular que se desliza y calza; las pestañas también encajan, y el sello destella cuando algo se guarda o se recupera, también en las notas al lado. Sin movimiento si tu sistema pide reducir animaciones.
 - **Cuentagotas** (Developer): los colores guardados se muestran como círculos.
 - Cada página lee los ajustes una sola vez.
 - Los zip de Lite y Pro ya no llevan un `icon.svg` que nadie usaba.
@@ -24,6 +24,7 @@ Lo que no indica edición vale para las tres.
 - **Pestañas** (Developer): al ocultar algunas desde Personalizar, las que quedan se agrupan a la izquierda, sin huecos. Al cambiar de pestaña, las demás ya no se corren.
 - **Anuncios**: los anuncios que contienen un `article` vuelven a ocultarse, salvo que tenga subtítulos o párrafos. También se protege la página con un título principal o varios artículos.
 - **Anuncios y Cookies**: el contenido principal, un título, un artículo o un formulario para publicar avisos ya no se ocultan por el nombre de su clase.
+- **Páginas que se reescriben enteras**: los anuncios y avisos de cookies ya no reaparecen.
 - **Pausar aquí** en `www.sitio` ya no apaga Nook en los demás subdominios.
 - **Anuncios y Cookies**: ya no se oculta un texto sobre la política de publicidad ni una receta de cookies.
 - **Enlaces**: ya no se quitan parámetros que pueden ser del sitio, como `pk_id`, `ga_id` o `at_date`. Los rastreadores con apóstrofo o doble paréntesis ya no rompen el enlace copiado.

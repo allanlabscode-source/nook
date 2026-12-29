@@ -3,6 +3,8 @@ const $ = (id) => document.getElementById(id);
 const store = chrome.storage.local;
 const activeTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
 
+customBtn.title = customBtn.ariaLabel = "Personalizar"; // aquí es un icono
+
 // --- Pestañas ---
 const tabs = [...document.querySelectorAll("nav button")];
 function show(name) {

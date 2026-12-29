@@ -27,13 +27,23 @@ chrome.storage.onChanged.addListener(async (c, area) => {
 });
 
 // Inyecta o retira una hoja de estilo según el ajuste.
+const nookStyles = new Set(); // las que están encendidas
 function nookStyle(key, css, id) {
+  const s = document.createElement("style");
+  s.id = id;
+  s.textContent = css;
   nookSetting(key, (on) => {
-    document.getElementById(id)?.remove();
-    if (!on) return;
-    const s = document.createElement("style");
-    s.id = id;
-    s.textContent = css;
-    (document.head || document.documentElement).appendChild(s);
+    nookStyles[on ? "add" : "delete"](s);
+    on ? document.documentElement.append(s) : s.remove();
   });
 }
+
+// Una página que se reescribe entera se lleva los estilos: se reponen. Solo mira los hijos directos de <html>, que casi nunca cambian.
+let nookRetries = 20; // si la página insiste en quitarlos, no se pelea con ella
+const nookKeep = new MutationObserver(() => {
+  const root = document.documentElement;
+  if (!root) return;
+  nookKeep.observe(root, { childList: true }); // puede ser un <html> nuevo
+  for (const s of nookStyles) if (!s.isConnected && nookRetries-- > 0) root.append(s);
+});
+for (const n of [document, document.documentElement]) nookKeep.observe(n, { childList: true });
