@@ -61,8 +61,8 @@ Las tres son gratis y de código abierto. Instala solo una: cada edición incluy
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| Código JavaScript, sin comprimir | 17 KB | 24 KB | 52 KB |
-| Descarga `.zip` completa | 73 KB | 77 KB | 112 KB |
+| Código JavaScript, sin comprimir | 17 KB | 24 KB | 53 KB |
+| Descarga `.zip` completa | 73 KB | 77 KB | 113 KB |
 
 El `.zip` pesa más que el código porque trae la lista de bloqueo (unos 41 KB comprimida), la licencia y los iconos. Esa lista no es código: la lee el navegador.
 

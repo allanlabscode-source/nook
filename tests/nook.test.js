@@ -632,6 +632,21 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await until(() => panel.evaluate(() => /No se pudo/.test(document.getElementById("bgNote").textContent)));
   });
 
+  await t.test("Pestañas: las visibles quedan juntas desde la izquierda", async () => {
+    const gaps = () => panel.evaluate(() => {
+      const nav = document.querySelector("nav");
+      const start = nav.getBoundingClientRect().left + parseFloat(getComputedStyle(nav).paddingLeft); // con imagen de fondo hay margen
+      const b = [...document.querySelectorAll("nav button:not(.off)")].map((e) => e.getBoundingClientRect());
+      return b.map((r, i) => Math.round(r.left - (i ? b[i - 1].right : start)));
+    });
+    assert.deepEqual(await gaps(), [0, 2, 2, 2, 2]);
+    await panel.evaluate(() => (localStorage.hiddenRows = '["tab-profiles","tab-notes","tab-calc"]'));
+    await panel.reload();
+    assert.deepEqual(await gaps(), [0, 2]);
+    await panel.evaluate(() => localStorage.removeItem("hiddenRows"));
+    await panel.reload();
+  });
+
   await t.test("Apariencia: con fondo, alto contraste y cada tamaño, nada se corta", async () => {
     const bg = await panel.evaluate(() => localStorage.bg);
     for (const scale of ["0.75", "1", "1.25", "1.5"])
