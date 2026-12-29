@@ -71,12 +71,13 @@ ul { list-style: none; margin: 0; padding: 0; }
   height: 17px;
   margin: 0;
   appearance: none;
-  border: 2px solid var(--dim);
   border-radius: 7px 7px 2px 2px;
+  box-shadow: inset 0 0 0 2px var(--dim); /* no es un borde: así el relleno llega al filo sin dejar una unión */
+  forced-color-adjust: none; /* el contraste forzado del sistema borraría la sombra */
   outline: none;
   cursor: pointer;
 }
-.tiles input:checked { border-color: var(--accent); background: var(--accent); }
+.tiles input:checked { box-shadow: inset 0 0 0 2px var(--accent); }
 .paused .tiles li { opacity: .55; }
 
 /* Vaso de agua: el relleno sube al encender y baja al apagar. Solo se mueve cuando hay cursor o foco,
@@ -96,7 +97,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (prefers-reduced-motion: no-preference) {
   :is(.tiles, nav):is(:hover, :focus-within) :is(label, input, button)::before { transition: transform 140ms cubic-bezier(.22, 1, .36, 1); }
   :is(.tiles, nav):is(:hover, :focus-within) :is(label:has(:checked), input:checked, [aria-current=true])::before { transition-duration: 220ms; }
-  .tiles:is(:hover, :focus-within) input:checked { transition: background-color 0s 220ms; } /* al terminar, tapa la unión con el borde */
 }
 
 /* Personalizar: casillas comunes, para no confundir "visible" con "encendido". */
@@ -133,7 +133,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   :root[data-contrast] { --bg: #000; --tile: #000; --fg: #fff; --dim: #ddd; --line: #8a8a94; --rule: #8a8a94; }
 }
 [data-contrast] .tiles label:has(:checked) { border-color: var(--fg); }
-[data-contrast] .tiles input { border-color: var(--fg); }
+[data-contrast] .tiles input:not(:checked) { box-shadow: inset 0 0 0 2px var(--fg); }
 
 /* Imagen de fondo. El texto va sobre una capa del color base, para que se lea con cualquier imagen. */
 [data-bg]:not([data-contrast]) {
@@ -148,6 +148,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   background: var(--img) center / cover;
   opacity: var(--img-show);
 }
+[data-bg]:not([data-contrast]) body { padding: 4px; } /* compensa el margen interior del velo: el texto conserva su ancho */
 [data-bg]:not([data-contrast]) :is(header, nav, body > section) { background: var(--veil); }
 [data-bg]:not([data-contrast]) header { margin-bottom: 8px; padding: 6px 8px; border-radius: 8px; }
 [data-bg]:not([data-contrast]) nav { padding: 0 4px; border-radius: 8px; }

@@ -4,6 +4,9 @@ Lo que no indica edición vale para las tres.
 
 ## 2.5.0
 
+> [!WARNING]
+> **Developer: las notas cambian de lugar.** Pasan de `chrome.storage` a `localStorage` del panel, y se copian solas la primera vez que abres Notas o el panel. La 2.4.1 no las ve: si piensas volver a ella, descárgalas antes con **Notas → Descargar notas (.txt)**.
+
 **Nuevo**
 - **Deshacer** (Developer): al borrar una nota o un perfil, puedes recuperarlo durante 6 segundos. Reemplaza la confirmación.
 
@@ -13,6 +16,7 @@ Lo que no indica edición vale para las tres.
 - **Notas** (Developer): ahora se guardan solo en el panel. Antes, cada tecla avisaba el cambio a todas las pestañas abiertas. Las notas que ya tenías se conservan.
 - **Interruptores y pestañas** se llenan como un vaso de agua al activarse. Sin movimiento si tu sistema pide reducir animaciones.
 - Cada página lee los ajustes una sola vez.
+- Los zip de Lite y Pro ya no llevan un `icon.svg` que nadie usaba.
 
 **Corregido**
 - **Anuncios**: los anuncios que contienen un `article` vuelven a ocultarse, y se protege la página que tiene un título principal o varios artículos.

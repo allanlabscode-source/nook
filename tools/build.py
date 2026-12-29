@@ -36,7 +36,7 @@ for name, (title, blocks, unused, description) in EDITIONS.items():
         s = re.sub(r"[^\n]*</?(?:dev|pro)>[^\n]*\n", "", s)
         p.write_text(s.replace(">Nook Developer<", f">{title}<").rstrip() + "\n")
     if blocks:
-        shutil.copytree(ROOT / "tools" / f"{name[5:]}-icons", out / "icons", dirs_exist_ok=True)
+        shutil.copytree(ROOT / "tools" / f"{name[5:]}-icons", out / "icons", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.svg"))
         m["name"], m["description"], m["minimum_chrome_version"] = title, description, "111"
         m["permissions"] = ["storage", "declarativeNetRequest"]
         del m["side_panel"]

@@ -31,6 +31,7 @@ const HTML = {
     <div id="receta" role="dialog" aria-label="Receta de cookies de avena">Harina</div>
     <div id="nativo" class="ad-container"><article><h3>Oferta</h3></article></div>
     <div id="dialogo" role="dialog" aria-label="Uso de cookies">x</div>`,
+  "atras.test": `<div id="anuncio" class="ad-slot">x</div><script>onpageshow = (e) => (document.body.dataset.cache = e.persisted)</script>`,
   "video.test": `<video src="/a.wav" autoplay muted onpause="console.log('frenado ' + this.autoplay)"></video>`,
   "www.youtube.com": `<ytd-rich-item-renderer id="normal">x</ytd-rich-item-renderer>
     <ytd-rich-item-renderer id="ad"><ytd-ad-slot-renderer>x</ytd-ad-slot-renderer></ytd-rich-item-renderer>
@@ -50,7 +51,7 @@ before(async () => {
     hits.push(q.headers.host + q.url);
     if (q.url === "/a.wav") return r.writeHead(200, { "content-type": "audio/wav" }).end(WAV);
     const js = q.url.endsWith(".js");
-    r.writeHead(200, { "content-type": js ? "text/javascript" : "text/html;charset=utf-8", "cache-control": "no-store",
+    r.writeHead(200, { "content-type": js ? "text/javascript" : "text/html;charset=utf-8", ...(q.headers.host !== "atras.test" && { "cache-control": "no-store" }), // no-store impide volver desde la caché de Atrás
       ...(q.headers.host === "blog.test" && { "content-security-policy": "default-src 'none'" }) });
     r.end(js ? "" : "<!doctype html>" + (HTML[q.headers.host] || "vacío"));
   });
@@ -63,6 +64,7 @@ async function open(edition) {
   const ext = path.join(ROOT, "dist", edition, edition);
   const ctx = await chromium.launchPersistentContext(path.join(tmp, edition + Date.now()), {
     channel: "chromium", ignoreHTTPSErrors: true,
+    ignoreDefaultArgs: ["--disable-back-forward-cache"], // Playwright la apaga; las personas la tienen encendida
     args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-proxy-server",
       "--ignore-certificate-errors", `--host-resolver-rules=MAP * 127.0.0.1:${port}`]
   });
@@ -106,6 +108,23 @@ test("README: la versión y las descargas son las del manifiesto", () => {
   assert.deepEqual([...new Set(readme.match(/\d+\.\d+\.\d+(?=-10b981|\/nook-|\.zip|\*\*)/g))], [version]);
 });
 
+test("zip: cada edición lleva solo lo que usa", () => {
+  const DEV = ["content/autoplay-ctrl.js", "content/autoplay.js", "popup/calc.js", "popup/dev.js", "popup/notes.js", "popup/theme.js"];
+  const PRO = ["youtube", "twitch", "search", "floating", "motion", "videocontrol"].map((n) => `content/${n}.js`);
+  const LITE = ["background.js", "defaults.js", "popup/popup.js", ...["_toggle", "cosmetic", "cookies", "notif", "cleanurls", "page-ctrl"].map((n) => `content/${n}.js`)];
+  for (const [edition, js] of Object.entries({ "nook-lite": LITE, "nook-pro": [...LITE, ...PRO], "nook-developer": [...LITE, ...PRO, ...DEV] })) {
+    const dir = path.join(ROOT, "dist", edition, edition);
+    const files = fs.readdirSync(dir, { recursive: true }).filter((f) => !f.startsWith("_metadata") && fs.statSync(path.join(dir, f)).isFile()); // _metadata lo crea Chromium al cargarla
+    const m = JSON.parse(fs.readFileSync(path.join(dir, "manifest.json")));
+    assert.deepEqual(files.filter((f) => f.endsWith(".js")).sort(), [...js].sort(), edition);
+    assert.deepEqual(files.filter((f) => !f.endsWith(".js")).sort(), ["AVISO-LEGAL.md", "LICENSE", "PRIVACIDAD.md", "icons/128.png", "icons/16.png", "icons/48.png", "manifest.json",
+      ...(edition === "nook-developer" ? ["popup/notes.html"] : []), "popup/popup.css", "popup/popup.html", "rules-urls.json", "rules.json"].sort(), edition);
+    assert.deepEqual(m.content_scripts.flatMap((c) => c.js).filter((f) => !files.includes(f)), [], edition);
+    if (edition !== "nook-developer") assert.deepEqual(m.permissions, ["storage", "declarativeNetRequest"], edition);
+    for (const f of ["rules.json", "rules-urls.json"]) assert(fs.readFileSync(path.join(dir, f)).equals(fs.readFileSync(path.join(ROOT, "extension", f))), f);
+  }
+});
+
 const TWEAKS = { "nook-lite": 4, "nook-pro": 10, "nook-developer": 12 };
 for (const [edition, count] of Object.entries(TWEAKS)) {
   test(edition, async (t) => {
@@ -133,6 +152,11 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       assert.equal(await water(), "1,0.22s,1,0.22s");
       await panel.evaluate(() => document.getElementById("cookies").click());
       await until(async () => (await water()) === "0,0.14s,0,0.14s", "se vacía");
+      for (let i = 0; i < 2; i++) { // apagado y encendido: el único relleno es el agua, sin fondo que la tape ni la retrase
+        assert.equal(await panel.$eval("#cookies", (e) => { const s = getComputedStyle(e); return s.backgroundColor + s.transitionDelay; }), "rgba(0, 0, 0, 0)0s");
+        await panel.evaluate(() => document.getElementById("cookies").click());
+      }
+      await until(async () => (await water()) === "0,0.14s,0,0.14s", "se vacía otra vez");
       await panel.emulateMedia({ reducedMotion: "reduce" });
       await panel.evaluate(() => document.getElementById("cookies").click());
       assert.equal(await water(), "1,0s,1,0s", "lleno de inmediato");
@@ -332,6 +356,48 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await page.goto("https://sitio.test/");
   });
 
+  await t.test("Atrás: la página vuelve con los ajustes de ahora", async () => {
+    const back = async () => { await page.goto("https://atras.test/2"); return () => page.goBack({ waitUntil: "commit" }); };
+    await page.goto("https://atras.test/1");
+    await hidden(page, "#anuncio");
+    await (await back())();
+    await until(() => page.evaluate(() => document.body?.dataset.cache === "true"), "vuelve desde la caché");
+    assert(!(await shown(page, "#anuncio")));
+    const go = await back();
+    await set({ adblock: false });
+    await go();
+    await until(() => page.evaluate(() => location.pathname === "/1" && !!document.getElementById("anuncio")));
+    await visible(page, "#anuncio");
+    await set({ adblock: true });
+    await hidden(page, "#anuncio");
+    await page.goto("https://sitio.test/");
+  });
+
+  // El selector del navegador se sustituye: elegir con el ratón en pantalla no se puede automatizar aquí.
+  await t.test("Cuentagotas: guarda, copia y avisa; cancelar no hace nada", async () => {
+    const pick = async (result) => {
+      await sw.evaluate(async (result) => {
+        const [tab] = await chrome.tabs.query({ url: "https://sitio.test/*" });
+        await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [result], func: (result) => {
+          globalThis.EyeDropper = class { open() { return result ? Promise.resolve({ sRGBHex: result }) : Promise.reject(new Error("Esc")); } };
+        } });
+      }, result);
+      const panel = await openPanel();
+      await Promise.all([panel.waitForEvent("close"), panel.evaluate(() => document.getElementById("pick").click())]);
+    };
+    const colors = () => sw.evaluate(async () => (await chrome.storage.local.get({ colors: [] })).colors.join());
+    await pick("#12ab34");
+    await until(async () => (await colors()) === "#12AB34");
+    await until(() => page.evaluate(() => /#12AB34 copiado/.test(document.documentElement.lastElementChild.textContent)));
+    await pick("#ffffff");
+    await until(async () => (await colors()) === "#FFFFFF,#12AB34");
+    await pick("#12ab34");
+    await until(async () => (await colors()) === "#12AB34,#FFFFFF", "sin repetir");
+    await pick(null);
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(await colors(), "#12AB34,#FFFFFF");
+  });
+
   const panel = await openPanel();
   const tab = (name) => panel.evaluate((n) => document.querySelector(`[data-tab=${n}]`).click(), name);
 
@@ -444,5 +510,20 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await until(() => panel.evaluate(() => (localStorage.bg || "").startsWith("data:image/webp")));
     await panel.setInputFiles("#bgFile", path.join(ROOT, "README.md"));
     await until(() => panel.evaluate(() => /No se pudo/.test(document.getElementById("bgNote").textContent)));
+  });
+
+  await t.test("Apariencia: con fondo, alto contraste y cada tamaño, nada se corta", async () => {
+    const bg = await panel.evaluate(() => localStorage.bg);
+    for (const scale of ["0.75", "1", "1.25", "1.5"])
+      for (const look of [{}, { bg }, { contrast: "1" }, { bg, contrast: "1" }]) {
+        await panel.evaluate((v) => { localStorage.clear(); Object.assign(localStorage, v); }, { ...look, scale });
+        await panel.reload();
+        const r = await panel.evaluate(() => {
+          const body = document.body.getBoundingClientRect();
+          const out = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility() && (e.getBoundingClientRect().right > body.right + 1 || (e.matches("label, nav button") && e.scrollWidth > e.clientWidth)));
+          return { width: body.width, out: out.map((e) => e.id || e.textContent.trim()), title: document.querySelector(".brand").offsetHeight < 30 };
+        });
+        assert.deepEqual(r, { width: 300 * scale, out: [], title: true }, JSON.stringify({ scale, bg: !!look.bg, contrast: look.contrast }));
+      }
   });
 }

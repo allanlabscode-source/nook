@@ -28,6 +28,13 @@
   <br><sub>¿No sabes cuál? Empieza por Lite.</sub>
 </p>
 
+<!-- TEMPORAL: borrar este aviso al publicar las releases 2.5.0 -->
+> [!NOTE]
+> **La 2.5.0 aún no está publicada.** Sus enlaces de descarga darán error 404 hasta entonces. Mientras tanto, usa la 2.4.1 desde [Releases](https://github.com/allanlabscode-source/nook/releases).
+
+> [!WARNING]
+> **Developer: respalda tus notas antes de volver a la 2.4.1.** Desde la 2.5.0 se guardan en otro lugar (`localStorage` del panel) y la 2.4.1 no las muestra. Antes de cambiar, usa **Notas → Descargar notas (.txt)**. Si reemplazas los archivos en la misma carpeta, reaparecen al volver a la 2.5.0; si quitas la extensión, se borran. El .txt es para leer o copiar: Nook no lo importa.
+
 <br>
 
 ## Qué es
@@ -46,9 +53,18 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
-- **Ultraligero.** Unos 17 KB de JavaScript en Lite, 25 KB en Pro y 54 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
+- **Ultraligero.** Sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
+
+**Cuánto pesa** (1 KB = 1.024 bytes)
+
+| | Lite | Pro | Developer |
+|---|:-:|:-:|:-:|
+| Código JavaScript, sin comprimir | 17 KB | 24 KB | 52 KB |
+| Descarga `.zip` completa | 73 KB | 77 KB | 112 KB |
+
+El `.zip` pesa más que el código porque trae la lista de bloqueo (unos 41 KB comprimida), la licencia y los iconos. Esa lista no es código: la lee el navegador.
 
 <br>
 
@@ -69,7 +85,7 @@ Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
 
 **Actualizar**
 
-Descarga la nueva versión de tu edición, reemplaza la carpeta y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`.
+Descarga la nueva versión de tu edición, reemplaza la carpeta y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`. No quites la extensión para actualizar: se borrarían tus ajustes y notas.
 
 <br>
 
