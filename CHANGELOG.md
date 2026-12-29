@@ -19,7 +19,7 @@ Lo que no indica edición vale para las tres.
 - Los zip de Lite y Pro ya no llevan un `icon.svg` que nadie usaba.
 
 **Corregido**
-- **Pestañas** (Developer): al ocultar algunas desde Personalizar, las que quedan se agrupan a la izquierda, sin huecos.
+- **Pestañas** (Developer): al ocultar algunas desde Personalizar, las que quedan se agrupan a la izquierda, sin huecos. Al cambiar de pestaña, las demás ya no se corren.
 - **Anuncios**: los anuncios que contienen un `article` vuelven a ocultarse, salvo que tenga subtítulos o párrafos. También se protege la página con un título principal o varios artículos.
 - **Anuncios y Cookies**: el contenido principal, un título, un artículo o un formulario para publicar avisos ya no se ocultan por el nombre de su clase.
 - **Pausar aquí** en `www.sitio` ya no apaga Nook en los demás subdominios.

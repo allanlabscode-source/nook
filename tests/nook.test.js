@@ -732,6 +732,18 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
       return b.map((r, i) => Math.round(r.left - (i ? b[i - 1].right : start)));
     });
     assert.deepEqual(await gaps(), [0, 2, 2, 2, 2]);
+    const steady = await panel.evaluate(() => ["0.75", "1", "1.25", "1.5"].map((z) => {
+      document.documentElement.style.zoom = z;
+      const nav = document.querySelector("nav"), b = [...nav.children], lefts = new Set();
+      let gap = 0;
+      for (const x of b) {
+        x.click();
+        lefts.add(b.map((e) => e.getBoundingClientRect().left).join());
+        gap = Math.max(gap, Math.abs(x.getBoundingClientRect().bottom - nav.getBoundingClientRect().bottom));
+      }
+      return [lefts.size, gap < 0.05, b.at(-1).getBoundingClientRect().right <= nav.getBoundingClientRect().right + 0.5];
+    }));
+    assert.deepEqual(steady, Array(4).fill([1, true, true]), "no se corren al cambiar, el borde cierra y Útiles cabe");
     await panel.evaluate(() => (localStorage.hiddenRows = '["tab-profiles","tab-notes","tab-calc"]'));
     await panel.reload();
     assert.deepEqual(await gaps(), [0, 2]);

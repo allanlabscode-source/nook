@@ -131,6 +131,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Developer: en vez de agua, la pieza entra desde abajo y encaja; encendido, el arco muestra la muesca de la "n". */
 :root { --off: translateY(100%); --in: 140ms; --ease: cubic-bezier(.2, 0, 0, 1); }
 .tiles input:checked { clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 8px 10px, 7px 10px, 7px 100%, 0 100%); }
+.tiles label { border-color: color-mix(in srgb, var(--fg) 15%, var(--line)); } /* apagado, más fácil de distinguir */
+#customBtn:is(:hover, :focus-visible) { border-radius: 2px; background: var(--press); box-shadow: 0 0 0 4px var(--press); color: var(--fg); text-decoration: none; --press: color-mix(in srgb, var(--fg) 12%, transparent); }
 :root[data-contrast] { --bg: #fff; --tile: #fff; --fg: #000; --dim: #333; --line: #767676; --rule: #767676; }
 @media (prefers-color-scheme: dark) {
   :root[data-contrast] { --bg: #000; --tile: #000; --fg: #fff; --dim: #ddd; --line: #8a8a94; --rule: #8a8a94; }
@@ -158,17 +160,18 @@ ul { list-style: none; margin: 0; padding: 0; }
 [data-bg]:not([data-contrast]) body > section { margin-top: 8px; padding: 8px; border-radius: 8px; }
 
 #adsSite { flex-basis: 100%; text-align: right; }
+#adsSite:is(:hover, :focus-visible) { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 8px; }
 #toast { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 6px 12px; border-radius: 6px; background: var(--fg); color: var(--bg); }
 #toast .link { color: inherit; font-weight: 600; text-decoration: underline; }
 body.side { width: auto; }
 #customize > h2:first-child { margin-top: 2px; }
 
-nav { display: flex; gap: 2px; margin-bottom: 12px; border-bottom: 1px solid var(--rule); }
+nav { display: flex; gap: 2px; margin-bottom: 12px; box-shadow: inset 0 -1px var(--rule); } /* no es un borde: el de la pestaña activa cae justo encima en cualquier escala */
 nav:not(:has(button:not(.off, [data-tab=tweaks]))) { display: none; } /* solo queda Tweaks */
-nav button { flex: none; padding: 4px 2px 6px; border-radius: 6px 6px 0 0; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--dim); font: inherit; cursor: pointer; }
+nav button { flex: none; padding: 4px 2px 6px; border-radius: 6px 6px 0 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--dim); font: inherit; cursor: pointer; }
 nav button:hover { color: var(--fg); }
-nav button[aria-current=true] { border-color: var(--accent); color: var(--fg); font-weight: 600; }
+nav button[aria-current=true] { border-color: var(--accent); color: var(--fg); -webkit-text-stroke: .4px; } /* negrita que no cambia el ancho: las demás no se corren */
 
 .line { display: flex; align-items: center; gap: 8px; min-height: 36px; }
 .line > :first-child { margin-right: auto; }
