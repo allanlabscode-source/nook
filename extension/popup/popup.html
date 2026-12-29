@@ -12,7 +12,7 @@
     <img src="../icons/48.png" width="20" height="20" alt="">
     <span class="brand">Nook Developer</span>
     <span class="ver" id="ver"></span>
-    <button type="button" id="customBtn" aria-expanded="false" aria-controls="customize">Personalizar</button>
+    <button type="button" id="customBtn" title="Personalizar" aria-label="Personalizar" aria-expanded="false" aria-controls="customize"></button>
   </header>
   <section id="customize" hidden>
     <!-- <dev> -->
@@ -128,10 +128,12 @@
   </section>
 
   <section id="tab-tools" hidden>
-    <h2>Tablas a CSV</h2>
-    <p id="tableEmpty" class="hint">No hay tablas en esta página.</p>
-    <ul id="tableList"></ul>
-    <button type="button" id="tableMore" class="link" hidden></button>
+    <details id="tables">
+      <summary><h2>Tablas a CSV</h2> <small id="tableCount"></small></summary>
+      <p id="tableEmpty" class="hint">No hay tablas en esta página.</p>
+      <ul id="tableList"></ul>
+      <button type="button" id="tableMore" class="link" hidden></button>
+    </details>
     <label>Separador
       <select id="csvSep">
         <option value=";">; Excel en español</option>

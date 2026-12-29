@@ -168,6 +168,7 @@ async function listTables() {
     found = res.flatMap((r) => (r.result || []).map((t, index) => ({ ...t, index, frameId: r.frameId })));
   } catch {} // chrome://, tienda de extensiones, visor de PDF: el navegador no deja leerlas
   $("tableEmpty").hidden = found.length > 0;
+  $("tableCount").textContent = found.length + (found.length === 1 ? " tabla" : " tablas");
   const size = (t) => t.rows * t.cols;
   const cut = found.map(size).sort((a, b) => b - a)[FEW - 1] ?? 0;
   let shown = 0;

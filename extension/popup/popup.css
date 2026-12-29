@@ -43,9 +43,12 @@ h2 { margin: 12px 0 4px; font-size: 13px; font-weight: 600; }
 .hint:empty { display: none; }
 
 :is(button, a, label, select, textarea, input):focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
-#customBtn, .link { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; min-height: 24px; cursor: pointer; }
-#customBtn { margin-left: auto; }
-#customBtn:hover, .link:hover { color: var(--fg); text-decoration: underline; }
+.link { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; min-height: 24px; cursor: pointer; }
+.link:hover { color: var(--fg); text-decoration: underline; }
+/* Personalizar: la "n" del logo en un solo trazo, con un corte. El margen negativo alinea el trazo, no el botón, con el borde del panel. */
+#customBtn { width: 24px; height: 24px; margin: 0 -6px 0 auto; padding: 5px 6px; border: 0; border-radius: 6px; background: none; color: var(--dim); cursor: pointer; }
+#customBtn::before { content: ""; display: block; height: 12px; border: 2px solid; border-bottom: 0; border-radius: 6px 6px 0 0; clip-path: polygon(0 0, 100% 0, 100% 7px, 50% 7px, 50% 9px, 100% 9px, 100% 100%, 0 100%); }
+#customBtn:is(:hover, :focus-visible, [aria-expanded=true]) { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
 .customizing > :not(header, #customize), .off { display: none !important; }
 
 /* Interruptores: cada uno es una ficha. El arco es la "n" del logo; encendido, se llena de color. */
@@ -132,7 +135,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 :root { --off: translateY(100%); --in: 140ms; --ease: cubic-bezier(.2, 0, 0, 1); }
 .tiles input:checked { clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 8px 10px, 7px 10px, 7px 100%, 0 100%); }
 .tiles label { border-color: color-mix(in srgb, var(--fg) 15%, var(--line)); } /* apagado, más fácil de distinguir */
-#customBtn:is(:hover, :focus-visible) { border-radius: 2px; background: var(--press); box-shadow: 0 0 0 4px var(--press); color: var(--fg); text-decoration: none; --press: color-mix(in srgb, var(--fg) 12%, transparent); }
 :root[data-contrast] { --bg: #fff; --tile: #fff; --fg: #000; --dim: #333; --line: #767676; --rule: #767676; }
 @media (prefers-color-scheme: dark) {
   :root[data-contrast] { --bg: #000; --tile: #000; --fg: #fff; --dim: #ddd; --line: #8a8a94; --rule: #8a8a94; }
@@ -179,7 +181,10 @@ nav button[aria-current=true] { border-color: var(--accent); color: var(--fg); -
 input[type=color] { width: 44px; height: 26px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--tile); cursor: pointer; }
 input[type=range] { width: 120px; accent-color: var(--fg); }
 #tab-tools label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
-#tab-tools > h2:first-child { margin-top: 0; }
+#tables summary { min-height: 24px; cursor: pointer; }
+#tables summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+#tables h2 { display: inline; }
+#tables small { margin-left: 4px; font-size: inherit; color: var(--dim); }
 
 textarea, select, input[type=text] {
   border: 1px solid var(--line);

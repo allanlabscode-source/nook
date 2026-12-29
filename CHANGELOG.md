@@ -12,7 +12,8 @@ Lo que no indica edición vale para las tres.
 
 **Mejorado**
 - **Panel**: más contraste, columnas parejas, el sitio y "Pausar aquí" en una sola fila, y acciones secundarias más discretas.
-- **Personalizar** usa casillas comunes, para no confundir "visible" con "encendido".
+- **Personalizar** se abre desde un icono, la «n» arriba a la derecha, y usa casillas comunes, para no confundir "visible" con "encendido".
+- **Tablas a CSV** (Developer): la lista viene plegada, con la cantidad de tablas a la vista.
 - **Notas** (Developer): ahora se guardan solo en el panel. Antes, cada tecla avisaba el cambio a todas las pestañas abiertas. Las notas que ya tenías se conservan.
 - **Interruptores**: en Lite y Pro se llenan como un vaso de agua. En Developer la pieza encaja y el arco muestra la muesca de la «n»; las pestañas hacen lo mismo, y el sello destella cuando algo se guarda o se recupera, también en las notas al lado. Sin movimiento si tu sistema pide reducir animaciones.
 - Cada página lee los ajustes una sola vez.

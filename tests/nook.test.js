@@ -183,6 +183,11 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
 
     await t.test("Personalizar: quita la ficha del panel sin apagar el tweak", async () => {
       let panel = await n.openPanel();
+      assert.deepEqual(await panel.$eval("#customBtn", (e) => [e.ariaLabel, e.title, e.textContent]), ["Personalizar", "Personalizar", ""]);
+      for (const on of [true, false]) { // el mismo icono abre y cierra
+        await panel.click("#customBtn");
+        assert.deepEqual([await panel.getAttribute("#customBtn", "aria-expanded"), await panel.isVisible("#customize")], [String(on), on]);
+      }
       const box = () => panel.evaluateHandle(() => [...document.querySelectorAll("#customList label")].find((l) => l.textContent === "Cookies").firstChild);
       const tile = () => panel.$eval("#cookies", (e) => e.closest("li").classList.contains("off"));
       await (await box()).evaluate((e) => e.click());
@@ -713,6 +718,11 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
   await t.test("Tablas a CSV: tildes, separador y fórmulas", async () => {
     await tab("tools");
     await panel.locator("#tableList button").waitFor({ state: "attached" });
+    assert.equal(await panel.textContent("#tableCount"), "1 tabla");
+    assert(!(await panel.isVisible("#tableList button")), "plegada al abrir");
+    for (const s of ["#csvSep", "#pick"]) assert(await panel.isVisible(s), s);
+    await panel.click("#tables summary");
+    assert(await panel.isVisible("#tableList button"));
     const [file] = await Promise.all([panel.waitForEvent("download"), panel.evaluate(() => document.querySelector("#tableList button").click())]);
     assert.equal(fs.readFileSync(await file.path(), "utf8"), "\ufeffNombre;Valor\r\n'=1+1;\"a;b\"\r\n");
   });
