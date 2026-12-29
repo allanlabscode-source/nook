@@ -28,10 +28,6 @@
   <br><sub>¿No sabes cuál? Empieza por Lite.</sub>
 </p>
 
-<!-- TEMPORAL: borrar este aviso al publicar las releases 2.6.0 -->
-> [!NOTE]
-> **La 2.6.0 aún no está publicada.** Sus enlaces de descarga darán error 404 hasta entonces. Mientras tanto, usa la 2.4.1 desde [Releases](https://github.com/allanlabscode-source/nook/releases).
-
 > [!WARNING]
 > **Developer: respalda tus notas antes de volver a la 2.4.1.** Desde la 2.6.0 se guardan en otro lugar (`localStorage` del panel) y la 2.4.1 no las muestra. Antes de cambiar, usa **Notas → Descargar notas (.txt)**. Si reemplazas los archivos en la misma carpeta, reaparecen al volver a la 2.6.0; si quitas la extensión, se borran. El .txt es para leer o copiar: Nook no lo importa.
 
