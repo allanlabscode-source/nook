@@ -3,12 +3,12 @@
 nookStyle(
   "adblock",
   true,
-  // unidades de anuncio; nunca html ni body, aunque su clase calce
+  // unidades de anuncio; nunca la página ni lo que envuelve su contenido, aunque su clase calce
   ":is(ins.adsbygoogle,.adsbygoogle," +
     "iframe[src*='doubleclick'],iframe[src*='googlesyndication']," +
     "[id^='div-gpt-ad'],[id^='google_ads_iframe'],[id^='taboola-']," +
     "#taboola-below-article,.trc_related_container," +
-    ".ad-container,.ad-wrapper,.ad-slot,.ad-unit,[class*='advertisement']):not(html,body)" +
+    ".ad-container,.ad-wrapper,.ad-slot,.ad-unit,[class*='advertisement']):not(html,body,:has(main,article,[role='main']))" +
     "{display:none!important}" +
     // colapso: solo si dentro no hay más elementos, y sin ocultarlo: puede ser el propio artículo o llevar texto suelto
     ":is(div,aside,section):has(>:is(ins.adsbygoogle,[id^='div-gpt-ad'],[id^='google_ads_iframe'],iframe[src*='doubleclick']))" +

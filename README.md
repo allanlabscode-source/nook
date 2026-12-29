@@ -42,7 +42,7 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
-- **Ultraligero.** Unos 15 KB de JavaScript en Lite, 23 KB en Pro y 51 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
+- **Ultraligero.** Unos 16 KB de JavaScript en Lite, 24 KB en Pro y 51 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
 
@@ -220,6 +220,7 @@ Lo que Nook no hace, y por qué:
 - **Cookies oculta, no rechaza.** El banner desaparece, pero el sitio no recibe un "rechazo" formal.
 - **Notificaciones impide autorizar sitios nuevos.** Para permitir uno, apaga el tweak un momento o usa los ajustes del sitio.
 - **Un botón "Compartir" que copia texto junto al enlace no se limpia.** Solo si copia el enlace solo.
+- **Al copiar texto con enlaces, solo se limpian si alguna dirección con rastreo está a la vista.** Un enlace oculto tras una palabra se copia tal cual.
 - **"Copiar dirección del enlace" no se limpia.** Ese menú pertenece al navegador; el enlace se limpia al abrirlo.
 - **Video no alcanza reproductores dentro de iframes de otro dominio.**
 - **Los anuncios dentro de los videos de YouTube no se bloquean.** Cambian a menudo y exigen mantenimiento constante.

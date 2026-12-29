@@ -8,7 +8,8 @@ const exportNotes = document.getElementById("noteExport");
 function twoStep(btn, label, fn) {
   btn.type = "button";
   btn.textContent = label;
-  btn.onclick = () => {
+  btn.onclick = (e) => {
+    if (e.detail > 1) return; // un doble clic no confirma: borraría sin preguntar
     if (btn.dataset.sure) return fn();
     btn.dataset.sure = 1;
     btn.textContent = "¿Borrar?";
@@ -24,16 +25,11 @@ function download(name, type, text) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
 
-// Lee y escribe en fila: el panel y el panel lateral pueden estar abiertos a la vez.
-let queue = Promise.resolve();
-const editNotes = (fn) => {
-  const job = queue.then(async () => {
-    const { notes } = await chrome.storage.local.get({ notes: [] });
-    await chrome.storage.local.set({ notes: fn(notes) });
-  });
-  queue = job.catch(() => {}); // un guardado fallido no debe frenar los siguientes
-  return job;
-};
+// Lee y escribe en fila, también entre el panel y el panel lateral abiertos a la vez.
+const editNotes = (fn) => navigator.locks.request("notes", async () => {
+  const { notes } = await chrome.storage.local.get({ notes: [] });
+  await chrome.storage.local.set({ notes: fn(notes) });
+});
 
 const when = (t) => new Date(t).toLocaleString("es", { dateStyle: "short", timeStyle: "short" });
 
@@ -99,6 +95,7 @@ exportNotes.addEventListener("click", async () => {
 
 chrome.storage.onChanged.addListener((c, a) => {
   // Si se está escribiendo en una nota, no se redibuja: se perdería el cursor.
-  if (a === "local" && c.notes && !document.activeElement?.closest("#noteList textarea")) renderNotes();
+  // Sin foco en esta vista nadie escribe aquí: el cambio viene de otra y hay que mostrarlo.
+  if (a === "local" && c.notes && !(document.hasFocus() && document.activeElement?.closest("#noteList textarea"))) renderNotes();
 });
 renderNotes();

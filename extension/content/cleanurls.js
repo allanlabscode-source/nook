@@ -9,7 +9,7 @@
   const EXACT = new Set([
     "fbclid", "gclid", "gbraid", "wbraid", "msclkid", "dclid", "yclid", "twclid", "ttclid",
     "igshid", "mc_cid", "mc_eid", "s_kwcid", "ref_src", "ref_url", "icid",
-    "vero_id", "_openstat", "spm", "scm", "cmpid", "campaign_id", "trk", "trkCampaign"
+    "vero_id", "_openstat", "spm", "scm", "cmpid", "trk", "trkCampaign"
   ]);
 
   // "si" es rastreo solo en estos sitios; en otros puede ser un parámetro real.
@@ -32,7 +32,9 @@
 
   function cleanText(text) {
     let changed = false;
-    const out = text.replace(/https?:\/\/[^\s<>"'`)\]]+/g, (m) => {
+    // Un paréntesis o corchete es del enlace solo si cierra dentro de él; el punto o la coma final es de la frase.
+    // shortcut: no admite paréntesis anidados; ampliar si aparece un enlace real así.
+    const out = text.replace(/https?:\/\/(?:[^\s<>"'`()[\]]|\([^\s<>"'`()[\]]*\)|\[[^\s<>"'`()[\]]*\])+(?<![.,;:!?])/g, (m) => {
       const c = cleanUrl(m);
       if (c) { changed = true; return c; }
       return m;

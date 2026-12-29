@@ -22,7 +22,9 @@ const HTML = {
   // Google sugiere pegar AdSense dentro del texto: el contenedor es el artículo, no un envoltorio.
   "blog.test": `<div id="articulo"><p>Texto</p><ins class="adsbygoogle">x</ins><p>Más texto</p></div>
     <div id="suelto">Texto suelto <ins class="adsbygoogle">x</ins></div>
-    <div id="envoltorio" style="min-height:250px;padding:9px"><script></script><ins class="adsbygoogle">x</ins><script></script></div>`,
+    <div id="envoltorio" style="min-height:250px;padding:9px"><script></script><ins class="adsbygoogle">x</ins><script></script></div>
+    <div id="app" class="has-cookie-consent no-advertisement"><main>Contenido</main></div>`,
+  "video.test": `<video src="/a.wav" autoplay muted onpause="console.log('frenado ' + this.autoplay)"></video>`,
   "www.youtube.com": `<ytd-rich-item-renderer id="normal">x</ytd-rich-item-renderer>
     <ytd-rich-item-renderer id="ad"><ytd-ad-slot-renderer>x</ytd-ad-slot-renderer></ytd-rich-item-renderer>
     <ytd-rich-item-renderer id="short"><a href="/shorts/1">x</a></ytd-rich-item-renderer>
@@ -30,6 +32,8 @@ const HTML = {
   "www.google.com": `<div id="tads">x</div><div id="res">x</div>`,
   "www.twitch.tv": `<div class="top-nav__prime" id="prime">x</div><div id="chat">x</div>`
 };
+// Un segundo de silencio: PCM mono de 8 bits a 8 kHz.
+const WAV = Buffer.concat([Buffer.from("52494646641f000057415645666d74201000000001000100401f0000401f00000100080064617461401f0000", "hex"), Buffer.alloc(8000, 128)]);
 let server, port;
 
 before(async () => {
@@ -37,6 +41,7 @@ before(async () => {
   execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key, "-out", cert, "-days", "2", "-subj", "/CN=nook"], { stdio: "ignore" });
   server = https.createServer({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) }, (q, r) => {
     hits.push(q.headers.host + q.url);
+    if (q.url === "/a.wav") return r.writeHead(200, { "content-type": "audio/wav" }).end(WAV);
     const js = q.url.endsWith(".js");
     r.writeHead(200, { "content-type": js ? "text/javascript" : "text/html;charset=utf-8", "cache-control": "no-store",
       ...(q.headers.host === "blog.test" && { "content-security-policy": "default-src 'none'" }) });
@@ -116,7 +121,7 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
     await t.test("anuncio dentro del texto: el artículo sigue visible y el envoltorio vacío no deja hueco", async () => {
       await page.goto("https://blog.test/");
       await hidden(page, "ins");
-      for (const s of ["#articulo", "#suelto"]) assert(await shown(page, s), s);
+      for (const s of ["#articulo", "#suelto", "#app"]) assert(await shown(page, s), s);
       assert.equal(await page.$eval("#envoltorio", (e) => e.offsetHeight), 0);
       await page.goto("https://sitio.test/");
     });
@@ -147,6 +152,14 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
         assert.equal(await copy(`https://a.test/?${p}=1&id=2`), "https://a.test/?id=2", p);
       assert.equal(await copy("https://a.test/?q=a%20b&x&utm_id=1&f=1~2#z"), "https://a.test/?q=a%20b&x&f=1~2#z", "el resto queda igual");
       assert.equal(await copy("https://youtu.be/x?si=1"), "https://youtu.be/x");
+      for (const [from, to] of [
+        ["https://a.test/?utm_campaign=(x)&id=2", "https://a.test/?id=2"],
+        ["https://a.test/?id=1&utm_term=[x]&k=2", "https://a.test/?id=1&k=2"],
+        ["Mira https://a.test/?utm_source=x. Fin", "Mira https://a.test/. Fin"],
+        ["(https://a.test/?utm_source=x), ya", "(https://a.test/), ya"],
+        ["[a](https://a.test/?utm_id=1)[b](https://b.test/?utm_id=1&z=1)", "[a](https://a.test/)[b](https://b.test/?z=1)"]
+      ]) assert.equal(await copy(from), to);
+      assert.equal(await copy("https://a.test/?campaign_id=42"), "", "campaign_id suele identificar la página");
       assert.equal(await copy("https://a.test/?si=1"), "", "sin rastreo no se toca el portapapeles");
 
       const rich = await page.evaluate(() => {
@@ -264,6 +277,12 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await until(() => page.evaluate(() => document.body.dataset.play === "play() requires a user gesture."));
   });
 
+  await t.test("Autoplay: el atributo autoplay tampoco arranca", async () => {
+    // Avisa la propia página: consultarla desde aquí cuenta como clic de la persona.
+    await Promise.all([page.waitForEvent("console", { predicate: (m) => m.text() === "frenado false", timeout: 5000 }), page.goto("https://video.test/")]);
+    await page.goto("https://sitio.test/");
+  });
+
   const panel = await openPanel();
   const tab = (name) => panel.evaluate((n) => document.querySelector(`[data-tab=${n}]`).click(), name);
 
@@ -293,6 +312,33 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await until(async () => (await count()) > before);
     await new Promise((r) => setTimeout(r, 300));
     assert.equal(await count(), before + 1);
+  });
+
+  await t.test("Notas: panel y panel lateral a la vez no se pisan", async () => {
+    const stored = () => sw.evaluate(async () => (await chrome.storage.local.get({ notes: [] })).notes.length);
+    const side = await page.context().newPage();
+    await side.goto(sw.url().replace("background.js", "popup/notes.html"));
+    const before = await stored();
+    const add = (view) => view.evaluate(() => Promise.all(Array.from({ length: 10 }, () =>
+      editNotes((all) => [{ id: crypto.randomUUID(), text: "x", at: 1, url: "", title: "" }, ...all]))).then(() => {}));
+    await Promise.all([add(panel), add(side)]);
+    assert.equal(await stored(), before + 20);
+
+    // El cursor quedó en una nota del panel lateral, pero se escribe en el panel.
+    const seen = () => side.locator("#noteList li").count();
+    await until(async () => (await seen()) === before + 20);
+    await side.locator("#noteList textarea").first().focus();
+    await side.evaluate(() => (document.hasFocus = () => false)); // Playwright simula foco en todas las pestañas
+    await add(panel);
+    await until(async () => (await seen()) === before + 30, "el panel lateral muestra lo nuevo");
+
+    await side.locator("#noteList li button").first().dblclick();
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal(await stored(), before + 30, "un doble clic en Borrar no borra");
+    await side.locator("#noteList li button").first().click({ delay: 600 });
+    await until(async () => (await stored()) === before + 29, "un segundo clic confirma");
+    await side.close();
+    await page.bringToFront(); // el panel actúa sobre la pestaña activa
   });
 
   await t.test("Perfiles: guardar y aplicar", async () => {

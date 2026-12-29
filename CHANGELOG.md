@@ -3,14 +3,17 @@
 ## 2.4.1
 
 **Corregido**
-- **Anuncios y Cookies**: en un sitio que marcara `html` o `body` con ciertas clases, la página podía quedar en blanco.
+- **Anuncios y Cookies**: en un sitio que marcara `html` o `body` con ciertas clases, la página podía quedar en blanco. Tampoco se oculta ya un contenedor que envuelve el contenido principal.
 - **Anuncios**: si una página llevaba el anuncio dentro del texto, se ocultaba el artículo entero.
 - **Enlaces**: al copiar, ahora también se quita `ttclid`, y el resto del enlace queda intacto. Antes se recodificaba, y eso puede romper enlaces firmados.
 - **Enlaces**: los botones "Copiar enlace" de los sitios también se limpian, y el texto copiado conserva negritas, enlaces y tablas.
+- **Enlaces**: un rastreador con paréntesis o corchetes, como `utm_campaign=(x)`, dejaba el enlace copiado roto, y se perdía el punto o la coma que venía después.
+- **Enlaces**: ya no se quita `campaign_id`, que en muchos sitios identifica la página.
 - **YouTube**: Shorts seguía en el menú lateral, y la cuadrícula de la portada quedaba corrida unos píxeles.
 - **Notificaciones**: algunos sitios abrían el diálogo por otra vía, la suscripción a avisos push.
 - **Pausar aquí** y **Permitir anuncios**: en algunas cargas la red seguía bloqueando parte de la página.
 - **Notas** (Developer): si un guardado fallaba, los siguientes tampoco se guardaban hasta reabrir el panel. Un doble clic en Guardar ya no la duplica.
+- **Notas** (Developer): con el panel y las notas al lado abiertos a la vez, un guardado podía borrar el del otro, y las notas al lado podían quedar sin actualizar. Un doble clic en Borrar ya no borra sin confirmar.
 - **Permitir anuncios** (Developer): el cambio ahora llega a las demás pestañas abiertas del sitio.
 
 **Interno**

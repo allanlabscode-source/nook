@@ -3,18 +3,18 @@
 nookStyle(
   "cookies",
   true,
-  // banners; nunca html ni body, aunque su clase calce
+  // banners; nunca la página ni lo que envuelve su contenido, aunque su clase calce
   ":is(#onetrust-banner-sdk,#onetrust-consent-sdk,#CybotCookiebotDialog," +
     "#cookiescript_injected,#cookie-law-info-bar,.cc-window,.cc-banner," +
     ".qc-cmp2-container,#usercentrics-root,.fc-consent-root," +
     "#didomi-popup,.didomi-popup-container,#truste-consent-track," +
     ".cookie-notice,.cookie-consent,.cookie-banner," +
-    "[id*='cookie-banner'],[class*='cookie-consent'],[role='dialog'][aria-label*='cookie' i]):not(html,body)" +
+    "[id*='cookie-banner'],[class*='cookie-consent'],[role='dialog'][aria-label*='cookie' i]):not(html,body,:has(main,article,[role='main']))" +
     "{display:none!important}" +
     // capas oscuras huérfanas que quedan bloqueando clics
     ":is(.onetrust-pc-dark-filter,#CybotCookiebotDialogBodyUnderlay,.cli-modal-backdrop," +
     ".fc-dialog-overlay,.qc-cmp-cleanslate .qc-cmp2-bg,.didomi-popup-backdrop," +
-    ".truste_overlay,.cmp-overlay,.cookie-overlay,[class*='consent-backdrop']):not(html,body)" +
+    ".truste_overlay,.cmp-overlay,.cookie-overlay,[class*='consent-backdrop']):not(html,body,:has(main,article,[role='main']))" +
     "{display:none!important;pointer-events:none!important}" +
     // scroll: solo se libera si lo bloqueó un gestor de cookies conocido.
     // Forzarlo en toda web rompe cabeceras sticky y apps como YouTube o Twitch.
