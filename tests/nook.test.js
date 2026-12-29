@@ -141,25 +141,33 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await panel.close();
     });
 
-    await t.test("panel: el relleno sube y baja, y respeta la reducción de movimiento", async () => {
+    await t.test("panel: el interruptor se anima solo al usarlo, y respeta la reducción de movimiento", async () => {
       const panel = await n.openPanel();
-      const water = () => panel.$eval("#cookies", (e) => [e, e.closest("label")].map((x) => {
+      const dev = edition === "nook-developer"; // agua en Lite y Pro; encastre en Developer
+      const [IN, OUT] = dev ? ["0.09s", "0.09s"] : ["0.22s", "0.14s"];
+      const state = (on, time) => [on, time, on, time].join();
+      const fill = () => panel.$eval("#cookies", (e) => [e, e.closest("label")].map((x) => {
         const s = getComputedStyle(x, "::before");
-        return [new DOMMatrix(s.transform).d, s.transitionDuration];
+        const m = new DOMMatrix(s.transform);
+        const off = m.d === 0 || m.f >= x.clientHeight - 1;
+        return [m.isIdentity ? "lleno" : off ? "vacío" : "a medias", s.transitionDuration];
       }).flat().join());
-      await until(async () => (await water()) === "1,0s,1,0s", "al abrir ya está lleno, sin animar");
+      await until(async () => (await fill()) === state("lleno", "0s"), "al abrir ya está lleno, sin animar");
       await panel.focus("#cookies");
-      assert.equal(await water(), "1,0.22s,1,0.22s");
+      assert.equal(await fill(), state("lleno", IN));
       await panel.evaluate(() => document.getElementById("cookies").click());
-      await until(async () => (await water()) === "0,0.14s,0,0.14s", "se vacía");
+      await until(async () => (await fill()) === state("vacío", OUT), "se vacía");
+      assert.equal(await panel.$eval("#cookies", (e) => new DOMMatrix(getComputedStyle(e, "::before").transform).d), dev ? 1 : 0);
+      assert.deepEqual(await panel.$$eval("#adblock, #cookies", (a) => a.map((e) => getComputedStyle(e).clipPath !== "none")), [dev, false], "muesca solo encendido y en Developer");
       for (let i = 0; i < 2; i++) { // apagado y encendido: el único relleno es el agua, sin fondo que la tape ni la retrase
         assert.equal(await panel.$eval("#cookies", (e) => { const s = getComputedStyle(e); return s.backgroundColor + s.transitionDelay; }), "rgba(0, 0, 0, 0)0s");
         await panel.evaluate(() => document.getElementById("cookies").click());
       }
-      await until(async () => (await water()) === "0,0.14s,0,0.14s", "se vacía otra vez");
+      await until(async () => (await fill()) === state("vacío", OUT), "se vacía otra vez");
       await panel.emulateMedia({ reducedMotion: "reduce" });
       await panel.evaluate(() => document.getElementById("cookies").click());
-      assert.equal(await water(), "1,0s,1,0s", "lleno de inmediato");
+      assert.equal(await fill(), state("lleno", "0s"), "lleno de inmediato");
+      assert.equal(await panel.evaluate(() => document.getAnimations().length), 0);
       await panel.close();
     });
 
@@ -481,6 +489,34 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await until(async () => (await seen()) === 2, "el panel lateral muestra lo nuevo");
     await side.close();
     await page.bringToFront(); // el panel actúa sobre la pestaña activa
+  });
+
+  await t.test("El sello destella una vez al guardar y al deshacer", async () => {
+    await tab("notes");
+    await panel.fill("#noteDraft", "sello");
+    const stamp = () => panel.$eval("header img", (e) => +getComputedStyle(e).opacity);
+    const flash = async (sel) => {
+      await panel.hover(sel);
+      await panel.mouse.down();
+      assert.equal(await stamp(), 0.35, sel);
+      await panel.mouse.up();
+      await until(async () => (await stamp()) === 1, sel);
+      assert.equal(await panel.$eval("header img", (e) => e.getAnimations().length), 0);
+    };
+    await flash("#noteSave");
+    await until(() => panel.evaluate(() => /sello/.test(localStorage.notes)));
+    await panel.click("#noteList li:first-child .foot button");
+    await flash("#toast button");
+    assert(await panel.evaluate(() => /sello/.test(localStorage.notes)), "deshacer funciona");
+    await panel.emulateMedia({ reducedMotion: "reduce" });
+    await panel.fill("#noteDraft", "x");
+    await panel.hover("#noteSave");
+    await panel.mouse.down();
+    assert.equal(await stamp(), 1, "sin destello con movimiento reducido");
+    await panel.mouse.move(1, 1);
+    await panel.mouse.up();
+    await panel.emulateMedia({ reducedMotion: null });
+    await panel.fill("#noteDraft", "");
   });
 
   await t.test("Perfiles: guardar y aplicar", async () => {

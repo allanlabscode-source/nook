@@ -89,14 +89,14 @@ ul { list-style: none; margin: 0; padding: 0; }
   inset: 0;
   z-index: -1;
   background: color-mix(in srgb, var(--accent) 14%, transparent);
-  transform: scaleY(0);
+  transform: var(--off, scaleY(0));
   transform-origin: bottom center;
 }
 .tiles input::before { background: var(--accent); }
-:is(.tiles label:has(:checked), .tiles input:checked, nav button[aria-current=true])::before { transform: scaleY(1); }
+:is(.tiles label:has(:checked), .tiles input:checked, nav button[aria-current=true])::before { transform: none; }
 @media (prefers-reduced-motion: no-preference) {
-  :is(.tiles, nav):is(:hover, :focus-within) :is(label, input, button)::before { transition: transform 140ms cubic-bezier(.22, 1, .36, 1); }
-  :is(.tiles, nav):is(:hover, :focus-within) :is(label:has(:checked), input:checked, [aria-current=true])::before { transition-duration: 220ms; }
+  :is(.tiles, nav):is(:hover, :focus-within) :is(label, input, button)::before { transition: transform var(--out, 140ms) var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+  :is(.tiles, nav):is(:hover, :focus-within) :is(label:has(:checked), input:checked, [aria-current=true])::before { transition-duration: var(--in, 220ms); }
 }
 
 /* Personalizar: casillas comunes, para no confundir "visible" con "encendido". */
@@ -128,6 +128,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 #site .btn { flex: none; width: auto; margin: 0; }
 
 /* <dev> */
+/* Developer: en vez de agua, la pieza entra desde abajo y encaja; encendido, el arco muestra la muesca de la "n". */
+:root { --off: translateY(100%); --in: 90ms; --out: 90ms; --ease: cubic-bezier(.2, 0, 0, 1); }
+.tiles input:checked { clip-path: polygon(0 0, 100% 0, 100% 100%, 9px 100%, 9px 10px, 5px 10px, 5px 100%, 0 100%); }
+/* El sello destella una vez al soltar Guardar o Deshacer. */
+@media (prefers-reduced-motion: no-preference) {
+  header img { transition: opacity 240ms ease-out; }
+  body:has(:is(#noteSave, #profileSave):enabled:active, #toast button:active) header img { opacity: .35; transition: none; }
+}
 :root[data-contrast] { --bg: #fff; --tile: #fff; --fg: #000; --dim: #333; --line: #767676; --rule: #767676; }
 @media (prefers-color-scheme: dark) {
   :root[data-contrast] { --bg: #000; --tile: #000; --fg: #fff; --dim: #ddd; --line: #8a8a94; --rule: #8a8a94; }
