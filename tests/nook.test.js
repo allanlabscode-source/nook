@@ -521,9 +521,9 @@ async function developer(t, { page, sw, set, openPanel, press }) {
         const r = await panel.evaluate(() => {
           const body = document.body.getBoundingClientRect();
           const out = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility() && (e.getBoundingClientRect().right > body.right + 1 || (e.matches("label, nav button") && e.scrollWidth > e.clientWidth)));
-          return { width: body.width, out: out.map((e) => e.id || e.textContent.trim()), title: document.querySelector(".brand").offsetHeight < 30 };
+          return { width: body.width, out: out.map((e) => e.id || e.textContent.trim()), room: document.querySelector("#tab-tweaks .tiles").getBoundingClientRect().width };
         });
-        assert.deepEqual(r, { width: 300 * scale, out: [], title: true }, JSON.stringify({ scale, bg: !!look.bg, contrast: look.contrast }));
+        assert.deepEqual(r, { width: 300 * scale, out: [], room: 276 * scale }, JSON.stringify({ scale, bg: !!look.bg, contrast: look.contrast }));
       }
   });
 }
