@@ -1,5 +1,20 @@
 # Historial de versiones
 
+## 2.4.0
+
+**Nuevo**
+- **Panel rediseñado** en las tres ediciones: más compacto, con los tweaks en dos columnas.
+- **Personalizar**: elige qué se ve en el panel. Lo que ocultes sigue funcionando.
+- **Color libre** (Developer): cualquier color, en lugar de seis fijos.
+- **Imagen de fondo** (Developer), con visibilidad ajustable. Se guarda reducida y solo en tu navegador.
+
+**Corregido**
+- **YouTube**: los anuncios y mixes ocultos dejaban huecos en la portada. Ahora los videos siguientes ocupan su lugar.
+- **Tablas a CSV** (Developer): en páginas con muchas tablas muestra las 5 más grandes y un botón para ver el resto. Ya no lista las tablas que solo envuelven a otras, y lee las filas solo al descargar, no al abrir la pestaña.
+- **Enlaces**: al copiar, quitaba el parámetro `si` en cualquier sitio. Ahora solo en YouTube y Spotify, donde es rastreo.
+- **Video**: los atajos no respondían en Mac, y se activaban al escribir en algunos campos de texto.
+- El README recomendaba uBlock Origin, que ya no funciona en Chrome. Ahora indica uBlock Origin Lite.
+
 ## 2.3.0
 
 **Nuevo**

@@ -20,18 +20,18 @@
     "keydown",
     (e) => {
       if (!on || !e.altKey || e.ctrlKey || e.metaKey) return;
-      const t = e.target;
+      const t = e.composedPath()[0]; // dentro de un shadow DOM, e.target no es el campo real
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
 
-      const k = e.key.toLowerCase();
-      const speed = SPEEDS[k];
-      if (!speed && k !== "p") return;
+      const pip = e.code === "KeyP";
+      const speed = SPEEDS[e.code.replace("Digit", "")]; // por tecla física: en Mac, Alt+1 escribe "¡"
+      if (!speed && !pip) return;
 
       const v = pick();
       if (!v) return;
       e.preventDefault();
 
-      if (k === "p") {
+      if (pip) {
         if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
         else if (v.requestPictureInPicture) v.requestPictureInPicture().catch(() => {});
       } else {

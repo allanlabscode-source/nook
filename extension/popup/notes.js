@@ -97,6 +97,6 @@ exportNotes.addEventListener("click", async () => {
 
 chrome.storage.onChanged.addListener((c, a) => {
   // Si se está escribiendo en una nota, no se redibuja: se perdería el cursor.
-  if (a === "local" && c.notes && document.activeElement?.closest("#noteList textarea") === null) renderNotes();
+  if (a === "local" && c.notes && !document.activeElement?.closest("#noteList textarea")) renderNotes();
 });
 renderNotes();

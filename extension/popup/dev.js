@@ -28,7 +28,7 @@ function show(name) {
   if (paused.some(covers)) return; // en pausa ya no se bloquea nada
   const off = adsOff.some(covers);
   const btn = $("adsSite");
-  btn.textContent = (off ? "Bloquear anuncios en " : "Permitir anuncios en ") + host;
+  btn.textContent = off ? "Bloquear anuncios" : "Permitir anuncios";
   btn.classList.toggle("on", off);
   btn.hidden = false;
 
@@ -106,36 +106,46 @@ $("profileForm").addEventListener("submit", async (e) => {
 chrome.storage.onChanged.addListener((c, a) => {
   if (a !== "local") return;
   for (const k of KEYS) if (c[k]) $(k).checked = c[k].newValue;
-  if (c.notif) syncNote();
   if (c.colors) renderColors();
   if (c.profiles || KEYS.some((k) => c[k])) renderProfiles();
 });
 renderProfiles();
 
 // --- Tablas a CSV ---
-// Se ejecuta dentro de la página, en cada marco.
-function readTables() {
+// Se ejecuta dentro de la página, en cada marco. Sin índice: solo nombre y medidas. Con índice: las filas de esa tabla.
+function readTables(index) {
   const clean = (c) => (c.innerText || "").replace(/\s+/g, " ").trim();
-  return [...document.querySelectorAll("table")]
-    .filter((t) => t.checkVisibility())
-    .map((t) => {
-      const total = t.rows.length;
-      const grid = Array.from({ length: total }, () => []);
-      [...t.rows].forEach((tr, r) => {
-        let c = 0;
-        for (const cell of tr.cells) {
-          while (grid[r][c] !== undefined) c++;
-          const down = Math.min(cell.rowSpan || total, total - r); // rowspan=0: hasta el final
-          for (let i = 0; i < down; i++)
-            for (let j = 0; j < cell.colSpan; j++) grid[r + i][c + j] = i || j ? "" : clean(cell); // celda combinada: valor solo en la primera
-          c += cell.colSpan;
-        }
-      });
-      const cols = Math.max(0, ...grid.map((g) => g.length));
-      const rows = grid.map((g) => Array.from({ length: cols }, (_, i) => g[i] ?? ""));
-      return { name: (t.caption && clean(t.caption)) || rows[0]?.filter(Boolean).join(", ") || "", cols, rows };
-    })
-    .filter((t) => t.rows.length > 1 && t.cols > 1);
+  const width = (tr) => [...tr.cells].reduce((n, c) => n + c.colSpan, 0);
+  let tables = [...document.querySelectorAll("table:not([role=presentation], [role=none])")]
+    .filter((t) => t.checkVisibility() && t.rows.length > 1 && [...t.rows].some((r) => width(r) > 1));
+  const wrappers = new Set(); // tabla que solo envuelve a otras: repetiría sus datos
+  for (const t of tables)
+    for (let p = t.parentElement?.closest("table"); p; p = p.parentElement?.closest("table")) wrappers.add(p);
+  tables = tables.filter((t) => !wrappers.has(t));
+
+  if (index === undefined)
+    return tables.map((t) => ({
+      name: ((t.caption && clean(t.caption)) || [...t.rows[0].cells].map(clean).filter(Boolean).join(", ")).slice(0, 200),
+      cols: [...t.rows].reduce((n, tr) => Math.max(n, width(tr)), 0),
+      rows: t.rows.length
+    }));
+
+  const t = tables[index];
+  if (!t) return null;
+  const total = t.rows.length;
+  const grid = Array.from({ length: total }, () => []);
+  [...t.rows].forEach((tr, r) => {
+    let c = 0;
+    for (const cell of tr.cells) {
+      while (grid[r][c] !== undefined) c++;
+      const down = Math.min(cell.rowSpan || total, total - r); // rowspan=0: hasta el final
+      for (let i = 0; i < down; i++)
+        for (let j = 0; j < cell.colSpan; j++) grid[r + i][c + j] = i || j ? "" : clean(cell); // celda combinada: valor solo en la primera
+      c += cell.colSpan;
+    }
+  });
+  const cols = grid.reduce((n, g) => Math.max(n, g.length), 0);
+  return grid.map((g) => Array.from({ length: cols }, (_, i) => g[i] ?? ""));
 }
 
 function toCSV(rows, sep) {
@@ -147,14 +157,19 @@ function toCSV(rows, sep) {
   return "\ufeff" + rows.map((r) => r.map(cell).join(sep)).join("\r\n") + "\r\n"; // BOM: tildes correctas en Excel
 }
 
+const FEW = 5; // con más tablas se muestran solo las más grandes
 async function listTables() {
   const tab = await activeTab();
   let found = [];
   try {
     const res = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: readTables });
-    found = res.flatMap((r) => r.result || []);
+    found = res.flatMap((r) => (r.result || []).map((t, index) => ({ ...t, index, frameId: r.frameId })));
   } catch {} // chrome://, tienda de extensiones, visor de PDF: el navegador no deja leerlas
   $("tableEmpty").hidden = found.length > 0;
+  const size = (t) => t.rows * t.cols;
+  const cut = found.map(size).sort((a, b) => b - a)[FEW - 1] ?? 0;
+  let shown = 0;
+  const extra = [];
   $("tableList").replaceChildren(...found.map((t, i) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -162,16 +177,33 @@ async function listTables() {
     b.title = t.name;
     b.textContent = t.name || "Tabla " + (i + 1);
     const n = document.createElement("small");
-    n.textContent = `${t.rows.length} filas × ${t.cols} columnas · descargar`;
+    n.textContent = `${t.rows} filas × ${t.cols} columnas · descargar`;
     b.append(n);
-    b.onclick = () => {
+    b.onclick = async () => {
+      let rows;
+      try {
+        const [res] = await chrome.scripting.executeScript({
+          target: { tabId: tab.id, frameIds: [t.frameId] }, func: readTables, args: [t.index]
+        });
+        rows = res.result;
+      } catch {}
+      if (!rows) return listTables(); // la página cambió: se vuelve a leer la lista
       const title = (tab.title || "tabla").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 50) || "tabla";
-      download(`${title}-${i + 1}.csv`, "text/csv;charset=utf-8", toCSV(t.rows, $("csvSep").value));
+      download(`${title}-${i + 1}.csv`, "text/csv;charset=utf-8", toCSV(rows, $("csvSep").value));
     };
     const li = document.createElement("li");
     li.append(b);
+    if (size(t) < cut || shown === FEW) extra.push(li);
+    else shown++;
     return li;
   }));
+  extra.forEach((li) => (li.hidden = true));
+  $("tableMore").hidden = !extra.length;
+  $("tableMore").textContent = `Ver las ${found.length} tablas`;
+  $("tableMore").onclick = () => {
+    extra.forEach((li) => (li.hidden = false));
+    $("tableMore").hidden = true;
+  };
 }
 $("csvSep").value = localStorage.csvSep || ";";
 $("csvSep").addEventListener("change", () => (localStorage.csvSep = $("csvSep").value));
@@ -228,19 +260,47 @@ $("noteSide").addEventListener("click", async () => {
   window.close();
 });
 
-// --- Color y contraste ---
-const ACCENTS = { Verde: "#10b981", Azul: "#3b82f6", Violeta: "#8b5cf6", Rosa: "#ec4899", Rojo: "#ef4444", Ámbar: "#f59e0b" };
-$("accents").replaceChildren(...Object.entries(ACCENTS).map(([name, hex]) => {
-  const r = document.createElement("input");
-  r.type = "radio";
-  r.name = "accent";
-  r.className = "swatch";
-  r.style.background = hex;
-  r.title = r.ariaLabel = name;
-  r.checked = (localStorage.accent || ACCENTS.Verde) === hex;
-  r.onchange = () => { localStorage.accent = hex; applyTheme(); };
-  return r;
-}));
+// --- Color ---
+const syncAccent = () => { $("accent").value = localStorage.accent || "#10b981"; $("accentReset").hidden = !localStorage.accent; };
+$("accent").addEventListener("input", () => { localStorage.accent = $("accent").value; applyTheme(); syncAccent(); });
+$("accentReset").addEventListener("click", () => { localStorage.removeItem("accent"); applyTheme(); syncAccent(); });
+syncAccent();
+
+// --- Imagen de fondo ---
+// Se guarda reducida y recodificada: pesa poco, no lleva metadatos (ubicación, cámara) y no sale del navegador.
+const syncBg = () => {
+  $("bgClear").hidden = $("bgLine").hidden = !localStorage.bg;
+  $("bgPick").textContent = localStorage.bg ? "Cambiar" : "Elegir imagen";
+  $("bgShow").value = localStorage.bgShow || 50;
+};
+$("bgPick").addEventListener("click", () => $("bgFile").click());
+$("bgFile").addEventListener("change", async () => {
+  const file = $("bgFile").files[0];
+  $("bgFile").value = "";
+  if (!file) return;
+  $("bgNote").textContent = "";
+  try {
+    const img = await createImageBitmap(file);
+    const k = Math.min(1, 900 / Math.max(img.width, img.height));
+    const c = new OffscreenCanvas(Math.max(1, img.width * k), Math.max(1, img.height * k));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    img.close();
+    const blob = await c.convertToBlob({ type: "image/webp", quality: 0.8 });
+    localStorage.bg = await new Promise((ok, no) => {
+      const r = new FileReader();
+      r.onload = () => ok(r.result);
+      r.onerror = no;
+      r.readAsDataURL(blob);
+    });
+  } catch {
+    $("bgNote").textContent = "No se pudo usar esa imagen. Prueba con un JPG, PNG o WebP.";
+  }
+  applyTheme();
+  syncBg();
+});
+$("bgClear").addEventListener("click", () => { localStorage.removeItem("bg"); applyTheme(); syncBg(); });
+$("bgShow").addEventListener("input", () => { localStorage.bgShow = $("bgShow").value; applyTheme(); });
+syncBg();
 
 // --- Tamaño del panel ---
 const SCALES = { "0.75": "Compacto", 1: "Normal", 1.25: "Cómodo", 1.5: "Grande" };
@@ -264,4 +324,4 @@ $("contrast").addEventListener("change", () => {
 });
 
 for (const b of tabs) b.addEventListener("click", () => show(b.dataset.tab));
-show(tabs.some((b) => b.dataset.tab === localStorage.tab) ? localStorage.tab : "tweaks");
+show(tabs.some((b) => b.dataset.tab === localStorage.tab && !b.classList.contains("off")) ? localStorage.tab : "tweaks");

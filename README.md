@@ -30,11 +30,11 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 | YouTube · Twitch · Búsqueda | | ✓ | ✓ |
 | Flotantes · Movimiento · Video | | ✓ | ✓ |
 | Perfiles · Notas · Calculadora · Tablas a CSV · Cuentagotas | | | ✓ |
-| Autoplay · Contador · Anuncios por sitio · Color y tamaño del panel | | | ✓ |
+| Autoplay · Contador · Anuncios por sitio · Apariencia del panel | | | ✓ |
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
-- **Ultraligero.** Unos 9 KB de JavaScript en Lite, 16 KB en Pro y 40 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
+- **Ultraligero.** Unos 11 KB de JavaScript en Lite, 19 KB en Pro y 46 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
 
@@ -47,7 +47,7 @@ Las tres son gratis y de código abierto. Instala solo una: cada edición incluy
 | <img src="assets/tweaks/adblock.svg" width="22" alt=""> | **Anuncios** | Bloquea 5.398 dominios de anuncios y rastreo a nivel de red, con excepciones para no romper sitios, y colapsa los huecos que dejan en la página. | `ON` |
 | <img src="assets/tweaks/cookies.svg" width="22" alt=""> | **Cookies** | Oculta los banners de consentimiento y sus capas oscuras, y te devuelve el scroll. | `ON` |
 | <img src="assets/tweaks/notif.svg" width="22" alt=""> | **Notificaciones** | Silencia el "¿permitir notificaciones?". Los sitios que ya autorizaste siguen funcionando. | `ON` |
-| <img src="assets/tweaks/cleanurls.svg" width="22" alt=""> | **Enlaces** | Quita `utm_*`, `fbclid`, `gclid`, `si` y compañía de las URLs que copias, y los más comunes también al abrir un enlace. | `ON` |
+| <img src="assets/tweaks/cleanurls.svg" width="22" alt=""> | **Enlaces** | Quita `utm_*`, `fbclid`, `gclid` y compañía de las URLs que copias, y los más comunes también al abrir un enlace. | `ON` |
 | <img src="assets/tweaks/ytclean.svg" width="22" alt=""> | **YouTube** | Fuera Shorts, pantallas finales, mixes automáticos, modo ambiente y botones que nadie usa. | `ON` |
 | <img src="assets/tweaks/twclean.svg" width="22" alt=""> | **Twitch** | Fuera banners de subs y Drops, Prime Loot, overlays sobre el video y carruseles promocionales. | `ON` |
 | <img src="assets/tweaks/search.svg" width="22" alt=""> | **Búsqueda** | Oculta los resultados patrocinados de Google y Bing. | `ON` |
@@ -77,7 +77,7 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/developer-dark.png">
-    <img src="assets/developer-light.png" alt="Pestañas Perfiles, Notas, Calculadora y Útiles de Nook Developer" width="100%">
+    <img src="assets/developer-light.png" alt="Nook Developer: tweaks, notas, calculadora y apariencia" width="100%">
   </picture>
 </p>
 
@@ -91,7 +91,7 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
 | **Autoplay** | Los videos y audios no arrancan hasta que interactúas. YouTube, Twitch y las videollamadas quedan fuera. |
 | **Contador** | Muestra en el icono cuántas peticiones se bloquearon en la página. |
 | **Permitir anuncios en un sitio** | Apaga solo el bloqueo de anuncios ahí. Los demás tweaks siguen. |
-| **Color y tamaño** | Seis colores, alto contraste y cuatro tamaños de panel: 0,75×, 1×, 1,25× y 1,5×. |
+| **Apariencia** | Cualquier color, imagen de fondo con visibilidad ajustable, alto contraste y cuatro tamaños de panel: 0,75×, 1×, 1,25× y 1,5×. |
 
 <br>
 
@@ -107,9 +107,10 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
     </td>
     <td>
       Un clic en el icono abre una lista de interruptores. Nada más.<br><br>
-      Sin ajustes escondidos, sin onboarding. Developer añade cuatro pestañas: Perfiles, Notas, Calculadora y Útiles. El panel sigue el tema claro u oscuro de tu sistema, y los cambios se aplican al instante en las pestañas abiertas.<br><br>
+      Sin onboarding. Developer añade cuatro pestañas: Perfiles, Notas, Calculadora y Útiles. El panel sigue el tema claro u oscuro de tu sistema, y los cambios se aplican al instante en las pestañas abiertas.<br><br>
       Pasa el cursor sobre un tweak para ver qué hace exactamente.<br><br>
-      ¿Una web se ve mal? <b>Pausar en este sitio</b> apaga Nook solo ahí, bloqueo de red incluido.
+      ¿Demasiadas opciones? <b>Personalizar</b> quita del panel lo que no uses, sin apagarlo.<br><br>
+      ¿Una web se ve mal? <b>Pausar aquí</b> apaga Nook solo ahí, bloqueo de red incluido.
     </td>
   </tr>
 </table>
@@ -143,7 +144,7 @@ Nook pide solo lo que usa:
 
 | Permiso | Para qué |
 |---|---|
-| `storage` | Guardar en tu navegador tus ajustes y sitios en pausa. En Developer, también perfiles, notas y colores. |
+| `storage` | Guardar en tu navegador tus ajustes y sitios en pausa. En Developer, también perfiles, notas y apariencia. |
 | `declarativeNetRequest` | Bloquear dominios de anuncios y limpiar URLs con reglas que evalúa el propio navegador. Nook nunca ve tus peticiones. |
 | `scripting` | Solo Developer: leer tablas y abrir el cuentagotas, cuando lo pides. |
 | `sidePanel` | Solo Developer: notas al lado de la web. |
@@ -190,11 +191,12 @@ La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o n
 
 | Lenguaje | Uso | Proporción |
 |---|---|:-:|
-| JavaScript | Lógica de los tweaks, el panel y el bloqueo de red | 80 % |
-| CSS | Tweaks cosméticos y estilos del panel | 10 % |
-| HTML | Estructura del panel | 10 % |
+| JavaScript | Tweaks, panel y reglas de red | 65 % |
+| CSS | Estilos del panel | 13 % |
+| HTML | Estructura del panel | 12 % |
+| Python | Generar los zip y la lista de bloqueo; no va en la extensión | 10 % |
 
-También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los iconos. Todo es JavaScript plano, sin TypeScript, frameworks ni paso de compilación.
+También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los iconos. La extensión es JavaScript plano, sin TypeScript, frameworks ni paso de compilación.
 
 <br>
 
@@ -202,7 +204,7 @@ También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los ico
 
 Lo que Nook no hace, y por qué:
 
-- **No reemplaza a uBlock Origin.** Es un bloqueador liviano con lista curada. Para bloqueo exhaustivo, usa uBlock Origin y apaga el tweak Anuncios; los demás tweaks conviven sin problema.
+- **No reemplaza a uBlock.** Es un bloqueador liviano con lista curada. Para bloqueo exhaustivo en Chrome, usa uBlock Origin Lite y apaga el tweak Anuncios; los demás tweaks conviven sin problema. Pausar un sitio en Nook no pausa uBlock.
 - **Los anuncios pre-roll de Twitch no se bloquean.** Llegan dentro del flujo de video, fuera del alcance de CSS.
 - **YouTube y Twitch cambian su HTML a menudo.** Algún selector puede dejar de funcionar hasta la siguiente versión.
 - **Cookies oculta, no rechaza.** El banner desaparece, pero el sitio no recibe un "rechazo" formal.

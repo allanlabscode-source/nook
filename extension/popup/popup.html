@@ -9,9 +9,31 @@
 </head>
 <body>
   <header>
+    <img src="../icons/48.png" width="20" height="20" alt="">
     <span class="brand">Nook Developer</span>
     <span class="ver" id="ver"></span>
+    <button type="button" id="customBtn" aria-expanded="false" aria-controls="customize">Personalizar</button>
   </header>
+  <section id="customize" hidden>
+    <!-- <dev> -->
+    <h2>Apariencia</h2>
+    <div class="line"><label for="accent">Color</label>
+      <button type="button" id="accentReset" class="link">Volver al verde</button>
+      <input type="color" id="accent"></div>
+    <div class="line"><label for="bgFile">Imagen de fondo</label>
+      <button type="button" id="bgClear" class="link">Quitar</button>
+      <button type="button" id="bgPick" class="btn">Elegir imagen</button>
+      <input type="file" id="bgFile" accept="image/*" hidden></div>
+    <div class="line" id="bgLine"><label for="bgShow">Visibilidad del fondo</label>
+      <input type="range" id="bgShow" min="10" max="100" step="5"></div>
+    <p id="bgNote" class="hint" role="status"></p>
+    <div id="scales" class="seg" role="radiogroup" aria-label="Tamaño del panel"></div>
+    <div class="tiles"><label><input type="checkbox" id="contrast">Alto contraste</label></div>
+    <!-- </dev> -->
+    <h2>Qué se ve en el panel</h2>
+    <p class="hint">Lo que ocultes sigue funcionando igual.</p>
+    <ul id="customList" class="tiles"></ul>
+  </section>
   <!-- <dev> -->
   <nav aria-label="Secciones">
     <button type="button" data-tab="tweaks">Tweaks</button>
@@ -23,65 +45,32 @@
   <section id="tab-tweaks">
   <!-- </dev> -->
 
-  <ul>
-    <li><label title="Bloqueo de red y ocultado de anuncios">
-      <span>Anuncios<small>bloqueo de red</small></span>
-      <input type="checkbox" id="adblock"></label></li>
+  <div id="site" hidden>
+    <span id="host"></span>
+    <button type="button" id="pause" class="btn" title="Apaga Nook solo en este sitio y recarga la página"></button>
+    <!-- <dev> -->
+    <button type="button" id="adsSite" class="btn" title="Apaga solo el bloqueo de anuncios en este sitio y recarga la página" hidden></button>
+    <!-- </dev> -->
+  </div>
 
-    <li><label title="Oculta banners de consentimiento y restaura el scroll">
-      <span>Cookies<small>sin banners</small></span>
-      <input type="checkbox" id="cookies"></label></li>
-
-    <li><label title="Evita el diálogo de permiso de notificaciones">
-      <span>Notificaciones<small>sin avisos</small></span>
-      <input type="checkbox" id="notif"></label></li>
-
-    <li><label title="Quita utm_, fbclid, gclid y similares al abrir y copiar enlaces">
-      <span>Enlaces<small>sin rastreo</small></span>
-      <input type="checkbox" id="cleanurls"></label></li>
-
+  <ul class="tiles">
+    <li><label title="Bloqueo de red y ocultado de anuncios"><input type="checkbox" id="adblock">Anuncios</label></li>
+    <li><label title="Oculta banners de consentimiento y restaura el scroll"><input type="checkbox" id="cookies">Cookies</label></li>
+    <li><label title="Evita el diálogo de permiso de notificaciones"><input type="checkbox" id="notif">Notificaciones</label></li>
+    <li><label title="Quita utm_, fbclid, gclid y similares al abrir y copiar enlaces"><input type="checkbox" id="cleanurls">Enlaces</label></li>
     <!-- <pro> -->
-    <li><label title="Shorts, pantallas finales, mixes y botones promocionales">
-      <span>YouTube<small>limpieza</small></span>
-      <input type="checkbox" id="ytclean"></label></li>
-
-    <li><label title="Promos de chat, overlays del player y carruseles">
-      <span>Twitch<small>limpieza</small></span>
-      <input type="checkbox" id="twclean"></label></li>
-
-    <li><label title="Oculta los resultados patrocinados de Google y Bing">
-      <span>Búsqueda<small>sin patrocinados</small></span>
-      <input type="checkbox" id="search"></label></li>
-
-    <li><label title="Oculta burbujas de chat de soporte y el aviso de inicio de sesión con Google">
-      <span>Flotantes<small>chats y avisos</small></span>
-      <input type="checkbox" id="floating"></label></li>
-
-    <li><label title="Las animaciones de las páginas saltan al final">
-      <span>Movimiento<small>menos animaciones</small></span>
-      <input type="checkbox" id="motion"></label></li>
-
-    <li><label title="Alt+1/2/3/4 velocidad · Alt+P Picture-in-Picture">
-      <span>Video<small>Alt+1…4 · Alt+P</small></span>
-      <input type="checkbox" id="videocontrol"></label></li>
+    <li><label title="Shorts, pantallas finales, mixes y botones promocionales"><input type="checkbox" id="ytclean">YouTube</label></li>
+    <li><label title="Promos de chat, overlays del player y carruseles"><input type="checkbox" id="twclean">Twitch</label></li>
+    <li><label title="Oculta los resultados patrocinados de Google y Bing"><input type="checkbox" id="search">Búsqueda</label></li>
+    <li><label title="Oculta burbujas de chat de soporte y el aviso de inicio de sesión con Google"><input type="checkbox" id="floating">Flotantes</label></li>
+    <li><label title="Las animaciones de las páginas saltan al final"><input type="checkbox" id="motion">Movimiento</label></li>
+    <li><label title="Alt+1/2/3/4 velocidad · Alt+P Picture-in-Picture"><input type="checkbox" id="videocontrol">Video</label></li>
     <!-- </pro> -->
     <!-- <dev> -->
-    <li><label title="Los videos y audios no arrancan hasta que haces clic. YouTube y Twitch quedan fuera">
-      <span>Autoplay<small>videos quietos</small></span>
-      <input type="checkbox" id="autoplay"></label></li>
-
-    <li><label title="Muestra en el icono cuántas peticiones se bloquearon en la página">
-      <span>Contador<small>número en el icono</small></span>
-      <input type="checkbox" id="counter"></label></li>
+    <li><label title="Los videos y audios no arrancan hasta que haces clic. YouTube y Twitch quedan fuera"><input type="checkbox" id="autoplay">Autoplay</label></li>
+    <li><label title="Muestra en el icono cuántas peticiones se bloquearon en la página"><input type="checkbox" id="counter">Contador</label></li>
     <!-- </dev> -->
   </ul>
-
-  <button type="button" id="pause" class="btn" title="Apaga Nook solo en este sitio y recarga la página" hidden></button>
-  <!-- <dev> -->
-  <button type="button" id="adsSite" class="btn" title="Apaga solo el bloqueo de anuncios en este sitio y recarga la página" hidden></button>
-  <!-- </dev> -->
-
-  <p class="note" id="notifNote">Bloquea nuevas solicitudes de notificación.</p>
 
   <!-- <dev> -->
   </section>
@@ -140,6 +129,7 @@
     <h2>Tablas a CSV</h2>
     <p id="tableEmpty" class="hint">No hay tablas en esta página.</p>
     <ul id="tableList"></ul>
+    <button type="button" id="tableMore" class="btn" hidden></button>
     <label>Separador
       <select id="csvSep">
         <option value=";">; Excel en español</option>
@@ -151,11 +141,6 @@
     <p id="pickNote" class="hint" hidden>Solo funciona en páginas https.</p>
     <div id="colors" class="row"></div>
     <p id="copied" class="hint" role="status"></p>
-
-    <h2>Apariencia del panel</h2>
-    <div id="accents" class="row" role="radiogroup" aria-label="Color"></div>
-    <div id="scales" class="seg" role="radiogroup" aria-label="Tamaño del panel"></div>
-    <label>Alto contraste <input type="checkbox" id="contrast"></label>
   </section>
   <!-- </dev> -->
 

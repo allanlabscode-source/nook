@@ -34,6 +34,15 @@ nookStyle(
     "ytd-statement-banner-renderer,#masthead-ad,.badge-style-type-ad," +
     "ytd-badge-supported-renderer[aria-label*='Promo' i]" +
     "{display:none!important}" +
+    // --- la celda entera de lo anterior: si solo se oculta el contenido, queda un hueco en la portada ---
+    "ytd-rich-item-renderer:has(ytd-ad-slot-renderer,ytd-in-feed-ad-layout-renderer,ytd-display-ad-renderer," +
+    "ytd-radio-renderer,yt-lockup-view-model a[href*='list=RD'])," +
+    "ytd-rich-section-renderer:has(ytd-statement-banner-renderer)" +
+    "{display:none!important}" +
+    // YouTube da un margen extra al primer video de cada fila; al correrse los videos, ese margen rompería la fila
+    "ytd-rich-grid-renderer>#contents{padding-left:var(--ytd-rich-grid-gutter-margin,0px)!important}" +
+    "ytd-rich-grid-renderer>#contents>ytd-rich-item-renderer[is-in-first-column]" +
+    "{margin-left:calc(var(--ytd-rich-grid-item-margin,16px)/2)!important}" +
     // --- botones promocionales bajo el video (Gracias/Clip/Descargar) ---
     "ytd-watch-metadata ytd-download-button-renderer," +
     "ytd-watch-metadata yt-button-view-model:has(button[aria-label*='Clip' i])," +
