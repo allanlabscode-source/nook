@@ -6,21 +6,41 @@ const saveNote = document.getElementById("noteSave");
 const exportNotes = document.getElementById("noteExport");
 const toast = document.getElementById("toast");
 
-// Aviso al pie. Con "undo", ofrece deshacer durante 6 segundos.
+// El sello del encabezado destella una vez cuando algo se guardó o se recuperó de verdad.
+function flash() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelector("header img").animate({ opacity: [0.35, 1] }, { duration: 140, easing: "cubic-bezier(.2, 0, 0, 1)" });
+}
+
+// Aviso al pie, durante 6 segundos. Lo que se borre mientras se ve se acumula, y Deshacer lo recupera todo.
+// Cada "undo" devuelve true si pudo guardar; si no, queda pendiente para reintentar.
 let toastTimer;
+let undos = [];
 function notify(text, undo) {
   clearTimeout(toastTimer);
+  if (undo) undos.push(undo);
   toast.replaceChildren(text);
-  if (undo) {
+  if (undos.length) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "link";
-    b.textContent = "Deshacer";
-    b.onclick = () => { toast.hidden = true; undo(); };
+    b.textContent = undos.length > 1 ? `Deshacer (${undos.length})` : "Deshacer";
+    b.onclick = async () => {
+      clearTimeout(toastTimer);
+      toast.hidden = true;
+      while (undos.length) {
+        if (!(await undos.at(-1)())) return;
+        undos.pop();
+      }
+      flash();
+    };
     toast.append(b);
   }
   toast.hidden = false;
-  toastTimer = setTimeout(() => (toast.hidden = true), 6000);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+    undos = [];
+  }, 6000);
 }
 
 function deleteButton(what, fn) {
@@ -29,7 +49,7 @@ function deleteButton(what, fn) {
   b.className = "link";
   b.textContent = "Borrar";
   b.ariaLabel = "Borrar " + what;
-  b.onclick = fn;
+  b.onclick = (e) => { if (e.detail < 2) fn(); }; // el segundo clic de un doble clic caería en el elemento siguiente
   return b;
 }
 
@@ -43,15 +63,16 @@ function download(name, type, text) {
 
 const readNotes = () => JSON.parse(localStorage.getItem("notes") || "[]");
 // Devuelve false si no hay espacio; en ese caso no cambia nada.
-function writeNotes(notes) {
+function save(key, text) {
   try {
-    localStorage.setItem("notes", JSON.stringify(notes));
+    localStorage.setItem(key, text);
     return true;
   } catch {
     notify("No hay espacio para guardar. Borra notas o quita la imagen de fondo.");
     return false;
   }
 }
+const writeNotes = (notes) => save("notes", JSON.stringify(notes));
 
 // Hasta la 2.4.1 las notas estaban en chrome.storage. Se copian, y el original queda de respaldo hasta la próxima apertura.
 async function moveOldNotes() {
@@ -104,8 +125,9 @@ function renderNotes() {
       notify("Nota borrada", () => {
         const now = readNotes();
         now.splice(i, 0, gone);
-        writeNotes(now);
+        const ok = writeNotes(now);
         renderNotes();
+        return ok;
       });
     }));
     li.append(text, foot);
@@ -115,7 +137,7 @@ function renderNotes() {
 
 draft.value = localStorage.noteDraft || ""; // el panel se cierra al hacer clic fuera: el borrador no se pierde
 const syncDraft = () => {
-  localStorage.noteDraft = draft.value;
+  save("noteDraft", draft.value);
   saveNote.disabled = !draft.value.trim();
 };
 syncDraft();
@@ -131,7 +153,10 @@ saveNote.addEventListener("click", async () => {
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   const web = /^https?:/.test(tab?.url || "");
   const note = { id: crypto.randomUUID(), text, at: Date.now(), url: web ? tab.url : "", title: web ? tab.title : "" };
-  if (writeNotes([note, ...readNotes()])) draft.value = ""; // si falla, el borrador se conserva
+  if (writeNotes([note, ...readNotes()])) { // si falla, el borrador se conserva
+    draft.value = "";
+    flash();
+  }
   syncDraft();
   renderNotes();
 });

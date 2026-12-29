@@ -144,7 +144,7 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
     await t.test("panel: el interruptor se anima solo al usarlo, y respeta la reducción de movimiento", async () => {
       const panel = await n.openPanel();
       const dev = edition === "nook-developer"; // agua en Lite y Pro; encastre en Developer
-      const [IN, OUT] = dev ? ["0.09s", "0.09s"] : ["0.22s", "0.14s"];
+      const [IN, OUT] = dev ? ["0.14s", "0.14s"] : ["0.22s", "0.14s"];
       const state = (on, time) => [on, time, on, time].join();
       const fill = () => panel.$eval("#cookies", (e) => [e, e.closest("label")].map((x) => {
         const s = getComputedStyle(x, "::before");
@@ -491,32 +491,116 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await page.bringToFront(); // el panel actúa sobre la pestaña activa
   });
 
-  await t.test("El sello destella una vez al guardar y al deshacer", async () => {
+  // Los destellos se cuentan: duran 140 ms y mirarlos a tiempo sería azar.
+  const countFlashes = (p) => p.evaluate(() => {
+    window.flashes = 0;
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (...a) { if (this.matches("header img")) window.flashes++; return animate.apply(this, a); };
+  });
+  const raw = () => panel.evaluate(() => JSON.parse(localStorage.notes || "[]"));
+  const flashes = (p) => p.evaluate(() => window.flashes);
+
+  await t.test("Borrar: un doble clic borra una sola, y Deshacer recupera todo lo borrado seguido", async () => {
     await tab("notes");
-    await panel.fill("#noteDraft", "sello");
-    const stamp = () => panel.$eval("header img", (e) => +getComputedStyle(e).opacity);
-    const flash = async (sel) => {
-      await panel.hover(sel);
-      await panel.mouse.down();
-      assert.equal(await stamp(), 0.35, sel);
-      await panel.mouse.up();
-      await until(async () => (await stamp()) === 1, sel);
-      assert.equal(await panel.$eval("header img", (e) => e.getAnimations().length), 0);
-    };
-    await flash("#noteSave");
-    await until(() => panel.evaluate(() => /sello/.test(localStorage.notes)));
-    await panel.click("#noteList li:first-child .foot button");
-    await flash("#toast button");
-    assert(await panel.evaluate(() => /sello/.test(localStorage.notes)), "deshacer funciona");
-    await panel.emulateMedia({ reducedMotion: "reduce" });
-    await panel.fill("#noteDraft", "x");
-    await panel.hover("#noteSave");
-    await panel.mouse.down();
-    assert.equal(await stamp(), 1, "sin destello con movimiento reducido");
-    await panel.mouse.move(1, 1);
-    await panel.mouse.up();
-    await panel.emulateMedia({ reducedMotion: null });
-    await panel.fill("#noteDraft", "");
+    const original = await raw();
+    const four = [1, 2, 3, 4].map((i) => ({ id: "b" + i, text: "nota " + i, at: i, url: "", title: "" }));
+    const seed = async () => { await panel.evaluate((n) => (localStorage.notes = JSON.stringify(n)), four); await panel.reload(); };
+    const middle = async (sel) => { const b = await panel.locator(sel).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const ids = async () => (await raw()).map((n) => n.id).join();
+    const first = "#noteList li:first-child .foot button";
+
+    await seed();
+    await panel.mouse.dblclick(...(await middle(first)));
+    assert.equal(await ids(), "b2,b3,b4", "doble clic");
+    await panel.click("#toast button");
+    assert.deepEqual(await raw(), four);
+
+    const at = await middle(first); // clics separados en el mismo punto: cada uno borra, y nada se pierde
+    for (let i = 0; i < 3; i++) await panel.mouse.click(...at);
+    assert.equal(await ids(), "b4");
+    assert.equal(await panel.textContent("#toast button"), "Deshacer (3)");
+    await panel.click("#toast button");
+    await until(async () => (await raw()).length === 4);
+    assert.deepEqual(await raw(), four, "vuelven en su orden");
+
+    // Sin espacio, Deshacer no pierde la nota: sigue disponible para reintentar.
+    await countFlashes(panel);
+    await panel.click(first);
+    const fill = () => panel.evaluate(() => {
+      for (let k = 1 << 20, s = ""; k >= 1; ) try { localStorage.fill = s + "y".repeat(k); s = localStorage.fill; } catch { k >>= 1; }
+    });
+    await fill();
+    await panel.click("#toast button");
+    assert.match(await panel.textContent("#toast"), /No hay espacio.*Deshacer/);
+    assert.equal(await flashes(panel), 0, "sin destello si falla");
+    await panel.evaluate(() => localStorage.removeItem("fill"));
+    await panel.click("#toast button");
+    await until(async () => (await flashes(panel)) === 1);
+    assert.deepEqual(await raw(), four);
+
+    // Guardar sin espacio: avisa, conserva el borrador y no destella.
+    await fill();
+    await panel.fill("#noteDraft", "no cabe");
+    await panel.press("#noteDraft", "Control+Enter");
+    await until(() => panel.evaluate(() => /No hay espacio/.test(document.getElementById("toast").textContent) && !document.getElementById("toast").hidden));
+    assert.equal(await panel.inputValue("#noteDraft"), "no cabe");
+    assert.deepEqual([await flashes(panel), (await raw()).length], [1, 4]);
+    await panel.evaluate(() => localStorage.removeItem("noteDraft"));
+    await fill();
+    await panel.reload();
+    await until(async () => (await panel.locator("#noteList li").count()) === 4, "sin espacio, las notas se siguen viendo");
+    await panel.evaluate((n) => { localStorage.removeItem("fill"); localStorage.notes = JSON.stringify(n); localStorage.noteDraft = ""; }, original);
+    await panel.reload();
+
+    // Perfiles: mismo contrato.
+    const names = () => sw.evaluate(async () => (await chrome.storage.local.get({ profiles: [] })).profiles.map((p) => p.name).sort().join());
+    await set({ profiles: ["A", "B", "C"].map((name) => ({ name, set: {} })) });
+    await tab("profiles");
+    const del = "#profileList li:first-child .link";
+    await panel.locator("#profileList li").nth(2).waitFor();
+    await panel.mouse.dblclick(...(await middle(del)));
+    await until(async () => (await names()) === "B,C");
+    await until(async () => (await panel.locator("#profileList li").count()) === 2);
+    await panel.click(del);
+    await until(async () => (await names()) === "C");
+    await panel.click("#toast button");
+    await until(async () => (await names()) === "A,B,C", "Deshacer recupera los dos");
+    await set({ profiles: [] });
+    await until(async () => (await panel.locator("#profileList li").count()) === 0);
+  });
+
+  await t.test("El sello destella solo si se guardó: botón, Ctrl+Enter, Enter y notas al lado", async () => {
+    const side = await page.context().newPage();
+    await side.goto(sw.url().replace("background.js", "popup/notes.html"));
+    const before = await raw();
+    for (const p of [panel, side]) {
+      if (p === panel) await tab("notes");
+      await countFlashes(p);
+      await p.fill("#noteDraft", "con botón");
+      await p.click("#noteSave");
+      await until(async () => (await flashes(p)) === 1);
+      await p.fill("#noteDraft", "con teclado");
+      await p.press("#noteDraft", "Control+Enter");
+      await until(async () => (await flashes(p)) === 2);
+      await p.press("#noteDraft", "Control+Enter"); // vacío: no guarda
+      await until(() => p.evaluate(() => !document.getAnimations().length), "nada en marcha en reposo");
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      await p.fill("#noteDraft", "sin movimiento");
+      await p.click("#noteSave");
+      await until(async () => (await p.inputValue("#noteDraft")) === "");
+      assert.equal(await flashes(p), 2);
+      await p.emulateMedia({ reducedMotion: null });
+    }
+    assert.equal((await raw()).length, before.length + 6);
+    await side.close();
+    await page.bringToFront();
+    await tab("profiles");
+    await panel.fill("#profileName", "Enter");
+    await panel.press("#profileName", "Enter");
+    await until(async () => (await flashes(panel)) === 3);
+    await set({ profiles: [] });
+    await panel.evaluate((n) => (localStorage.notes = JSON.stringify(n)), before);
+    await panel.reload();
   });
 
   await t.test("Perfiles: guardar y aplicar", async () => {

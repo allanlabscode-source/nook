@@ -8,13 +8,13 @@ Lo que no indica edición vale para las tres.
 > **Developer: las notas cambian de lugar.** Pasan de `chrome.storage` a `localStorage` del panel, y se copian solas la primera vez que abres Notas o el panel. La 2.4.1 no las ve: si piensas volver a ella, descárgalas antes con **Notas → Descargar notas (.txt)**.
 
 **Nuevo**
-- **Deshacer** (Developer): al borrar una nota o un perfil, puedes recuperarlo durante 6 segundos. Reemplaza la confirmación.
+- **Deshacer** (Developer): al borrar una nota o un perfil, puedes recuperarlo durante 6 segundos. Si borras varios seguidos, los recupera todos. Reemplaza la confirmación.
 
 **Mejorado**
 - **Panel**: más contraste, columnas parejas, el sitio y "Pausar aquí" en una sola fila, y acciones secundarias más discretas.
 - **Personalizar** usa casillas comunes, para no confundir "visible" con "encendido".
 - **Notas** (Developer): ahora se guardan solo en el panel. Antes, cada tecla avisaba el cambio a todas las pestañas abiertas. Las notas que ya tenías se conservan.
-- **Interruptores**: en Lite y Pro se llenan como un vaso de agua. En Developer la pieza encaja y el arco muestra la muesca de la «n»; las pestañas hacen lo mismo, y el sello destella al guardar o deshacer. Sin movimiento si tu sistema pide reducir animaciones.
+- **Interruptores**: en Lite y Pro se llenan como un vaso de agua. En Developer la pieza encaja y el arco muestra la muesca de la «n»; las pestañas hacen lo mismo, y el sello destella cuando algo se guarda o se recupera, también en las notas al lado. Sin movimiento si tu sistema pide reducir animaciones.
 - Cada página lee los ajustes una sola vez.
 - Los zip de Lite y Pro ya no llevan un `icon.svg` que nadie usaba.
 

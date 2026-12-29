@@ -59,7 +59,7 @@ async function renderProfiles() {
     use.onclick = () => store.set(p.set);
     li.append(use, deleteButton("perfil " + p.name, async () => {
       await saveProfiles((all) => all.filter((x) => x.name !== p.name));
-      notify("Perfil borrado", () => saveProfiles((all) => (all.some((x) => sameName(x.name, p.name)) ? all : [...all, p])));
+      notify("Perfil borrado", () => saveProfiles((all) => (all.some((x) => sameName(x.name, p.name)) ? all : [...all, p])).then(() => true));
     }));
     return li;
   }));
@@ -90,6 +90,7 @@ $("profileForm").addEventListener("submit", async (e) => {
   });
   $("profileName").value = "";
   renderProfiles();
+  flash();
 });
 
 chrome.storage.onChanged.addListener((c, a) => {
