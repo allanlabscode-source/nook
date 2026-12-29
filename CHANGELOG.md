@@ -15,7 +15,7 @@ Lo que no indica edición vale para las tres.
 - **Personalizar** se abre desde un icono, la «n» arriba a la derecha, y usa casillas comunes, para no confundir "visible" con "encendido".
 - **Tablas a CSV** (Developer): la lista viene plegada, con la cantidad de tablas a la vista.
 - **Notas** (Developer): ahora se guardan solo en el panel. Antes, cada tecla avisaba el cambio a todas las pestañas abiertas. Las notas que ya tenías se conservan.
-- **Interruptores**: en Lite y Pro se llenan como un vaso de agua. El icono es una «n» abierta: contorno apagada, gruesa y de color encendida. En Developer la pieza encaja; las pestañas hacen lo mismo, y el sello destella cuando algo se guarda o se recupera, también en las notas al lado. Sin movimiento si tu sistema pide reducir animaciones.
+- **Interruptores**: en Lite y Pro se llenan como un vaso de agua. El icono es la «n» del logo: apagada, solo el contorno; encendida, el color la llena por dentro. En Developer la pieza encaja; las pestañas hacen lo mismo, y el sello destella cuando algo se guarda o se recupera, también en las notas al lado. Sin movimiento si tu sistema pide reducir animaciones.
 - **Cuentagotas** (Developer): los colores guardados se muestran como círculos.
 - Cada página lee los ajustes una sola vez.
 - Los zip de Lite y Pro ya no llevan un `icon.svg` que nadie usaba.

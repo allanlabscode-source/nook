@@ -168,15 +168,17 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await panel.evaluate(() => document.getElementById("cookies").click());
       await until(async () => (await fill()) === state("vacío", OUT), "se vacía");
       assert.equal(await panel.$eval("#cookies", (e) => new DOMMatrix(getComputedStyle(e, "::before").transform).d), dev ? 1 : 0);
-      // La "n" queda abierta abajo, encendida y apagada, en todos los tamaños: el hueco no pertenece al icono y las patas sí.
+      // La "n" del logo, encendida y apagada, en todos los tamaños: patas y arco sí; hueco y esquinas de los pies, no.
       const open = await panel.evaluate(() => ["1", "1.25", "1.5"].flatMap((z) => {
         document.documentElement.style.zoom = z;
         return ["adblock", "cookies"].map((id) => {
           const e = document.getElementById(id), r = e.getBoundingClientRect();
-          return [[2, 14], [7, 9], [7, 16], [12, 14], [7, 2]].map(([x, y]) => document.elementFromPoint(r.left + x * z, r.top + y * z) === e).map(Number).join("");
+          return [[2, 14], [14, 14], [8, 1], [2, 18.5], [8, 10], [8, 18], [0.3, 18.7], [15.7, 18.7]].map(([x, y]) => document.elementFromPoint(r.left + x * z, r.top + y * z) === e).map(Number).join("");
         });
       }));
-      assert.deepEqual(open, Array(6).fill("10011"));
+      assert.deepEqual(open, Array(6).fill("11110000"));
+      const layers = await panel.$$eval("#adblock, #cookies", (a) => a.map((e) => ["::before", "::after"].map((p) => getComputedStyle(e, p).backgroundColor)));
+      assert(layers.every(([color, line]) => color !== line), "el contorno no toma el color del relleno");
       await panel.evaluate(() => (document.documentElement.style.zoom = 1));
       for (let i = 0; i < 2; i++) { // apagado y encendido: el único relleno es el agua, sin fondo que la tape ni la retrase
         assert.equal(await panel.$eval("#cookies", (e) => { const s = getComputedStyle(e); return s.backgroundColor + s.transitionDelay; }), "rgba(0, 0, 0, 0)0s");
