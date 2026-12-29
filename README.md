@@ -3,6 +3,14 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-2.4.0-10b981" alt="versión 2.4.0">
+  <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/JavaScript-puro-f7df1e?logo=javascript&logoColor=white" alt="JavaScript puro">
+  <img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="licencia AGPL-3.0">
+  <img src="https://img.shields.io/badge/telemetr%C3%ADa-0-brightgreen" alt="telemetría 0">
+</p>
+
+<p align="center">
   <b>Tres ediciones. Gratis. Cero ruido.</b><br>
   <sub>
     <a href="#qué-es">Qué es</a> ·
