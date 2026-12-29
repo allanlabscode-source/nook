@@ -8,10 +8,12 @@
 </head>
 <body class="side">
   <header><img src="../icons/48.png" width="20" height="20" alt=""><span class="brand">Notas</span></header>
+  <section>
   <textarea id="noteDraft" rows="4" aria-label="Nota nueva" placeholder="Escribe una nota…"></textarea>
   <button type="button" id="noteSave" class="btn" title="Ctrl+Enter">Guardar nota</button>
   <ul id="noteList"></ul>
   <div class="actions"><button type="button" id="noteExport" class="link" hidden>Descargar notas (.txt)</button></div>
+  </section>
   <div id="toast" role="status" hidden></div>
   <script src="notes.js"></script>
 </body>

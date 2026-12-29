@@ -10,7 +10,7 @@ nookStyle(
     // clases genéricas: también las usa el envoltorio de la página, que se reconoce por su contenido
     ":is(.ad-container,.ad-wrapper,.ad-slot,.ad-unit," +
     "[class*='advertisement']:not([class*='no-advertisement'],[class*='advertisement-policy']))" +
-    ":not(html,body,:has(main,[role='main'],h1,article h2,article~article))" +
+    ":not(html,body,main,[role='main'],h1,form,article:has(h2,p),:has(main,[role='main'],h1,article h2,article p,article~article))" +
     "{display:none!important}" +
     // colapso: solo si dentro no hay más elementos, y sin ocultarlo: puede ser el propio artículo o llevar texto suelto
     ":is(div,aside,section):has(>:is(ins.adsbygoogle,[id^='div-gpt-ad'],[id^='google_ads_iframe'],iframe[src*='doubleclick']))" +

@@ -11,7 +11,7 @@
   const EXACT = new Set([
     "fbclid", "gclid", "gbraid", "wbraid", "msclkid", "dclid", "yclid", "twclid", "ttclid",
     "igshid", "s_kwcid", "ref_src", "ref_url", "icid",
-    "vero_id", "_openstat", "spm", "scm", "cmpid", "trk", "trkCampaign"
+    "vero_id", "_openstat", "spm", "scm", "cmpid", "trk", "trkcampaign" // en minúsculas: así se comparan
   ]);
 
   // "si" es rastreo solo en estos sitios; en otros puede ser un parámetro real.
@@ -32,12 +32,12 @@
     return keep.length === all.length ? null : base + (keep.length ? "?" + keep.join("&") : "") + hash;
   }
 
-  const URLS = /https?:\/\/(?:[^\s<>"'`()[\]]|'(?=[\w%&=])|\((?:[^\s<>"`()]|\([^\s<>"`()]*\))*\)|\[[^\s<>"`[\]]*\])+(?<![.,;:!?])/g;
+  const URLS = /https?:\/\/(?:[^\s<>"'`()[\]«»“”‘’…,;|]|[,;|](?!https?:)|'(?=[\w%&=])|\((?:[^\s<>"`()]|\([^\s<>"`()]*\))*\)|\[[^\s<>"`[\]]*\])+(?<![.,;:!?|*])/g;
 
   function cleanText(text) {
     let changed = false;
     // Un paréntesis o corchete es del enlace solo si cierra dentro de él, y un apóstrofo, si el enlace sigue.
-    // El punto o la coma final es de la frase.
+    // El punto o la coma final es de la frase, y tras una coma, punto y coma o barra puede empezar otro enlace.
     // shortcut: admite paréntesis dentro de paréntesis, no un tercer nivel; ampliar si aparece un enlace real así.
     const out = text.replace(URLS, (m) => {
       const c = cleanUrl(m);

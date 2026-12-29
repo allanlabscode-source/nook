@@ -29,8 +29,16 @@ const HTML = {
     <div id="lista" class="ad-wrapper"><article>1</article><article>2</article></div>
     <div id="politica" class="advertisement-policy-content">Política</div>
     <div id="receta" role="dialog" aria-label="Receta de cookies de avena">Harina</div>
+    <div id="un-articulo" class="page has-advertisement"><article><p>Texto</p></article></div>
+    <main id="main-propio" class="with-advertisement cookie-consent">x</main>
+    <h1 id="h1-propio" class="advertisement-title cookie-consent">x</h1>
+    <article id="articulo-propio" class="advertisement-card cookie-consent"><h2>x</h2></article>
+    <form id="form-propio" class="create-advertisement"><input></form>
+    <article id="anuncio-article" class="ad-slot">x</article>
     <div id="nativo" class="ad-container"><article><h3>Oferta</h3></article></div>
     <div id="dialogo" role="dialog" aria-label="Uso de cookies">x</div>`,
+  "www.marca.test": `<div id="anuncio" class="ad-slot">x</div>`,
+  "otro.marca.test": `<div id="anuncio" class="ad-slot">x</div>`,
   "atras.test": `<div id="anuncio" class="ad-slot">x</div><script>onpageshow = (e) => (document.body.dataset.cache = e.persisted)</script>`,
   "video.test": `<video src="/a.wav" autoplay muted onpause="console.log('frenado ' + this.autoplay)"></video>`,
   "www.youtube.com": `<ytd-rich-item-renderer id="normal">x</ytd-rich-item-renderer>
@@ -45,6 +53,8 @@ const WAV = Buffer.concat([Buffer.from("52494646641f000057415645666d742010000000
 let server, port;
 
 before(async () => {
+  const newest = (dir) => Math.max(...fs.readdirSync(dir, { recursive: true }).filter((f) => !f.startsWith("_metadata")).map((f) => fs.statSync(path.join(dir, f)).mtimeMs));
+  assert(fs.statSync(path.join(ROOT, "dist")).mtimeMs >= Math.max(newest(path.join(ROOT, "extension")), newest(path.join(ROOT, "tools"))), "dist/ es antiguo: ejecuta python3 tools/build.py");
   const key = path.join(tmp, "k.pem"), cert = path.join(tmp, "c.pem");
   execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key, "-out", cert, "-days", "2", "-subj", "/CN=nook"], { stdio: "ignore" });
   server = https.createServer({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) }, (q, r) => {
@@ -196,8 +206,8 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
     await t.test("anuncio dentro del texto: el artículo sigue visible y el envoltorio vacío no deja hueco", async () => {
       await page.goto("https://blog.test/");
       await hidden(page, "ins");
-      for (const s of ["#nativo", "#dialogo"]) await hidden(page, s);
-      for (const s of ["#articulo", "#suelto", "#app", "#con-h1", "#con-h2", "#lista", "#politica", "#receta"]) assert(await shown(page, s), s);
+      for (const s of ["#nativo", "#dialogo", "#anuncio-article"]) await hidden(page, s);
+      for (const s of ["#articulo", "#suelto", "#app", "#con-h1", "#con-h2", "#lista", "#politica", "#receta", "#un-articulo", "#main-propio", "#h1-propio", "#articulo-propio", "#form-propio"]) assert(await shown(page, s), s);
       assert.equal(await page.$eval("#envoltorio", (e) => e.offsetHeight), 0);
       await page.goto("https://sitio.test/");
     });
@@ -236,6 +246,12 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
         ["fetch('https://a.test/?utm_id=1')", "fetch('https://a.test/')"],
         ["https://a.test/?ga_source=1&pk_campaign=2&at_medium=3&mc_cid=4&_hsenc=5&id=6", "https://a.test/?id=6"],
         ["Mira https://a.test/?utm_source=x. Fin", "Mira https://a.test/. Fin"],
+        ["https://a.test/?utm_source=x,https://b.test/?id=1", "https://a.test/,https://b.test/?id=1"],
+        ["https://a.test/?id=1&utm_source=x;https://b.test/?utm_id=2&k=3|https://c.test/", "https://a.test/?id=1;https://b.test/?k=3|https://c.test/"],
+        ["https://a.test/?utm_campaign=a|b,c&id=1", "https://a.test/?id=1"],
+        ["«https://a.test/?utm_source=x» “https://b.test/?utm_source=x” https://c.test/?utm_source=x…", "«https://a.test/» “https://b.test/” https://c.test/…"],
+        ["**https://a.test/?utm_source=x** |https://b.test/?utm_source=x|", "**https://a.test/** |https://b.test/|"],
+        ["https://a.test/?trkCampaign=1&id=2", "https://a.test/?id=2"],
         ["(https://a.test/?utm_source=x), ya", "(https://a.test/), ya"],
         ["[a](https://a.test/?utm_id=1)[b](https://b.test/?utm_id=1&z=1)", "[a](https://a.test/)[b](https://b.test/?z=1)"]
       ]) assert.equal(await copy(from), to);
@@ -300,6 +316,16 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await n.press("#pause");
       await hidden(page, "#anuncio");
       assert(!went("doubleclick.net"));
+
+      await page.goto("https://www.marca.test/");
+      await n.press("#pause");
+      await visible(page, "#anuncio");
+      await page.goto("https://otro.marca.test/");
+      await hidden(page, "#anuncio");
+      await page.goto("https://www.marca.test/");
+      await n.press("#pause");
+      await hidden(page, "#anuncio");
+      await page.goto("https://sitio.test/");
     });
 
     if (edition !== "nook-lite") {
@@ -335,7 +361,7 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
   });
 }
 
-async function developer(t, { page, sw, set, openPanel, press }) {
+async function developer(t, { page, sw, set, errors, openPanel, press }) {
   await t.test("permitir anuncios en un sitio no apaga lo demás", async () => {
     await press("#adsSite");
     await visible(page, "#anuncio");
@@ -616,6 +642,72 @@ async function developer(t, { page, sw, set, openPanel, press }) {
     await until(async () => (await names()) === 0);
     await panel.locator("#toast button").click({ force: true });
     await until(async () => (await names()) === 1, "deshacer lo devuelve");
+  });
+
+  await t.test("Perfiles: si no se puede guardar avisa y conserva Deshacer; un nombre ocupado no pierde el borrado", async () => {
+    const store = () => sw.evaluate(async () => (await chrome.storage.local.get("profiles")).profiles.map((p) => p.name).join());
+    const fail = (on) => panel.evaluate((on) => {
+      window.realSet ??= chrome.storage.local.set;
+      chrome.storage.local.set = on ? () => Promise.reject(new Error("QUOTA")) : window.realSet;
+    }, on);
+    const notice = () => panel.evaluate(() => (toast.hidden ? "" : toast.textContent));
+    await panel.reload();
+    await countFlashes(panel);
+    await set({ profiles: [{ name: "Casa", set: {} }] });
+    await panel.locator("#profileList li").waitFor();
+    await fail(true);
+    await panel.fill("#profileName", "Otro");
+    await panel.press("#profileName", "Enter");
+    await until(async () => (await notice()) === "No se pudo guardar el perfil. Intenta de nuevo.");
+    await panel.click("#profileList .link");
+    assert.equal(await store(), "Casa");
+    await fail(false);
+    await panel.click("#profileList .link");
+    await until(async () => (await store()) === "");
+    await fail(true);
+    await panel.click("#toast button");
+    await until(async () => /No se pudo.*Deshacer$/.test(await notice()), "Deshacer sigue disponible");
+    assert.equal(await flashes(panel), 0);
+    await fail(false);
+    await set({ profiles: [{ name: "casa", set: {} }] });
+    await panel.click("#toast button");
+    await until(async () => (await store()) === "casa,Casa (2)");
+    await until(async () => (await flashes(panel)) === 1);
+    await set({ profiles: [] });
+  });
+
+  await t.test("Notas: dos vistas a la vez no pierden el borrador ni lo que se escribe", async () => {
+    const side = await page.context().newPage();
+    side.on("pageerror", (e) => errors.push(e.message));
+    await side.goto(sw.url().replace("background.js", "popup/notes.html"));
+    const before = await raw();
+    await tab("notes");
+    await panel.fill("#noteDraft", "borrador");
+    await until(async () => (await side.inputValue("#noteDraft")) === "borrador", "el lateral lo muestra");
+    await side.locator("#noteDraft").pressSequentially("!");
+    await until(async () => /^!?borrador!?$/.test(await panel.inputValue("#noteDraft")) && (await panel.inputValue("#noteDraft")).includes("!"));
+    await side.click("#noteSave");
+    await until(async () => (await panel.inputValue("#noteDraft")) === "", "guardado en una, vacío en la otra");
+    assert(await panel.isDisabled("#noteSave"));
+    assert.equal((await raw()).length, before.length + 1);
+
+    // Se borra en el panel mientras se escribe en el lateral: lo escrito se conserva, y Deshacer no la duplica.
+    const { id } = (await raw())[0];
+    await side.locator("#noteList textarea").first().focus();
+    await panel.click("#noteList li:first-child .foot button");
+    await side.locator("#noteList textarea").first().fill("sigo escribiendo");
+    await panel.click("#toast button");
+    assert.deepEqual((await raw()).filter((n) => n.id === id).map((n) => n.text), ["sigo escribiendo"]);
+
+    // Sobre una imagen de fondo, las notas llevan la misma capa que el panel.
+    await side.evaluate(() => { localStorage.bg = "data:image/gif;base64,R0lGODlhAQABAAAAACw="; });
+    await side.reload();
+    const veil = await side.$eval("#noteList", (e) => getComputedStyle(e.closest("section")).backgroundColor);
+    assert.match(veil, /0\.78\)$/);
+    await side.evaluate((n) => { localStorage.removeItem("bg"); localStorage.notes = JSON.stringify(n); }, before);
+    await side.close();
+    await page.bringToFront();
+    await panel.reload();
   });
 
   await t.test("Tablas a CSV: tildes, separador y fórmulas", async () => {

@@ -58,17 +58,28 @@ async function renderProfiles() {
     use.setAttribute("aria-pressed", KEYS.every((k) => (p.set[k] ?? r[k]) === r[k]));
     use.onclick = () => store.set(p.set);
     li.append(use, deleteButton("perfil " + p.name, async () => {
-      await saveProfiles((all) => all.filter((x) => x.name !== p.name));
-      notify("Perfil borrado", () => saveProfiles((all) => (all.some((x) => sameName(x.name, p.name)) ? all : [...all, p])).then(() => true));
+      if (!(await saveProfiles((all) => all.filter((x) => x.name !== p.name)))) return;
+      notify("Perfil borrado", () => saveProfiles((all) => {
+        let { name } = p;
+        while (all.some((x) => sameName(x.name, name))) name += " (2)"; // se creó otro con ese nombre
+        return [...all, { ...p, name }];
+      }));
     }));
     return li;
   }));
   syncProfileForm(r.profiles);
 }
 
+// Devuelve false si no se pudo guardar.
 async function saveProfiles(fn) {
-  const { profiles } = await store.get({ profiles: [] });
-  await store.set({ profiles: fn(profiles) });
+  try {
+    const { profiles } = await store.get({ profiles: [] });
+    await store.set({ profiles: fn(profiles) });
+    return true;
+  } catch {
+    notify("No se pudo guardar el perfil. Intenta de nuevo.");
+    return false;
+  }
 }
 
 const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
@@ -84,10 +95,11 @@ $("profileForm").addEventListener("submit", async (e) => {
   const name = $("profileName").value.trim();
   if (!name) return;
   const set = await store.get(DEFAULTS);
-  await saveProfiles((all) => {
+  const ok = await saveProfiles((all) => {
     const i = all.findIndex((p) => sameName(p.name, name));
     return i < 0 ? [...all, { name, set }] : all.with(i, { name, set });
   });
+  if (!ok) return;
   $("profileName").value = "";
   renderProfiles();
   flash();

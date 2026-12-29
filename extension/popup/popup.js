@@ -56,7 +56,7 @@ const currentSite = (async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!/^https?:/.test(tab?.url || "")) return null;
   const page = new URL(tab.url).hostname;
-  return { tab, host: page.replace(/^www\./, ""), covers: (h) => page === h || page.endsWith("." + h) };
+  return { tab, host: page, covers: (h) => page === h || page.endsWith("." + h) };
 })();
 
 // Pausa por sitio: los content scripts leen "paused"; la red usa una regla que deja pasar todo.
@@ -66,7 +66,7 @@ const currentSite = (async () => {
   const { tab, host, covers } = site;
   const { paused } = await chrome.storage.local.get({ paused: [] });
   const isPaused = paused.some(covers);
-  document.getElementById("host").textContent = document.getElementById("host").title = host;
+  document.getElementById("host").textContent = document.getElementById("host").title = host.replace(/^www\./, "");
   pause.textContent = isPaused ? "Reactivar aquí" : "Pausar aquí";
   pause.classList.toggle("on", isPaused);
   document.body.classList.toggle("paused", isPaused);

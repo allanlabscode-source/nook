@@ -11,7 +11,7 @@ nookStyle(
     ":is(.cookie-notice,.cookie-consent,.cookie-banner," +
     "[id*='cookie-banner'],[class*='cookie-consent']:not([class*='has-cookie-consent'])," +
     "[role='dialog'][aria-label*='cookie' i]:not([aria-label*='recet' i],[aria-label*='recipe' i]))" +
-    ":not(html,body,:has(main,article,[role='main'],h1))" +
+    ":not(html,body,main,article,[role='main'],h1,:has(main,article,[role='main'],h1))" +
     "{display:none!important}" +
     // capas oscuras huérfanas que quedan bloqueando clics
     ":is(.onetrust-pc-dark-filter,#CybotCookiebotDialogBodyUnderlay,.cli-modal-backdrop," +

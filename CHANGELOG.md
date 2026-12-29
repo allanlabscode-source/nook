@@ -20,9 +20,13 @@ Lo que no indica edición vale para las tres.
 
 **Corregido**
 - **Pestañas** (Developer): al ocultar algunas desde Personalizar, las que quedan se agrupan a la izquierda, sin huecos.
-- **Anuncios**: los anuncios que contienen un `article` vuelven a ocultarse, y se protege la página que tiene un título principal o varios artículos.
+- **Anuncios**: los anuncios que contienen un `article` vuelven a ocultarse, salvo que tenga subtítulos o párrafos. También se protege la página con un título principal o varios artículos.
+- **Anuncios y Cookies**: el contenido principal, un título, un artículo o un formulario para publicar avisos ya no se ocultan por el nombre de su clase.
+- **Pausar aquí** en `www.sitio` ya no apaga Nook en los demás subdominios.
 - **Anuncios y Cookies**: ya no se oculta un texto sobre la política de publicidad ni una receta de cookies.
 - **Enlaces**: ya no se quitan parámetros que pueden ser del sitio, como `pk_id`, `ga_id` o `at_date`. Los rastreadores con apóstrofo o doble paréntesis ya no rompen el enlace copiado.
+- **Enlaces**: al copiar varios enlaces separados por coma, punto y coma o barra, ya no se pierde ninguno. Tampoco las comillas de cierre.
+- **Notas** (Developer): el borrador se mantiene igual en el panel y en las notas al lado, y las notas se leen bien sobre una imagen de fondo.
 
 ## 2.4.1
 

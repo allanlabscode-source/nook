@@ -100,8 +100,13 @@ function renderNotes() {
     const text = document.createElement("textarea");
     text.value = n.text;
     text.setAttribute("aria-label", "Nota");
-    text.addEventListener("input", () =>
-      writeNotes(readNotes().map((x) => (x.id === n.id ? { ...x, text: text.value } : x))));
+    text.addEventListener("input", () => {
+      const all = readNotes();
+      const mine = all.find((x) => x.id === n.id);
+      if (mine) mine.text = text.value;
+      else all.unshift({ ...n, text: text.value }); // la borró otra vista mientras se escribía aquí
+      writeNotes(all);
+    });
 
     const foot = document.createElement("div");
     foot.className = "foot";
@@ -124,7 +129,7 @@ function renderNotes() {
       renderNotes();
       notify("Nota borrada", () => {
         const now = readNotes();
-        now.splice(i, 0, gone);
+        if (!now.some((x) => x.id === gone.id)) now.splice(i, 0, gone);
         const ok = writeNotes(now);
         renderNotes();
         return ok;
@@ -168,6 +173,10 @@ exportNotes.addEventListener("click", () => {
 
 // Cambio hecho en la otra vista. Si aquí se está escribiendo en una nota, no se redibuja: se perdería el cursor.
 addEventListener("storage", (e) => {
+  if (e.key === "noteDraft") {
+    draft.value = e.newValue || "";
+    saveNote.disabled = !draft.value.trim();
+  }
   if (e.key === "notes" && !(document.hasFocus() && document.activeElement?.closest("#noteList textarea"))) renderNotes();
 });
 moveOldNotes().finally(renderNotes);
