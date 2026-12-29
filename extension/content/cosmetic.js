@@ -3,17 +3,16 @@
 nookStyle(
   "adblock",
   true,
-  // unidades de anuncio
-  "ins.adsbygoogle,.adsbygoogle," +
+  // unidades de anuncio; nunca html ni body, aunque su clase calce
+  ":is(ins.adsbygoogle,.adsbygoogle," +
     "iframe[src*='doubleclick'],iframe[src*='googlesyndication']," +
     "[id^='div-gpt-ad'],[id^='google_ads_iframe'],[id^='taboola-']," +
     "#taboola-below-article,.trc_related_container," +
-    ".ad-container,.ad-wrapper,.ad-slot,.ad-unit,[class*='advertisement']" +
+    ".ad-container,.ad-wrapper,.ad-slot,.ad-unit,[class*='advertisement']):not(html,body)" +
     "{display:none!important}" +
-    // colapso: el envoltorio que solo contiene un anuncio no debe dejar hueco
-    "div:has(>ins.adsbygoogle),div:has(>[id^='div-gpt-ad'])," +
-    "div:has(>[id^='google_ads_iframe']),div:has(>iframe[src*='doubleclick'])," +
-    "aside:has(>ins.adsbygoogle),section:has(>ins.adsbygoogle)" +
-    "{display:none!important;margin:0!important;padding:0!important;min-height:0!important}",
+    // colapso: solo si dentro no hay más elementos, y sin ocultarlo: puede ser el propio artículo o llevar texto suelto
+    ":is(div,aside,section):has(>:is(ins.adsbygoogle,[id^='div-gpt-ad'],[id^='google_ads_iframe'],iframe[src*='doubleclick']))" +
+    ":not(:has(>:not(ins.adsbygoogle,[id^='div-gpt-ad'],[id^='google_ads_iframe'],iframe[src*='doubleclick'],script,style,noscript)))" +
+    "{margin:0!important;padding:0!important;height:auto!important;min-height:0!important}",
   "nook-cosmetic"
 );

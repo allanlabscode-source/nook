@@ -26,11 +26,14 @@ function download(name, type, text) {
 
 // Lee y escribe en fila: el panel y el panel lateral pueden estar abiertos a la vez.
 let queue = Promise.resolve();
-const editNotes = (fn) =>
-  (queue = queue.then(async () => {
+const editNotes = (fn) => {
+  const job = queue.then(async () => {
     const { notes } = await chrome.storage.local.get({ notes: [] });
     await chrome.storage.local.set({ notes: fn(notes) });
-  }));
+  });
+  queue = job.catch(() => {}); // un guardado fallido no debe frenar los siguientes
+  return job;
+};
 
 const when = (t) => new Date(t).toLocaleString("es", { dateStyle: "short", timeStyle: "short" });
 
@@ -78,15 +81,14 @@ draft.addEventListener("keydown", (e) => {
 
 saveNote.addEventListener("click", async () => {
   const text = draft.value.trim();
-  if (!text) return;
+  if (!text || saveNote.disabled) return;
+  saveNote.disabled = true; // un segundo clic la guardaría dos veces
   const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
   const web = /^https?:/.test(tab?.url || "");
   await editNotes((all) => [
     { id: crypto.randomUUID(), text, at: Date.now(), url: web ? tab.url : "", title: web ? tab.title : "" },
     ...all
-  ]);
-  draft.value = "";
-  syncDraft();
+  ]).then(() => (draft.value = "")).finally(syncDraft); // si falla, el borrador se conserva
 });
 
 exportNotes.addEventListener("click", async () => {

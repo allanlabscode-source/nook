@@ -70,17 +70,7 @@ customBtn.addEventListener("click", () => {
   pause.addEventListener("click", async () => {
     pause.disabled = true;
     const next = isPaused ? paused.filter((h) => !covers(h)) : [...paused, host];
-    await chrome.declarativeNetRequest.updateDynamicRules({
-      removeRuleIds: [1],
-      addRules: next.length
-        ? [{
-            id: 1,
-            priority: 100,
-            action: { type: "allowAllRequests" },
-            condition: { requestDomains: next, resourceTypes: ["main_frame"] }
-          }]
-        : []
-    });
+    await setSiteRules(...PAUSE_RULES, next);
     await chrome.storage.local.set({ paused: next });
     await chrome.tabs.reload(tab.id);
     window.close();

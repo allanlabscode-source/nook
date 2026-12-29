@@ -18,7 +18,7 @@
     // </dev>
     read();
     chrome.storage.onChanged.addListener((c, a) => {
-      if (a === "local" && (c[key] || c.paused)) read();
+      if (a === "local" && (c[key] || c.paused || c.adsOff)) read();
     });
   };
 

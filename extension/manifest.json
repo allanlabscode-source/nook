@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nook Developer",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Todo lo de Nook Pro más perfiles, notas, tablas a CSV, cuentagotas, contador de bloqueos y control de autoplay. Local, sin telemetría.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "declarativeNetRequest", "scripting", "sidePanel"],
@@ -26,9 +26,8 @@
         "content/_toggle.js",
         "content/cosmetic.js",
         "content/cookies.js",
-        "content/cleanurls.js",
         "content/videocontrol.js",
-        "content/notif-ctrl.js",
+        "content/page-ctrl.js",
         "content/floating.js",
         "content/motion.js"
       ],
@@ -36,7 +35,7 @@
     },
     {
       "matches": ["<all_urls>"],
-      "js": ["content/notif.js"],
+      "js": ["content/notif.js", "content/cleanurls.js"],
       "run_at": "document_start",
       "world": "MAIN"
     },

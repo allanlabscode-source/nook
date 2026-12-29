@@ -16,6 +16,13 @@ chrome.runtime.onInstalled.addListener(async () => {
   const cur = await chrome.storage.local.get(null);
   await chrome.storage.local.set({ ...DEFAULTS, ...cur });
   await chrome.storage.local.remove(["darkmode", "ytclean_legacy", "perf"]); // módulos retirados
+  // Rehace las reglas por sitio: pueden venir de otra versión o edición.
+  await setSiteRules(...PAUSE_RULES, cur.paused || []);
+  let adsOff = [];
+  // <dev>
+  adsOff = cur.adsOff || [];
+  // </dev>
+  await setSiteRules(...ADS_OFF_RULES, adsOff);
   syncRulesets();
 });
 

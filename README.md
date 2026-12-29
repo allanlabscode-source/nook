@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versi%C3%B3n-2.4.0-10b981" alt="versión 2.4.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-2.4.1-10b981" alt="versión 2.4.1">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/JavaScript-puro-f7df1e?logo=javascript&logoColor=white" alt="JavaScript puro">
   <img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="licencia AGPL-3.0">
@@ -42,7 +42,7 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
-- **Ultraligero.** Unos 11 KB de JavaScript en Lite, 19 KB en Pro y 46 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
+- **Ultraligero.** Unos 15 KB de JavaScript en Lite, 23 KB en Pro y 51 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
 
@@ -170,7 +170,7 @@ Detalle completo en la [política de privacidad](PRIVACIDAD.md) y el [aviso lega
 extension/
 ├── manifest.json        Manifest V3
 ├── background.js        enciende/apaga las reglas de red
-├── defaults.js          valores por defecto
+├── defaults.js          valores por defecto y reglas de red por sitio
 ├── rules.json           bloqueo: 5.398 dominios + 249 excepciones (lo genera tools/build-rules.py)
 ├── rules-urls.json      parámetros de rastreo que se quitan al navegar
 ├── content/
@@ -182,9 +182,9 @@ extension/
 │   ├── search.js        │
 │   ├── floating.js      │
 │   ├── motion.js        ┘
-│   ├── cleanurls.js     limpieza al copiar
+│   ├── cleanurls.js     limpieza al copiar; corre en la página
 │   ├── videocontrol.js  atajos de video
-│   ├── notif-ctrl.js    puente entre el ajuste y la página
+│   ├── page-ctrl.js     puente entre los ajustes y la página
 │   ├── autoplay*.js     (Developer) frena la reproducción automática
 │   └── notif.js         corre en la página y silencia requestPermission
 ├── popup/               panel; calc.js, dev.js, notes.* y theme.js son de Developer
@@ -195,14 +195,16 @@ La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o n
 
 `python3 tools/build.py` genera los zip de las tres ediciones. `extension/` es Developer; Pro y Lite salen de ahí, recortadas.
 
+`node --test` carga cada edición en Chromium y comprueba lo esencial (requiere Playwright). GitHub lo ejecuta en cada cambio. YouTube, Twitch y Google se prueban con réplicas, no con los sitios reales.
+
 **Lenguajes**
 
 | Lenguaje | Uso | Proporción |
 |---|---|:-:|
-| JavaScript | Tweaks, panel y reglas de red | 65 % |
-| CSS | Estilos del panel | 13 % |
-| HTML | Estructura del panel | 12 % |
-| Python | Generar los zip y la lista de bloqueo; no va en la extensión | 10 % |
+| JavaScript | Tweaks, panel, reglas de red y pruebas | 73 % |
+| CSS | Estilos del panel | 10 % |
+| HTML | Estructura del panel | 9 % |
+| Python | Generar los zip y la lista de bloqueo; no va en la extensión | 8 % |
 
 También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los iconos. La extensión es JavaScript plano, sin TypeScript, frameworks ni paso de compilación.
 
@@ -217,6 +219,7 @@ Lo que Nook no hace, y por qué:
 - **YouTube y Twitch cambian su HTML a menudo.** Algún selector puede dejar de funcionar hasta la siguiente versión.
 - **Cookies oculta, no rechaza.** El banner desaparece, pero el sitio no recibe un "rechazo" formal.
 - **Notificaciones impide autorizar sitios nuevos.** Para permitir uno, apaga el tweak un momento o usa los ajustes del sitio.
+- **Un botón "Compartir" que copia texto junto al enlace no se limpia.** Solo si copia el enlace solo.
 - **"Copiar dirección del enlace" no se limpia.** Ese menú pertenece al navegador; el enlace se limpia al abrirlo.
 - **Video no alcanza reproductores dentro de iframes de otro dominio.**
 - **Los anuncios dentro de los videos de YouTube no se bloquean.** Cambian a menudo y exigen mantenimiento constante.

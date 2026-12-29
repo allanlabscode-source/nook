@@ -1,5 +1,21 @@
 # Historial de versiones
 
+## 2.4.1
+
+**Corregido**
+- **Anuncios y Cookies**: en un sitio que marcara `html` o `body` con ciertas clases, la página podía quedar en blanco.
+- **Anuncios**: si una página llevaba el anuncio dentro del texto, se ocultaba el artículo entero.
+- **Enlaces**: al copiar, ahora también se quita `ttclid`, y el resto del enlace queda intacto. Antes se recodificaba, y eso puede romper enlaces firmados.
+- **Enlaces**: los botones "Copiar enlace" de los sitios también se limpian, y el texto copiado conserva negritas, enlaces y tablas.
+- **YouTube**: Shorts seguía en el menú lateral, y la cuadrícula de la portada quedaba corrida unos píxeles.
+- **Notificaciones**: algunos sitios abrían el diálogo por otra vía, la suscripción a avisos push.
+- **Pausar aquí** y **Permitir anuncios**: en algunas cargas la red seguía bloqueando parte de la página.
+- **Notas** (Developer): si un guardado fallaba, los siguientes tampoco se guardaban hasta reabrir el panel. Un doble clic en Guardar ya no la duplica.
+- **Permitir anuncios** (Developer): el cambio ahora llega a las demás pestañas abiertas del sitio.
+
+**Interno**
+- Pruebas automáticas de las tres ediciones en Chromium, en cada subida a GitHub.
+
 ## 2.4.0
 
 **Nuevo**

@@ -35,17 +35,7 @@ function show(name) {
   btn.addEventListener("click", async () => {
     btn.disabled = true;
     const next = off ? adsOff.filter((h) => !covers(h)) : [...adsOff, host];
-    await chrome.declarativeNetRequest.updateDynamicRules({
-      removeRuleIds: [2],
-      addRules: next.length
-        ? [{
-            id: 2,
-            priority: 10, // sobre el bloqueo (1-2), bajo la limpieza de enlaces (50)
-            action: { type: "allowAllRequests" },
-            condition: { requestDomains: next, resourceTypes: ["main_frame"] }
-          }]
-        : []
-    });
+    await setSiteRules(...ADS_OFF_RULES, next);
     await store.set({ adsOff: next });
     await chrome.tabs.reload(tab.id);
     window.close();

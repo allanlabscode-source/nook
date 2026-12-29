@@ -21,7 +21,7 @@ nookStyle(
     "ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts])," +
     "ytd-video-renderer:has(a[href^='/shorts'])," +
     "ytd-rich-item-renderer:has(a[href^='/shorts'])," +
-    "ytd-guide-entry-renderer:has(a[href^='/shorts'])," +
+    "ytd-guide-entry-renderer:has(a[href^='/shorts'],a[title='Shorts']:not([href]))," + // el del menú no lleva href
     "ytd-mini-guide-entry-renderer[aria-label='Shorts']" +
     "{display:none!important}" +
     // --- mixes automáticos ---
@@ -40,7 +40,7 @@ nookStyle(
     "ytd-rich-section-renderer:has(ytd-statement-banner-renderer)" +
     "{display:none!important}" +
     // YouTube da un margen extra al primer video de cada fila; al correrse los videos, ese margen rompería la fila
-    "ytd-rich-grid-renderer>#contents{padding-left:var(--ytd-rich-grid-gutter-margin,0px)!important}" +
+    "ytd-rich-grid-renderer>#contents{padding-left:calc(var(--ytd-rich-grid-gutter-margin,0px) - var(--ytd-rich-grid-item-margin,16px)/2)!important}" +
     "ytd-rich-grid-renderer>#contents>ytd-rich-item-renderer[is-in-first-column]" +
     "{margin-left:calc(var(--ytd-rich-grid-item-margin,16px)/2)!important}" +
     // --- botones promocionales bajo el video (Gracias/Clip/Descargar) ---
