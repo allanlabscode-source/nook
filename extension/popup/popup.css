@@ -45,13 +45,13 @@ h2 { margin: 12px 0 4px; font-size: 13px; font-weight: 600; }
 :is(button, a, label, select, textarea, input):focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .link { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; min-height: 24px; cursor: pointer; }
 .link:hover { color: var(--fg); text-decoration: underline; }
-/* Personalizar: la "n" del logo en un solo trazo, con un corte. El margen negativo alinea el trazo, no el botón, con el borde del panel. */
+/* Personalizar: la "n" del logo en un solo trazo. El margen negativo alinea el trazo, no el botón, con el borde del panel. */
 #customBtn { width: 24px; height: 24px; margin: 0 -6px 0 auto; padding: 5px 6px; border: 0; border-radius: 6px; background: none; color: var(--dim); cursor: pointer; }
-#customBtn::before { content: ""; display: block; height: 12px; border: 2px solid; border-bottom: 0; border-radius: 6px 6px 0 0; clip-path: polygon(0 0, 100% 0, 100% 7px, 50% 7px, 50% 9px, 100% 9px, 100% 100%, 0 100%); }
+#customBtn::before { content: ""; display: block; height: 12px; border: 2px solid; border-bottom: 0; border-radius: 6px 6px 0 0; }
 #customBtn:is(:hover, :focus-visible, [aria-expanded=true]) { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
 .customizing > :not(header, #customize), .off { display: none !important; }
 
-/* Interruptores: cada uno es una ficha. El arco es la "n" del logo; encendido, se llena de color. */
+/* Interruptores: cada uno es una ficha. Su icono es la "n" del logo, abierta abajo: apagada, solo el contorno; encendida, gruesa y de color. */
 ul { list-style: none; margin: 0; padding: 0; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .tiles label {
@@ -65,7 +65,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   cursor: pointer;
 }
 .tiles label:hover { background: var(--hover); color: var(--fg); }
-.tiles label:has(:checked) { border-color: var(--rule); background: var(--tile); color: var(--fg); }
+.tiles label:has(:checked) { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); background: var(--tile); color: var(--fg); }
 .tiles label:has(:checked):hover { background: var(--hover); }
 .tiles label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px; }
 .tiles input {
@@ -74,13 +74,15 @@ ul { list-style: none; margin: 0; padding: 0; }
   height: 17px;
   margin: 0;
   appearance: none;
-  border-radius: 7px 7px 2px 2px;
-  box-shadow: inset 0 0 0 2px var(--dim); /* no es un borde: así el relleno llega al filo sin dejar una unión */
-  forced-color-adjust: none; /* el contraste forzado del sistema borraría la sombra */
+  border: 2px solid var(--dim);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  clip-path: path("M0 17V7a7 7 0 0 1 14 0v10h-4V7.5a3 3 0 0 0-6 0V17z"); /* la misma "n" en los dos estados */
+  forced-color-adjust: none; /* el contraste forzado del sistema borraría el relleno */
   outline: none;
   cursor: pointer;
 }
-.tiles input:checked { box-shadow: inset 0 0 0 2px var(--accent); }
+.tiles input:checked { border-color: var(--accent); }
 .paused .tiles li { opacity: .55; }
 
 /* Vaso de agua: el relleno sube al encender y baja al apagar. Solo se mueve cuando hay cursor o foco,
@@ -95,7 +97,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   transform: var(--off, scaleY(0));
   transform-origin: bottom center;
 }
-.tiles input::before { background: var(--accent); }
+.tiles input { overflow: visible; } /* recorta clip-path; overflow dejaría el borde fuera del relleno */
+.tiles input::before { inset: -2px -2px 0; background: var(--accent); }
 :is(.tiles label:has(:checked), .tiles input:checked, nav button[aria-current=true])::before { transform: none; }
 @media (prefers-reduced-motion: no-preference) {
   :is(.tiles, nav):is(:hover, :focus-within) :is(label, input, button)::before { transition: transform 140ms var(--ease, cubic-bezier(.22, 1, .36, 1)); }
@@ -131,16 +134,15 @@ ul { list-style: none; margin: 0; padding: 0; }
 #site .btn { flex: none; width: auto; margin: 0; }
 
 /* <dev> */
-/* Developer: en vez de agua, la pieza entra desde abajo y encaja; encendido, el arco muestra la muesca de la "n". */
+/* Developer: en vez de agua, la pieza entra desde abajo y encaja. */
 :root { --off: translateY(100%); --in: 140ms; --ease: cubic-bezier(.2, 0, 0, 1); }
-.tiles input:checked { clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 8px 10px, 7px 10px, 7px 100%, 0 100%); }
 .tiles label { border-color: color-mix(in srgb, var(--fg) 15%, var(--line)); } /* apagado, más fácil de distinguir */
 :root[data-contrast] { --bg: #fff; --tile: #fff; --fg: #000; --dim: #333; --line: #767676; --rule: #767676; }
 @media (prefers-color-scheme: dark) {
   :root[data-contrast] { --bg: #000; --tile: #000; --fg: #fff; --dim: #ddd; --line: #8a8a94; --rule: #8a8a94; }
 }
 [data-contrast] .tiles label:has(:checked) { border-color: var(--fg); }
-[data-contrast] .tiles input:not(:checked) { box-shadow: inset 0 0 0 2px var(--fg); }
+[data-contrast] .tiles input:not(:checked) { border-color: var(--fg); }
 
 /* Imagen de fondo. El texto va sobre una capa del color base, para que se lea con cualquier imagen. */
 [data-bg]:not([data-contrast]) {
@@ -205,7 +207,7 @@ textarea { display: block; width: 100%; resize: vertical; }
 
 #profileList li { display: flex; align-items: center; gap: 8px; }
 .pick[aria-pressed=true] { font-weight: 600; }
-.pick[aria-pressed=true]::before { content: ""; display: inline-block; width: 8px; height: 10px; margin-right: 6px; border-radius: 4px 4px 1px 1px; background: var(--accent); }
+.pick[aria-pressed=true]::before { content: ""; display: inline-block; box-sizing: border-box; width: 9px; height: 10px; margin-right: 6px; border: 3px solid var(--accent); border-bottom: 0; border-radius: 5px 5px 0 0; }
 #profileForm { display: flex; gap: 8px; margin-top: 8px; }
 #profileForm input { flex: 1; min-width: 0; }
 #profileForm .btn { width: auto; margin: 0; }
@@ -238,5 +240,5 @@ textarea { display: block; width: 100%; resize: vertical; }
 
 .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .row:empty { display: none; }
-.swatch { width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 12px 12px 3px 3px; cursor: pointer; }
+.swatch { flex: none; width: 24px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 /* </dev> */

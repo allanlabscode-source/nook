@@ -168,7 +168,16 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await panel.evaluate(() => document.getElementById("cookies").click());
       await until(async () => (await fill()) === state("vacío", OUT), "se vacía");
       assert.equal(await panel.$eval("#cookies", (e) => new DOMMatrix(getComputedStyle(e, "::before").transform).d), dev ? 1 : 0);
-      assert.deepEqual(await panel.$$eval("#adblock, #cookies", (a) => a.map((e) => getComputedStyle(e).clipPath !== "none")), [dev, false], "muesca solo encendido y en Developer");
+      // La "n" queda abierta abajo, encendida y apagada, en todos los tamaños: el hueco no pertenece al icono y las patas sí.
+      const open = await panel.evaluate(() => ["1", "1.25", "1.5"].flatMap((z) => {
+        document.documentElement.style.zoom = z;
+        return ["adblock", "cookies"].map((id) => {
+          const e = document.getElementById(id), r = e.getBoundingClientRect();
+          return [[2, 14], [7, 9], [7, 16], [12, 14], [7, 2]].map(([x, y]) => document.elementFromPoint(r.left + x * z, r.top + y * z) === e).map(Number).join("");
+        });
+      }));
+      assert.deepEqual(open, Array(6).fill("10011"));
+      await panel.evaluate(() => (document.documentElement.style.zoom = 1));
       for (let i = 0; i < 2; i++) { // apagado y encendido: el único relleno es el agua, sin fondo que la tape ni la retrase
         assert.equal(await panel.$eval("#cookies", (e) => { const s = getComputedStyle(e); return s.backgroundColor + s.transitionDelay; }), "rgba(0, 0, 0, 0)0s");
         await panel.evaluate(() => document.getElementById("cookies").click());
@@ -721,6 +730,7 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     assert.equal(await panel.textContent("#tableCount"), "1 tabla");
     assert(!(await panel.isVisible("#tableList button")), "plegada al abrir");
     for (const s of ["#csvSep", "#pick"]) assert(await panel.isVisible(s), s);
+    assert.deepEqual(await panel.$$eval(".swatch", (a) => a.map((e) => [e.offsetWidth, e.offsetHeight, getComputedStyle(e).borderRadius].join())), ["24,24,50%", "24,24,50%"], "muestras redondas");
     await panel.click("#tables summary");
     assert(await panel.isVisible("#tableList button"));
     const [file] = await Promise.all([panel.waitForEvent("download"), panel.evaluate(() => document.querySelector("#tableList button").click())]);
