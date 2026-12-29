@@ -2,7 +2,7 @@
 
 Lo que no indica edición vale para las tres.
 
-## 2.5.0
+## 2.6.0
 
 > [!WARNING]
 > **Developer: las notas cambian de lugar.** Pasan de `chrome.storage` a `localStorage` del panel, y se copian solas la primera vez que abres Notas o el panel. La 2.4.1 no las ve: si piensas volver a ella, descárgalas antes con **Notas → Descargar notas (.txt)**.

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versi%C3%B3n-2.5.0-10b981" alt="versión 2.5.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-2.6.0-10b981" alt="versión 2.6.0">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="licencia AGPL-3.0">
   <img src="https://img.shields.io/badge/telemetr%C3%ADa-0-brightgreen" alt="telemetría 0">
@@ -22,18 +22,18 @@
 
 <p align="center">
   <b>↓ Descargar:</b>
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.5.0/nook-lite-v2.5.0.zip"><b>Lite</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.5.0/nook-pro-v2.5.0.zip"><b>Pro</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.5.0/nook-developer-v2.5.0.zip"><b>Developer</b></a>
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.0/nook-lite-v2.6.0.zip"><b>Lite</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.0/nook-pro-v2.6.0.zip"><b>Pro</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.0/nook-developer-v2.6.0.zip"><b>Developer</b></a>
   <br><sub>¿No sabes cuál? Empieza por Lite.</sub>
 </p>
 
-<!-- TEMPORAL: borrar este aviso al publicar las releases 2.5.0 -->
+<!-- TEMPORAL: borrar este aviso al publicar las releases 2.6.0 -->
 > [!NOTE]
-> **La 2.5.0 aún no está publicada.** Sus enlaces de descarga darán error 404 hasta entonces. Mientras tanto, usa la 2.4.1 desde [Releases](https://github.com/allanlabscode-source/nook/releases).
+> **La 2.6.0 aún no está publicada.** Sus enlaces de descarga darán error 404 hasta entonces. Mientras tanto, usa la 2.4.1 desde [Releases](https://github.com/allanlabscode-source/nook/releases).
 
 > [!WARNING]
-> **Developer: respalda tus notas antes de volver a la 2.4.1.** Desde la 2.5.0 se guardan en otro lugar (`localStorage` del panel) y la 2.4.1 no las muestra. Antes de cambiar, usa **Notas → Descargar notas (.txt)**. Si reemplazas los archivos en la misma carpeta, reaparecen al volver a la 2.5.0; si quitas la extensión, se borran. El .txt es para leer o copiar: Nook no lo importa.
+> **Developer: respalda tus notas antes de volver a la 2.4.1.** Desde la 2.6.0 se guardan en otro lugar (`localStorage` del panel) y la 2.4.1 no las muestra. Antes de cambiar, usa **Notas → Descargar notas (.txt)**. Si reemplazas los archivos en la misma carpeta, reaparecen al volver a la 2.6.0; si quitas la extensión, se borran. El .txt es para leer o copiar: Nook no lo importa.
 
 <br>
 
@@ -49,7 +49,7 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 | Flotantes · Movimiento · Video | | ✓ | ✓ |
 | Perfiles · Notas · Calculadora · Tablas a CSV · Cuentagotas | | | ✓ |
 | Autoplay · Contador · Anuncios por sitio · Apariencia del panel | | | ✓ |
-| **Descargar 2.5.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.5.0/nook-lite-v2.5.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.5.0/nook-pro-v2.5.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.5.0/nook-developer-v2.5.0.zip) |
+| **Descargar 2.6.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.0/nook-lite-v2.6.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.0/nook-pro-v2.6.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.0/nook-developer-v2.6.0.zip) |
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
@@ -61,8 +61,8 @@ Las tres son gratis y de código abierto. Instala solo una: cada edición incluy
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| Código JavaScript, sin comprimir | 17 KB | 24 KB | 53 KB |
-| Descarga `.zip` completa | 73 KB | 77 KB | 113 KB |
+| Código JavaScript, sin comprimir | 18 KB | 25 KB | 55 KB |
+| Descarga `.zip` completa | 73 KB | 78 KB | 114 KB |
 
 El `.zip` pesa más que el código porque trae la lista de bloqueo (unos 41 KB comprimida), la licencia y los iconos. Esa lista no es código: la lee el navegador.
 
