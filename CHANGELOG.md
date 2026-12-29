@@ -24,6 +24,8 @@ Lo que no indica edición vale para las tres.
 - **Pestañas** (Developer): al ocultar algunas desde Personalizar, las que quedan se agrupan a la izquierda, sin huecos. Al cambiar de pestaña, las demás ya no se corren.
 - **Anuncios**: los anuncios que contienen un `article` vuelven a ocultarse, salvo que tenga subtítulos o párrafos. También se protege la página con un título principal o varios artículos.
 - **Anuncios y Cookies**: el contenido principal, un título, un artículo o un formulario para publicar avisos ya no se ocultan por el nombre de su clase.
+- **Anuncios y Cookies**: ya no se oculta contenido solo porque su clase contiene «advertisement» o «cookie-consent», como una ficha de avisos clasificados.
+- **Enlaces**: al copiar un enlace seguido de `,`, `;` o `|` y otro dato, ese dato ya no se pierde.
 - **Páginas que se reescriben enteras**: los anuncios y avisos de cookies ya no reaparecen.
 - **Pausar aquí** en `www.sitio` ya no apaga Nook en los demás subdominios.
 - **Anuncios y Cookies**: ya no se oculta un texto sobre la política de publicidad ni una receta de cookies.

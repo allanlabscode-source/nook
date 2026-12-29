@@ -9,7 +9,7 @@ nookStyle(
     "#didomi-popup,.didomi-popup-container,#truste-consent-track):not(html,body)," +
     // clases genéricas: también las usa el envoltorio de la página, que se reconoce por su contenido
     ":is(.cookie-notice,.cookie-consent,.cookie-banner," +
-    "[id*='cookie-banner'],[class*='cookie-consent']:not([class*='has-cookie-consent'])," +
+    "[id*='cookie-banner']," +
     "[role='dialog'][aria-label*='cookie' i]:not([aria-label*='recet' i],[aria-label*='recipe' i]))" +
     ":not(html,body,main,article,[role='main'],h1,:has(main,article,[role='main'],h1))" +
     "{display:none!important}" +

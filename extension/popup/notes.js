@@ -49,7 +49,11 @@ function deleteButton(what, fn) {
   b.className = "link";
   b.textContent = "Borrar";
   b.ariaLabel = "Borrar " + what;
-  b.onclick = (e) => { if (e.detail < 2) fn(); }; // el segundo clic de un doble clic caería en el elemento siguiente
+  b.onclick = async (e) => {
+    if (e.detail > 1) return; // el segundo clic de un doble clic caería en el elemento siguiente
+    await fn();
+    if (!e.detail) toast.querySelector("button")?.focus(); // con teclado, Deshacer queda a mano
+  };
   return b;
 }
 
@@ -81,7 +85,8 @@ async function moveOldNotes() {
   if (notes) {
     const mine = readNotes();
     const known = new Set(mine.map((n) => n.id));
-    if (!writeNotes([...mine, ...notes.filter((n) => !known.has(n.id))])) return; // el original no se toca
+    if (!writeNotes([...mine, ...notes.filter((n) => !known.has(n.id))])) // el original no se toca
+      return notify("Tus notas anteriores siguen guardadas. Libera espacio para verlas.");
     await old.set({ notesBackup: notes });
     await old.remove("notes");
   } else if (notesBackup) {

@@ -13,7 +13,7 @@ const hits = []; // host + ruta de cada petición que llegó a salir del navegad
 const HTML = {
   "sitio.test": `<html class="cookie-consent advertisement"><body class="has-cookie-consent no-advertisement cookie-banner consent-backdrop">
     <p id="texto">Mira https://tienda.test/a?id=1&amp;utm_source=x&amp;ttclid=2 ya</p>
-    <div id="anuncio" class="ad-slot">x</div><div id="aviso" class="x-cookie-consent">x</div>
+    <div id="anuncio" class="ad-slot">x</div><div id="aviso" class="cookie-consent">x</div>
     <div id="intercom-container">x</div>
     <video id="video" style="width:300px;height:200px"></video><input id="campo">
     <table><caption>Datos</caption><tr><th>Nombre</th><th>Valor</th></tr><tr><td>=1+1</td><td>a;b</td></tr></table>
@@ -29,11 +29,15 @@ const HTML = {
     <div id="lista" class="ad-wrapper"><article>1</article><article>2</article></div>
     <div id="politica" class="advertisement-policy-content">Política</div>
     <div id="receta" role="dialog" aria-label="Receta de cookies de avena">Harina</div>
-    <div id="un-articulo" class="page has-advertisement"><article><p>Texto</p></article></div>
-    <main id="main-propio" class="with-advertisement cookie-consent">x</main>
-    <h1 id="h1-propio" class="advertisement-title cookie-consent">x</h1>
-    <article id="articulo-propio" class="advertisement-card cookie-consent"><h2>x</h2></article>
-    <form id="form-propio" class="create-advertisement"><input></form>
+    <div id="un-articulo" class="page advertisement"><article><p>Texto</p></article></div>
+    <main id="main-propio" class="advertisement cookie-consent">x</main>
+    <h1 id="h1-propio" class="advertisement cookie-consent">x</h1>
+    <article id="articulo-propio" class="advertisement cookie-consent"><h2>x</h2></article>
+    <form id="form-propio" class="advertisement"><input></form>
+    <div id="ficha" class="advertisement-detail"><h2>Vendo bicicleta</h2><p>Usada</p></div>
+    <ul id="avisos" class="advertisement-list"><li>Mesa</li></ul>
+    <a id="publicar" class="btn create-advertisement">Publicar</a>
+    <section id="info-cookies" class="cookie-consent-info"><h2>Tus cookies</h2></section>
     <article id="anuncio-article" class="ad-slot">x</article>
     <div id="nativo" class="ad-container"><article><h3>Oferta</h3></article></div>
     <div id="dialogo" role="dialog" aria-label="Uso de cookies">x</div>`,
@@ -229,7 +233,7 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await page.goto("https://blog.test/");
       await hidden(page, "ins");
       for (const s of ["#nativo", "#dialogo", "#anuncio-article"]) await hidden(page, s);
-      for (const s of ["#articulo", "#suelto", "#app", "#con-h1", "#con-h2", "#lista", "#politica", "#receta", "#un-articulo", "#main-propio", "#h1-propio", "#articulo-propio", "#form-propio"]) assert(await shown(page, s), s);
+      for (const s of ["#articulo", "#suelto", "#app", "#con-h1", "#con-h2", "#lista", "#politica", "#receta", "#un-articulo", "#main-propio", "#h1-propio", "#articulo-propio", "#form-propio", "#ficha", "#avisos", "#publicar", "#info-cookies"]) assert(await shown(page, s), s);
       assert.equal(await page.$eval("#envoltorio", (e) => e.offsetHeight), 0);
       await page.goto("https://sitio.test/");
     });
@@ -295,6 +299,8 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
         ["https://a.test/?id=1&utm_source=x;https://b.test/?utm_id=2&k=3|https://c.test/", "https://a.test/?id=1;https://b.test/?k=3|https://c.test/"],
         ["https://a.test/?utm_campaign=a|b,c&id=1", "https://a.test/?id=1"],
         ["«https://a.test/?utm_source=x» “https://b.test/?utm_source=x” https://c.test/?utm_source=x…", "«https://a.test/» “https://b.test/” https://c.test/…"],
+        ["https://a.test/?gclid=1&utm_source=x;Juan Pérez;300", "https://a.test/?utm_source=x;Juan Pérez;300"],
+        ["https://a.test/?utm_source=x&ids=1,2", "https://a.test/?ids=1,2"],
         ["**https://a.test/?utm_source=x** |https://b.test/?utm_source=x|", "**https://a.test/** |https://b.test/|"],
         ["https://a.test/?trkCampaign=1&id=2", "https://a.test/?id=2"],
         ["(https://a.test/?utm_source=x), ya", "(https://a.test/), ya"],
@@ -508,7 +514,7 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     await panel.addInitScript(() => { if (sessionStorage.lleno) Storage.prototype.setItem = () => { throw new Error("lleno"); }; });
     await panel.evaluate(() => (sessionStorage.lleno = "1"));
     await panel.reload();
-    await until(() => panel.$eval("#toast", (e) => /No hay espacio/.test(e.textContent)));
+    await until(() => panel.$eval("#toast", (e) => /notas anteriores siguen guardadas/.test(e.textContent)));
     assert.equal((await old()).join(), "notes", "sin espacio, el original no se toca");
     await panel.evaluate(() => delete sessionStorage.lleno);
     await panel.reload();
@@ -622,6 +628,15 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     await until(async () => (await panel.locator("#noteList li").count()) === 4, "sin espacio, las notas se siguen viendo");
     await panel.evaluate((n) => { localStorage.removeItem("fill"); localStorage.notes = JSON.stringify(n); localStorage.noteDraft = ""; }, original);
     await panel.reload();
+
+    // Con teclado, el foco pasa a Deshacer: Enter borra y Enter recupera.
+    const list = await raw();
+    await panel.focus(first);
+    await panel.keyboard.press("Enter");
+    await until(async () => (await raw()).length === list.length - 1);
+    await panel.keyboard.press("Enter");
+    await until(async () => (await raw()).length === list.length);
+    assert.deepEqual(await raw(), list);
 
     // Perfiles: mismo contrato.
     const names = () => sw.evaluate(async () => (await chrome.storage.local.get({ profiles: [] })).profiles.map((p) => p.name).sort().join());

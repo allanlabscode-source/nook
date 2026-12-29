@@ -18,14 +18,15 @@
   const SI_HOSTS = /(^|\.)(youtube\.com|youtu\.be|spotify\.com)$/i;
 
   // Quita parámetros sin reescribir el resto: recodificarlo puede invalidar enlaces firmados.
-  function cleanUrl(raw) {
+  function cleanUrl(raw, inText) {
     const [, base, query, hash] = raw.match(/^([^?#]*)\?([^#]*)(.*)$/) || [];
     if (!query) return null;
     let host;
     try { host = new URL(raw).hostname; } catch { return null; }
     const si = SI_HOSTS.test(host);
     const all = query.split("&");
-    const keep = all.filter((p) => {
+    const keep = all.filter((p, i) => {
+      if (inText && i === all.length - 1 && /[,;|]/.test(p)) return true; // lo que sigue al separador puede ser otro dato, no parte del enlace
       const k = p.split("=")[0];
       return !(TRACK.test(k) || EXACT.has(k.toLowerCase()) || (k === "si" && si));
     });
@@ -40,7 +41,7 @@
     // El punto o la coma final es de la frase, y tras una coma, punto y coma o barra puede empezar otro enlace.
     // shortcut: admite paréntesis dentro de paréntesis, no un tercer nivel; ampliar si aparece un enlace real así.
     const out = text.replace(URLS, (m) => {
-      const c = cleanUrl(m);
+      const c = cleanUrl(m, true);
       if (c) { changed = true; return c; }
       return m;
     });
