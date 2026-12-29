@@ -5,7 +5,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/versi%C3%B3n-2.4.1-10b981" alt="versión 2.4.1">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/JavaScript-puro-f7df1e?logo=javascript&logoColor=white" alt="JavaScript puro">
   <img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="licencia AGPL-3.0">
   <img src="https://img.shields.io/badge/telemetr%C3%ADa-0-brightgreen" alt="telemetría 0">
 </p>
@@ -14,15 +13,19 @@
   <b>Tres ediciones. Gratis. Cero ruido.</b><br>
   <sub>
     <a href="#qué-es">Qué es</a> ·
-    <a href="#tweaks">Tweaks</a> ·
     <a href="#instalación">Instalación</a> ·
+    <a href="#tweaks">Tweaks</a> ·
     <a href="#privacidad">Privacidad</a> ·
     <a href="#limitaciones">Limitaciones</a>
   </sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/allanlabscode-source/nook/releases/latest"><b>↓ Descargar Nook</b></a>
+  <b>↓ Descargar:</b>
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.4.1/nook-lite-v2.4.1.zip"><b>Lite</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.4.1/nook-pro-v2.4.1.zip"><b>Pro</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.4.1/nook-developer-v2.4.1.zip"><b>Developer</b></a>
+  <br><sub>¿No sabes cuál? Empieza por Lite.</sub>
 </p>
 
 <br>
@@ -39,12 +42,34 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 | Flotantes · Movimiento · Video | | ✓ | ✓ |
 | Perfiles · Notas · Calculadora · Tablas a CSV · Cuentagotas | | | ✓ |
 | Autoplay · Contador · Anuncios por sitio · Apariencia del panel | | | ✓ |
+| **Descargar 2.4.1** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.4.1/nook-lite-v2.4.1.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.4.1/nook-pro-v2.4.1.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.4.1/nook-developer-v2.4.1.zip) |
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
 - **Ultraligero.** Unos 16 KB de JavaScript en Lite, 24 KB en Pro y 51 KB en Developer, sin librerías ni paso de compilación. La lista de bloqueo la aplica el propio navegador.
 - **Local.** Sin servidores, sin cuentas, sin telemetría. Lo que pasa en tu navegador se queda ahí.
 - **Modular.** Cada tweak tiene su interruptor, y puedes pausar Nook entero en un sitio concreto.
+
+<br>
+
+## Instalación
+
+Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
+
+**Chrome · Edge · Brave · Opera · Vivaldi**
+
+1. Descarga **una** edición desde la [tabla de arriba](#qué-es) y descomprímela en un lugar fijo.
+2. Abre `chrome://extensions` (en Edge, `edge://extensions`).
+3. Activa **Modo de desarrollador**, arriba a la derecha.
+4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta descomprimida, la que contiene `manifest.json`.
+5. Fija el icono desde el menú de extensiones 🧩.
+
+> [!IMPORTANT]
+> El navegador lee la extensión desde esa carpeta. Si la mueves o la borras, Nook deja de funcionar.
+
+**Actualizar**
+
+Descarga la nueva versión de tu edición, reemplaza la carpeta y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`.
 
 <br>
 
@@ -125,27 +150,6 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
 
 <br>
 
-## Instalación
-
-Nook se instala como extensión sin empaquetar: no está en ninguna tienda.
-
-**Chrome · Edge · Brave · Opera · Vivaldi**
-
-1. Descarga `nook-lite`, `nook-pro` o `nook-developer` (`.zip`) desde **[Releases](https://github.com/allanlabscode-source/nook/releases/latest)** y descomprímelo en un lugar fijo.
-2. Abre `chrome://extensions` (en Edge, `edge://extensions`).
-3. Activa **Modo de desarrollador**, arriba a la derecha.
-4. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta descomprimida, la que contiene `manifest.json`.
-5. Fija el icono desde el menú de extensiones 🧩.
-
-> [!IMPORTANT]
-> El navegador lee la extensión desde esa carpeta. Si la mueves o la borras, Nook deja de funcionar.
-
-**Actualizar**
-
-Descarga la nueva versión desde Releases, reemplaza la carpeta y pulsa el botón de recarga ↻ de Nook en `chrome://extensions`.
-
-<br>
-
 ## Privacidad
 
 Nook pide solo lo que usa:
@@ -196,17 +200,6 @@ La mayoría de tweaks son **CSS puro**: el coste en una página es insertar (o n
 `python3 tools/build.py` genera los zip de las tres ediciones. `extension/` es Developer; Pro y Lite salen de ahí, recortadas.
 
 `node --test` carga cada edición en Chromium y comprueba lo esencial (requiere Playwright). GitHub lo ejecuta en cada cambio. YouTube, Twitch y Google se prueban con réplicas, no con los sitios reales.
-
-**Lenguajes**
-
-| Lenguaje | Uso | Proporción |
-|---|---|:-:|
-| JavaScript | Tweaks, panel, reglas de red y pruebas | 73 % |
-| CSS | Estilos del panel | 10 % |
-| HTML | Estructura del panel | 9 % |
-| Python | Generar los zip y la lista de bloqueo; no va en la extensión | 8 % |
-
-También usa JSON para el manifiesto y las reglas de bloqueo, y SVG para los iconos. La extensión es JavaScript plano, sin TypeScript, frameworks ni paso de compilación.
 
 <br>
 

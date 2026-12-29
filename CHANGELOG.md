@@ -1,5 +1,7 @@
 # Historial de versiones
 
+Lo que no indica edición vale para las tres.
+
 ## 2.4.1
 
 **Corregido**
@@ -9,7 +11,7 @@
 - **Enlaces**: los botones "Copiar enlace" de los sitios también se limpian, y el texto copiado conserva negritas, enlaces y tablas.
 - **Enlaces**: un rastreador con paréntesis o corchetes, como `utm_campaign=(x)`, dejaba el enlace copiado roto, y se perdía el punto o la coma que venía después.
 - **Enlaces**: ya no se quita `campaign_id`, que en muchos sitios identifica la página.
-- **YouTube**: Shorts seguía en el menú lateral, y la cuadrícula de la portada quedaba corrida unos píxeles.
+- **YouTube** (Pro y Developer): Shorts seguía en el menú lateral, y la cuadrícula de la portada quedaba corrida unos píxeles.
 - **Notificaciones**: algunos sitios abrían el diálogo por otra vía, la suscripción a avisos push.
 - **Pausar aquí** y **Permitir anuncios**: en algunas cargas la red seguía bloqueando parte de la página.
 - **Notas** (Developer): si un guardado fallaba, los siguientes tampoco se guardaban hasta reabrir el panel. Un doble clic en Guardar ya no la duplica.
@@ -28,10 +30,10 @@
 - **Imagen de fondo** (Developer), con visibilidad ajustable. Se guarda reducida y solo en tu navegador.
 
 **Corregido**
-- **YouTube**: los anuncios y mixes ocultos dejaban huecos en la portada. Ahora los videos siguientes ocupan su lugar.
+- **YouTube** (Pro y Developer): los anuncios y mixes ocultos dejaban huecos en la portada. Ahora los videos siguientes ocupan su lugar.
 - **Tablas a CSV** (Developer): en páginas con muchas tablas muestra las 5 más grandes y un botón para ver el resto. Ya no lista las tablas que solo envuelven a otras, y lee las filas solo al descargar, no al abrir la pestaña.
 - **Enlaces**: al copiar, quitaba el parámetro `si` en cualquier sitio. Ahora solo en YouTube y Spotify, donde es rastreo.
-- **Video**: los atajos no respondían en Mac, y se activaban al escribir en algunos campos de texto.
+- **Video** (Pro y Developer): los atajos no respondían en Mac, y se activaban al escribir en algunos campos de texto.
 - El README recomendaba uBlock Origin, que ya no funciona en Chrome. Ahora indica uBlock Origin Lite.
 
 ## 2.3.0
@@ -45,7 +47,7 @@ Lite y Pro no cambian respecto a la 2.2.0.
 
 **Nuevo**
 - Dos ediciones gratuitas: **Nook Lite** (lo esencial) y **Nook Pro** (todo), cada una con su icono.
-- **Búsqueda**, **Flotantes** y **Movimiento**.
+- **Búsqueda**, **Flotantes** y **Movimiento** (Pro).
 - Política de privacidad y aviso legal.
 
 **Corregido**
