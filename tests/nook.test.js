@@ -122,6 +122,23 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await panel.close();
     });
 
+    await t.test("panel: el relleno sube y baja, y respeta la reducción de movimiento", async () => {
+      const panel = await n.openPanel();
+      const water = () => panel.$eval("#cookies", (e) => [e, e.closest("label")].map((x) => {
+        const s = getComputedStyle(x, "::before");
+        return [new DOMMatrix(s.transform).d, s.transitionDuration];
+      }).flat().join());
+      await until(async () => (await water()) === "1,0s,1,0s", "al abrir ya está lleno, sin animar");
+      await panel.focus("#cookies");
+      assert.equal(await water(), "1,0.22s,1,0.22s");
+      await panel.evaluate(() => document.getElementById("cookies").click());
+      await until(async () => (await water()) === "0,0.14s,0,0.14s", "se vacía");
+      await panel.emulateMedia({ reducedMotion: "reduce" });
+      await panel.evaluate(() => document.getElementById("cookies").click());
+      assert.equal(await water(), "1,0s,1,0s", "lleno de inmediato");
+      await panel.close();
+    });
+
     await t.test("Personalizar: quita la ficha del panel sin apagar el tweak", async () => {
       let panel = await n.openPanel();
       const box = () => panel.evaluateHandle(() => [...document.querySelectorAll("#customList label")].find((l) => l.textContent === "Cookies").firstChild);

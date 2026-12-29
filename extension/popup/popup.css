@@ -73,14 +73,30 @@ ul { list-style: none; margin: 0; padding: 0; }
   appearance: none;
   border: 2px solid var(--dim);
   border-radius: 7px 7px 2px 2px;
-  background: linear-gradient(var(--accent), var(--accent)) bottom / 100% 0 no-repeat;
   outline: none;
   cursor: pointer;
-  transition: background-size .15s ease-out;
 }
-.tiles input:checked { border-color: var(--accent); background-size: 100% 100%; }
+.tiles input:checked { border-color: var(--accent); }
 .paused .tiles li { opacity: .55; }
-@media (prefers-reduced-motion: reduce) { .tiles input { transition: none; } }
+
+/* Vaso de agua: el relleno sube al encender y baja al apagar. Solo se mueve cuando hay cursor o foco,
+   así abrir el panel no anima todo a la vez. */
+:is(.tiles label, .tiles input, nav button) { position: relative; overflow: hidden; isolation: isolate; }
+:is(.tiles label, .tiles input, nav button)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+}
+.tiles input::before { background: var(--accent); }
+:is(.tiles label:has(:checked), .tiles input:checked, nav button[aria-current=true])::before { transform: scaleY(1); }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tiles, nav):is(:hover, :focus-within) :is(label, input, button)::before { transition: transform 140ms cubic-bezier(.22, 1, .36, 1); }
+  :is(.tiles, nav):is(:hover, :focus-within) :is(label:has(:checked), input:checked, [aria-current=true])::before { transition-duration: 220ms; }
+}
 
 /* Personalizar: casillas comunes, para no confundir "visible" con "encendido". */
 .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
@@ -145,7 +161,7 @@ body.side { width: auto; }
 
 nav { display: flex; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid var(--rule); }
 nav:not(:has(button:not(.off, [data-tab=tweaks]))) { display: none; } /* solo queda Tweaks */
-nav button { padding: 4px 2px 6px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--dim); font: inherit; cursor: pointer; }
+nav button { padding: 4px 2px 6px; border-radius: 6px 6px 0 0; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--dim); font: inherit; cursor: pointer; }
 nav button:hover { color: var(--fg); }
 nav button[aria-current=true] { border-color: var(--accent); color: var(--fg); font-weight: 600; }
 

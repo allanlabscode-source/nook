@@ -11,6 +11,7 @@ Lo que no indica edición vale para las tres.
 - **Panel**: más contraste, columnas parejas, el sitio y "Pausar aquí" en una sola fila, y acciones secundarias más discretas.
 - **Personalizar** usa casillas comunes, para no confundir "visible" con "encendido".
 - **Notas** (Developer): ahora se guardan solo en el panel. Antes, cada tecla avisaba el cambio a todas las pestañas abiertas. Las notas que ya tenías se conservan.
+- **Interruptores y pestañas** se llenan como un vaso de agua al activarse. Sin movimiento si tu sistema pide reducir animaciones.
 - Cada página lee los ajustes una sola vez.
 
 **Corregido**
