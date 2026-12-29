@@ -153,13 +153,13 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
 
     await t.test("panel: el interruptor se anima solo al usarlo, y respeta la reducción de movimiento", async () => {
       const panel = await n.openPanel();
-      const dev = edition === "nook-developer"; // agua en Lite y Pro; encastre en Developer
-      const [IN, OUT] = dev ? ["0.14s", "0.14s"] : ["0.22s", "0.14s"];
+      const dev = edition === "nook-developer"; // agua en Lite y Pro; visor en Developer
+      const [IN, OUT] = dev ? ["0.16s", "0.09s"] : ["0.22s", "0.14s"];
       const state = (on, time) => [on, time, on, time].join();
       const fill = () => panel.$eval("#cookies", (e) => [e, e.closest("label")].map((x) => {
         const s = getComputedStyle(x, "::before");
         const m = new DOMMatrix(s.transform);
-        const off = m.d === 0 || m.f >= x.clientHeight - 1;
+        const off = m.d === 0 || m.e <= -x.clientWidth;
         return [m.isIdentity ? "lleno" : off ? "vacío" : "a medias", s.transitionDuration];
       }).flat().join());
       await until(async () => (await fill()) === state("lleno", "0s"), "al abrir ya está lleno, sin animar");
@@ -168,15 +168,17 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       await panel.evaluate(() => document.getElementById("cookies").click());
       await until(async () => (await fill()) === state("vacío", OUT), "se vacía");
       assert.equal(await panel.$eval("#cookies", (e) => new DOMMatrix(getComputedStyle(e, "::before").transform).d), dev ? 1 : 0);
-      // La "n" del logo, encendida y apagada, en todos los tamaños: patas y arco sí; hueco y esquinas de los pies, no.
-      const open = await panel.evaluate(() => ["1", "1.25", "1.5"].flatMap((z) => {
+      // Developer: el visor, con su muesca. Lite y Pro: la "n" del logo, encendida y apagada, en todos los tamaños: patas y arco sí; hueco y esquinas de los pies, no.
+      const points = dev ? [[3, 3], [12, 5], [3, 15.5], [12, 26], [12, 15.5], [9, 15.5]]
+        : [[2, 14], [14, 14], [8, 1], [2, 18.5], [8, 10], [8, 18], [0.3, 18.7], [15.7, 18.7]];
+      const open = await panel.evaluate((points) => ["1", "1.25", "1.5"].flatMap((z) => {
         document.documentElement.style.zoom = z;
         return ["adblock", "cookies"].map((id) => {
           const e = document.getElementById(id), r = e.getBoundingClientRect();
-          return [[2, 14], [14, 14], [8, 1], [2, 18.5], [8, 10], [8, 18], [0.3, 18.7], [15.7, 18.7]].map(([x, y]) => document.elementFromPoint(r.left + x * z, r.top + y * z) === e).map(Number).join("");
+          return points.map(([x, y]) => document.elementFromPoint(r.left + x * z, r.top + y * z) === e).map(Number).join("");
         });
-      }));
-      assert.deepEqual(open, Array(6).fill("11110000"));
+      }), points);
+      assert.deepEqual(open, Array(6).fill(dev ? "111100" : "11110000"));
       const layers = await panel.$$eval("#adblock, #cookies", (a) => a.map((e) => ["::before", "::after"].map((p) => getComputedStyle(e, p).backgroundColor)));
       assert(layers.every(([color, line]) => color !== line), "el contorno no toma el color del relleno");
       await panel.evaluate(() => (document.documentElement.style.zoom = 1));

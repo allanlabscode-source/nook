@@ -141,8 +141,23 @@ ul { list-style: none; margin: 0; padding: 0; }
 #site .btn { flex: none; width: auto; margin: 0; }
 
 /* <dev> */
-/* Developer: en vez de agua, la pieza entra desde abajo y encaja. */
+/* Developer: las pestañas encajan desde abajo. */
 :root { --off: translateY(100%); --in: 140ms; --ease: cubic-bezier(.2, 0, 0, 1); }
+/* Las fichas llevan un visor al borde izquierdo, con una muesca angular. Al encender, el color barre desde el lado y la muesca se endereza hasta calzar. */
+.tiles { --in: 160ms; }
+.tiles label { --off: translateX(-100%); }
+.tiles input {
+  --n: path("M0 0H13V9L7 15.5 13 22V31H0z"); /* reemplaza la "n" solo aquí */
+  --off: translateX(-170%) skewX(-25deg);
+  width: 13px;
+  height: 31px; /* el alto interior de la ficha */
+  margin: -7px 3px -7px -8px;
+}
+.tiles input::before { clip-path: var(--n); transform-origin: center; }
+.tiles input::after { clip-path: path(evenodd, "M0 0H13V9L7 15.5 13 22V31H0zM0 0H11.5V8.4L5 15.5 11.5 22.6V31H0z"); }
+@media (prefers-reduced-motion: no-preference) {
+  .tiles:is(:hover, :focus-within) :is(label:not(:has(:checked)), input:not(:checked))::before { transition-duration: 90ms; }
+}
 .tiles label { border-color: color-mix(in srgb, var(--fg) 15%, var(--line)); } /* apagado, más fácil de distinguir */
 :root[data-contrast] { --bg: #fff; --tile: #fff; --fg: #000; --dim: #333; --line: #767676; --rule: #767676; }
 @media (prefers-color-scheme: dark) {
