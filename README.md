@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versi%C3%B3n-2.7.0-10b981" alt="versión 2.7.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-2.8.0-10b981" alt="versión 2.8.0">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="licencia AGPL-3.0">
   <img src="https://img.shields.io/badge/telemetr%C3%ADa-0-brightgreen" alt="telemetría 0">
@@ -24,9 +24,9 @@
 
 <p align="center">
   <b>↓ Descargar:</b>
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.7.0/nook-lite-v2.7.0.zip"><b>Lite</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.7.0/nook-pro-v2.7.0.zip"><b>Pro</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.7.0/nook-developer-v2.7.0.zip"><b>Developer</b></a>
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.8.0/nook-lite-v2.8.0.zip"><b>Lite</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.8.0/nook-pro-v2.8.0.zip"><b>Pro</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.8.0/nook-developer-v2.8.0.zip"><b>Developer</b></a>
   <br><sub>¿No sabes cuál? Empieza por Lite.</sub>
 </p>
 
@@ -48,7 +48,7 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 | Flotantes · Movimiento · Video | | ✓ | ✓ |
 | Perfiles · Notas · Calculadora · Tablas a CSV · Cuentagotas | | | ✓ |
 | Autoplay · Contador · Anuncios por sitio · Apariencia del panel | | | ✓ |
-| **Descargar 2.7.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.7.0/nook-lite-v2.7.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.7.0/nook-pro-v2.7.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.7.0/nook-developer-v2.7.0.zip) |
+| **Descargar 2.8.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.8.0/nook-lite-v2.8.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.8.0/nook-pro-v2.8.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.8.0/nook-developer-v2.8.0.zip) |
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
@@ -60,8 +60,8 @@ Las tres son gratis y de código abierto. Instala solo una: cada edición incluy
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| Código JavaScript, sin comprimir | 20 KB | 29 KB | 64 KB |
-| Descarga `.zip` completa | 75 KB | 79 KB | 119 KB |
+| Código JavaScript, sin comprimir | 20 KB | 29 KB | 70 KB |
+| Descarga `.zip` completa | 75 KB | 79 KB | 121 KB |
 
 El `.zip` pesa más que el código porque trae la lista de bloqueo (unos 41 KB comprimida), la licencia y los iconos. Esa lista no es código: la lee el navegador.
 
@@ -139,7 +139,7 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
 | **Autoplay** | Los videos y audios no arrancan hasta que interactúas. YouTube, Twitch y las videollamadas quedan fuera. |
 | **Contador** | Muestra en el icono cuántas peticiones se bloquearon en la página. |
 | **Permitir anuncios en un sitio** | Apaga solo el bloqueo de anuncios ahí. Los demás tweaks siguen. |
-| **Apariencia** | Cualquier color, imagen de fondo con visibilidad ajustable, alto contraste, tres formas de interruptor y cuatro tamaños de panel: 0,75×, 1×, 1,25× y 1,5×. |
+| **Apariencia** | Cualquier color, imagen o GIF de fondo con posición, zoom y visibilidad ajustables, alto contraste, tres formas de interruptor y cuatro tamaños de panel: 0,75×, 1×, 1,25× y 1,5×. |
 
 <br>
 

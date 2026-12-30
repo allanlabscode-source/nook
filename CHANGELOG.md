@@ -2,6 +2,15 @@
 
 Lo que no indica edición vale para las tres.
 
+## 2.8.0
+
+**Nuevo** (Developer)
+- **Ajustar la imagen de fondo**: muévela arrastrando, y acércala o aléjala con la rueda o los botones.
+- **GIF animado** de fondo, hasta 10 MB. Queda fijo si tu sistema reduce las animaciones.
+
+**Mejorado** (Developer)
+- **Alto contraste** avisa que oculta la imagen de fondo.
+
 ## 2.7.0
 
 **Nuevo**

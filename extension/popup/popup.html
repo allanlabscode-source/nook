@@ -14,6 +14,21 @@
     <span class="ver" id="ver"></span>
     <button type="button" id="customBtn" aria-expanded="false" aria-controls="customize">Personalizar</button>
   </header>
+  <!-- <dev> -->
+  <div id="bgImg" aria-hidden="true"><div></div></div>
+  <section id="adjust" hidden>
+    <div id="adjustArea" tabindex="0" role="group" aria-label="Posición de la imagen" aria-describedby="adjustHint"></div>
+    <div id="adjustBar">
+      <p id="adjustHint" class="hint">Arrastra para mover. Usa la rueda para acercar o alejar.</p>
+      <div class="line">
+        <button type="button" id="zoomOut" class="btn" aria-label="Alejar" title="Alejar">−</button>
+        <input type="range" id="zoom" min="0.3" max="3" step="0.05" aria-label="Zoom">
+        <button type="button" id="zoomIn" class="btn" aria-label="Acercar" title="Acercar">+</button></div>
+      <div class="line"><button type="button" id="adjustReset" class="link">Restablecer</button>
+        <button type="button" id="adjustDone" class="btn">Listo</button></div>
+    </div>
+  </section>
+  <!-- </dev> -->
   <section id="customize" hidden>
     <div class="line"><span>Idioma</span>
       <div class="seg" role="radiogroup" aria-label="Idioma">
@@ -38,6 +53,8 @@
       <input type="file" id="bgFile" accept="image/*" hidden></div>
     <div class="line" id="bgLine"><label for="bgShow">Visibilidad del fondo</label>
       <input type="range" id="bgShow" min="10" max="100" step="5"></div>
+    <div class="line" id="bgFitLine"><span>Posición y zoom</span>
+      <button type="button" id="bgAdjust" class="link">Ajustar</button></div>
     <p id="bgNote" class="hint" role="status"></p>
     <label class="line"><span>Alto contraste</span><input type="checkbox" id="contrast" class="switch"></label>
     <details id="shown">

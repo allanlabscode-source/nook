@@ -279,12 +279,25 @@ syncAccent();
 
 // --- Imagen de fondo ---
 let bgError = "";
+async function isAnimated(file) {
+  try {
+    const d = new ImageDecoder({ data: await file.arrayBuffer(), type: file.type });
+    await d.tracks.ready;
+    await d.completed;
+    return d.tracks.selectedTrack.frameCount > 1;
+  } catch { return false; }
+}
 // Se guarda reducida y recodificada: pesa poco, no lleva metadatos (ubicación, cámara) y no sale del navegador.
+// Si es animada, además se guarda el archivo original, que es el que se ve.
 const syncBg = () => {
-  $("bgClear").hidden = $("bgLine").hidden = !localStorage.bg;
-  $("bgPick").textContent = tr(localStorage.bg ? "Cambiar" : "Elegir imagen");
+  const { bg, bgAnim, contrast } = localStorage;
+  $("bgClear").hidden = $("bgLine").hidden = !bg;
+  $("bgFitLine").hidden = !bg || contrast === "1";
+  $("bgPick").textContent = tr(bg ? "Cambiar" : "Elegir imagen");
   $("bgShow").value = localStorage.bgShow || 50;
-  $("bgNote").textContent = tr(bgError);
+  $("bgNote").textContent = tr(bgError
+    || (bg && contrast === "1" ? "Alto contraste oculta la imagen." : "")
+    || (bg && bgAnim && stillOnly.matches ? "Tu sistema tiene las animaciones reducidas: se ve fija." : ""));
 };
 $("bgPick").addEventListener("click", () => $("bgFile").click());
 $("bgFile").addEventListener("change", async () => {
@@ -294,24 +307,95 @@ $("bgFile").addEventListener("change", async () => {
   bgError = "";
   try {
     const img = await createImageBitmap(file);
-    const k = Math.min(1, 900 / Math.max(img.width, img.height));
+    const k = Math.min(1, 1400 / Math.max(img.width, img.height));
     const c = new OffscreenCanvas(Math.max(1, img.width * k), Math.max(1, img.height * k));
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const ratio = img.width / img.height;
     img.close();
     const blob = await c.convertToBlob({ type: "image/webp", quality: 0.8 });
-    save("bg", await new Promise((ok, no) => {
+    const saved = save("bg", await new Promise((ok, no) => {
       const r = new FileReader();
       r.onload = () => ok(r.result);
       r.onerror = no;
       r.readAsDataURL(blob);
     }));
+    if (saved) {
+      localStorage.removeItem("bgAnim");
+      const cache = await caches.open("nook");
+      await cache.delete(ANIM);
+      const animated = await isAnimated(file);
+      if (animated && file.size > 10 * 1024 * 1024) bgError = "La animación pesa más de 10 MB: queda como imagen fija.";
+      else if (animated) {
+        await cache.put(ANIM, new Response(file));
+        save("bgAnim", String(Date.now()));
+      }
+      save("bgFit", `${+ratio.toFixed(4)} 0.5 0.5 1`);
+      applyTheme();
+      if (localStorage.contrast !== "1") adjust(true);
+    }
   } catch {
-    bgError = "No se pudo usar esa imagen. Prueba con un JPG, PNG o WebP.";
+    bgError = "No se pudo usar esa imagen. Prueba con un JPG, PNG, WebP o GIF.";
   }
   applyTheme();
   syncBg();
 });
-$("bgClear").addEventListener("click", () => { localStorage.removeItem("bg"); applyTheme(); syncBg(); });
+$("bgClear").addEventListener("click", () => {
+  for (const key of ["bg", "bgFit", "bgAnim"]) localStorage.removeItem(key);
+  caches.delete("nook");
+  bgError = "";
+  applyTheme();
+  syncBg();
+});
+
+// Ajustar: mover y acercar la imagen viendo el panel entero.
+let fit = readFit();
+const within = (n, min, max) => Math.min(max, Math.max(min, n));
+function setFit(x, y, zoom) {
+  fit = [fit[0], within(x, 0, 1), within(y, 0, 1), within(zoom, 0.3, 3)].map((n) => +n.toFixed(4));
+  applyFit(fit);
+  $("zoom").value = fit[3];
+}
+const saveFit = () => save("bgFit", fit.join(" "));
+function adjust(on) {
+  if (on) {
+    fit = readFit();
+    setFit(fit[1], fit[2], fit[3]);
+  }
+  document.body.classList.toggle("adjusting", on);
+  $("adjust").hidden = !on;
+  $(on ? "adjustArea" : "bgAdjust").focus();
+}
+// Mover: lo que sobra (o falta) entre la imagen y el panel es el recorrido posible.
+function moveBy(dx, dy) {
+  const box = $("bgImg").getBoundingClientRect(), img = $("bgImg").firstElementChild.getBoundingClientRect();
+  const step = (d, room) => (Math.abs(room) < 1 ? 0 : d / room);
+  setFit(fit[1] + step(dx, box.width - img.width), fit[2] + step(dy, box.height - img.height), fit[3]);
+}
+const zoomBy = (k) => { setFit(fit[1], fit[2], fit[3] * k); saveFit(); };
+const area = $("adjustArea");
+let from;
+area.onpointerdown = (e) => { area.setPointerCapture(e.pointerId); from = e; };
+area.onpointermove = (e) => { if (from) { moveBy(e.clientX - from.clientX, e.clientY - from.clientY); from = e; } };
+area.onpointerup = area.onpointercancel = () => { from = null; saveFit(); };
+area.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY / 500)); }, { passive: false });
+area.onkeydown = (e) => {
+  const d = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+  if (d) { e.preventDefault(); moveBy(...d); saveFit(); }
+  else if (e.key === "+" || e.key === "-") zoomBy(e.key === "+" ? 1.1 : 1 / 1.1);
+};
+$("zoom").oninput = () => { setFit(fit[1], fit[2], +$("zoom").value); saveFit(); };
+$("zoomIn").onclick = () => zoomBy(1.1);
+$("zoomOut").onclick = () => zoomBy(1 / 1.1);
+$("adjustReset").onclick = () => { setFit(0.5, 0.5, 1); saveFit(); };
+$("adjustDone").onclick = () => adjust(false);
+$("bgAdjust").onclick = () => adjust(true);
+// Imagen guardada antes de la 2.8.0: falta su proporción.
+if (localStorage.bg && !localStorage.bgFit) {
+  const old = new Image();
+  old.onload = () => { save("bgFit", `${+(old.width / old.height).toFixed(4)} 0.5 0.5 1`); applyFit(); };
+  old.src = localStorage.bg;
+}
+
 $("bgShow").addEventListener("input", () => { save("bgShow", $("bgShow").value); applyTheme(); });
 onLang(syncBg);
 
@@ -340,6 +424,7 @@ $("contrast").checked = localStorage.contrast === "1";
 $("contrast").addEventListener("change", () => {
   save("contrast", $("contrast").checked ? "1" : "0");
   applyTheme();
+  syncBg();
 });
 
 for (const b of tabs) b.addEventListener("click", () => show(b.dataset.tab));

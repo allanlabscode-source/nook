@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.7.0-10b981" alt="version 2.7.0">
+  <img src="https://img.shields.io/badge/version-2.8.0-10b981" alt="version 2.8.0">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0 license">
   <img src="https://img.shields.io/badge/telemetry-0-brightgreen" alt="telemetry 0">
@@ -24,9 +24,9 @@
 
 <p align="center">
   <b>↓ Download:</b>
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.7.0/nook-lite-v2.7.0.zip"><b>Lite</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.7.0/nook-pro-v2.7.0.zip"><b>Pro</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.7.0/nook-developer-v2.7.0.zip"><b>Developer</b></a>
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.8.0/nook-lite-v2.8.0.zip"><b>Lite</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.8.0/nook-pro-v2.8.0.zip"><b>Pro</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.8.0/nook-developer-v2.8.0.zip"><b>Developer</b></a>
   <br><sub>Not sure which one? Start with Lite. The panel opens in Spanish: switch it to English in <b>Personalizar</b> (Customize).</sub>
 </p>
 
@@ -48,7 +48,7 @@ Nook is not a suite or a giant blocker. It is a **set of small tweaks**, each do
 | Floating · Motion · Video | | ✓ | ✓ |
 | Profiles · Notes · Calculator · Tables to CSV · Eyedropper | | | ✓ |
 | Autoplay · Counter · Ads per site · Panel appearance | | | ✓ |
-| **Download 2.7.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.7.0/nook-lite-v2.7.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.7.0/nook-pro-v2.7.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.7.0/nook-developer-v2.7.0.zip) |
+| **Download 2.8.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.8.0/nook-lite-v2.8.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.8.0/nook-pro-v2.8.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.8.0/nook-developer-v2.8.0.zip) |
 
 All three are free and open source. Install only one: each edition includes everything in the previous one.
 
@@ -60,8 +60,8 @@ All three are free and open source. Install only one: each edition includes ever
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| JavaScript code, uncompressed | 20 KB | 29 KB | 64 KB |
-| Full `.zip` download | 75 KB | 79 KB | 119 KB |
+| JavaScript code, uncompressed | 20 KB | 29 KB | 70 KB |
+| Full `.zip` download | 75 KB | 79 KB | 121 KB |
 
 The `.zip` weighs more than the code because it includes the block list (about 41 KB compressed), the license and the icons. That list is not code: the browser reads it.
 
@@ -139,7 +139,7 @@ It acts on the video that is playing or, if none is, on the largest one. It does
 | **Autoplay** | Videos and audio don't start until you interact. YouTube, Twitch and video calls are excluded. |
 | **Contador** (Counter) | Shows on the icon how many requests were blocked on the page. |
 | **Permitir anuncios** (Allow ads) on a site | Turns off only ad blocking there. The other tweaks stay on. |
-| **Apariencia** (Appearance) | Any color, a background image with adjustable visibility, high contrast, three switch shapes and four panel sizes: 0.75×, 1×, 1.25× and 1.5×. |
+| **Apariencia** (Appearance) | Any color, a background image or GIF with adjustable position, zoom and visibility, high contrast, three switch shapes and four panel sizes: 0.75×, 1×, 1.25× and 1.5×. |
 
 <br>
 

@@ -215,7 +215,7 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       assert.equal(await lang(), "en,en");
       assert.equal(await panel.textContent("#pause"), "Pause here");
       // Lo que queda igual tiene que ser un nombre propio o una palabra común a los dos idiomas.
-      const same = new Set(["Cookies", "YouTube", "Twitch", "Video", "Autoplay", "Tweaks", "Color", "Normal", "Español", "English", "Ctrl+Enter", "sitio.test"]);
+      const same = new Set(["Cookies", "YouTube", "Twitch", "Video", "Autoplay", "Tweaks", "Color", "Zoom", "Normal", "Español", "English", "Ctrl+Enter", "sitio.test"]);
       assert.deepEqual(en.filter((x) => es.includes(x) && /[a-z]{2}/i.test(x) && !same.has(x) && !x.startsWith("Nook ")), []);
       await panel.reload();
       await panel.locator("#site").waitFor();
@@ -922,6 +922,81 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     await until(() => panel.evaluate(() => /No se pudo/.test(document.getElementById("bgNote").textContent)));
   });
 
+  await t.test("Imagen de fondo: se mueve, se acerca, se recuerda, y alto contraste avisa que la oculta", async () => {
+    const fit = () => panel.evaluate(() => localStorage.bgFit.split(" ").map(Number));
+    const note = () => panel.textContent("#bgNote");
+    await panel.evaluate(() => { localStorage.removeItem("contrast"); localStorage.tab = "tweaks"; });
+    await panel.reload();
+    await panel.bringToFront();
+    await panel.click("#customBtn");
+    await panel.setInputFiles("#bgFile", path.join(ROOT, "assets/popup-light.png"));
+    await panel.locator("#adjustArea").waitFor(); // al elegirla se abre Ajustar
+    const [ratio, ...start] = await fit();
+    assert.deepEqual([ratio, start], [1.0135, [0.5, 0.5, 1]]);
+    const covers = () => panel.evaluate(() => {
+      const [a, b] = [bgImg, bgImg.firstElementChild].map((e) => e.getBoundingClientRect());
+      return b.left <= a.left + 1 && b.top <= a.top + 1 && b.right >= a.right - 1 && b.bottom >= a.bottom - 1;
+    });
+    assert(await covers(), "de entrada cubre el panel");
+    await panel.click("#zoomIn");
+    await panel.click("#zoomIn");
+    assert.equal((await fit())[3], 1.21);
+    const box = await panel.locator("#adjustArea").boundingBox();
+    const at = () => panel.evaluate(() => { const r = bgImg.firstElementChild.getBoundingClientRect(); return [r.left, r.top]; });
+    const [x, y] = [box.x + 100, box.y + 100];
+    const p0 = await at();
+    await panel.mouse.move(x, y);
+    await panel.mouse.down();
+    await panel.mouse.move(x + 20, y + 15, { steps: 4 });
+    await panel.mouse.up();
+    const p1 = await at();
+    assert.deepEqual([p1[0] - p0[0], p1[1] - p0[1]].map(Math.round), [20, 15], "sigue al cursor");
+    await panel.mouse.down();
+    await panel.mouse.move(x + 2000, y + 2000);
+    await panel.mouse.up();
+    assert(await covers(), "no se sale del borde");
+    await panel.mouse.move(x, y);
+    await panel.mouse.wheel(0, 2000);
+    await until(async () => (await fit())[3] === 0.3, "la rueda aleja, con tope");
+    const kept = await fit();
+    await panel.click("#adjustDone");
+    assert(await panel.isVisible("#customize"), "vuelve a Personalizar");
+    await panel.reload();
+    assert.deepEqual([await fit(), await panel.evaluate(() => document.documentElement.style.getPropertyValue("--img-zoom"))], [kept, "0.3"]);
+    await panel.click("#customBtn");
+    await panel.click("#bgAdjust");
+    await panel.click("#adjustReset");
+    assert.deepEqual((await fit()).slice(1), [0.5, 0.5, 1]);
+    await panel.click("#adjustDone");
+    await panel.click("#contrast");
+    assert.match(await note(), /Alto contraste oculta la imagen/);
+    assert(!(await panel.isVisible("#bgAdjust")));
+    await panel.click("#contrast");
+    assert.equal(await note(), "");
+  });
+
+  await t.test("Imagen de fondo: un GIF se anima, y queda fijo si el sistema reduce el movimiento", async () => {
+    const buffer = Buffer.from("R0lGODlhCAAEAIcAAP8AAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAACAAEAAAIDAABCBxIsKDBgwQDAgAh+QQACgAAACwAAAAACAAEAIf/AAAAAP8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIDAADCBxIsKDBgwQDAgA7", "base64");
+    const moving = () => panel.evaluate(() => getComputedStyle(bgImg.firstElementChild).backgroundImage.startsWith('url("blob:'));
+    await panel.setInputFiles("#bgFile", { name: "a.gif", mimeType: "image/gif", buffer });
+    await until(moving, "se ve animado");
+    await panel.reload();
+    await until(moving, "también al reabrir");
+    await panel.emulateMedia({ reducedMotion: "reduce" });
+    await panel.reload();
+    await new Promise((r) => setTimeout(r, 300));
+    assert(!(await moving()));
+    await panel.click("#customBtn");
+    assert.match(await panel.textContent("#bgNote"), /animaciones reducidas/);
+    await panel.emulateMedia({ reducedMotion: null });
+    await panel.click("#bgClear");
+    await until(() => panel.evaluate(async () => !(await caches.has("nook")) && !localStorage.bg && !localStorage.bgAnim && !localStorage.bgFit), "Quitar borra todo");
+    await panel.setInputFiles("#bgFile", path.join(ROOT, "extension/icons/128.png"));
+    await until(() => panel.evaluate(() => !!localStorage.bgFit));
+    assert(!(await panel.evaluate(() => localStorage.bgAnim)), "una foto no queda como animación");
+    await panel.reload();
+  });
+
   await t.test("Pestañas: las visibles quedan juntas desde la izquierda", async () => {
     const gaps = () => panel.evaluate(() => {
       const nav = document.querySelector("nav");
@@ -957,7 +1032,7 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
         await panel.reload();
         const r = await panel.evaluate(() => {
           const body = document.body.getBoundingClientRect();
-          const out = [...document.querySelectorAll("body *")].filter((e) => e.checkVisibility() && (e.getBoundingClientRect().right > body.right + 1 || (e.matches("label, nav button") && e.scrollWidth > e.clientWidth)));
+          const out = [...document.querySelectorAll("body *")].filter((e) => !e.closest("#bgImg") && e.checkVisibility() && (e.getBoundingClientRect().right > body.right + 1 || (e.matches("label, nav button") && e.scrollWidth > e.clientWidth)));
           return { width: body.width, out: out.map((e) => e.id || e.textContent.trim()), room: document.querySelector("#tab-tweaks .tiles").getBoundingClientRect().width };
         });
         assert.deepEqual(r, { width: 300 * scale, out: [], room: 276 * scale }, JSON.stringify({ scale, bg: !!look.bg, contrast: look.contrast }));

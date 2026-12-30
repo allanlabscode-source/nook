@@ -46,7 +46,7 @@ h2 { margin: 12px 0 4px; font-size: 13px; font-weight: 600; }
 #customBtn, .link { padding: 0; border: 0; background: none; color: var(--dim); font: inherit; min-height: 24px; cursor: pointer; }
 #customBtn { margin-left: auto; }
 #customBtn:hover, .link:hover { color: var(--fg); text-decoration: underline; }
-.customizing > :not(header, #customize), .off { display: none !important; }
+.customizing > :not(header, #customize, #bgImg, #adjust), .off { display: none !important; }
 
 /* Interruptores: cada uno es una ficha. La perilla es la "n" del logo: hueca a la izquierda, llena a la derecha. */
 ul { list-style: none; margin: 0; padding: 0; }
@@ -186,14 +186,38 @@ body:not(.customizing) #customBtn:is(:hover, :focus-visible) { background: color
   --dim: var(--fg);
   --veil: color-mix(in srgb, var(--bg) 78%, transparent);
 }
-[data-bg]:not([data-contrast]) body::before {
-  content: "";
+#bgImg { display: none; }
+[data-bg]:not([data-contrast]) #bgImg {
+  display: block;
+  container-type: size;
+  overflow: hidden;
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--img) center / cover;
   opacity: var(--img-show);
 }
+/* Con zoom 1 la imagen cubre justo el panel. --img-x y --img-y van de 0 a 1, de un borde al otro. */
+#bgImg > div {
+  position: absolute;
+  top: calc(var(--img-y) * 100%);
+  left: calc(var(--img-x) * 100%);
+  width: calc(max(100cqw, 100cqh * var(--img-ratio)) * var(--img-zoom));
+  aspect-ratio: var(--img-ratio);
+  transform: translate(calc(var(--img-x) * -100%), calc(var(--img-y) * -100%));
+  background: var(--img) center / cover;
+}
+/* Ajustar la imagen: se ve sola, a todo el panel, y se arrastra. */
+.adjusting > :not(#bgImg, #adjust) { display: none !important; }
+.adjusting > #bgImg { opacity: 1 !important; }
+#adjust { display: flex; flex-direction: column; height: 400px; margin: 0 !important; padding: 0 !important; background: none !important; }
+#adjustArea { flex: 1; border-radius: 8px; cursor: grab; touch-action: none; }
+#adjustArea:active { cursor: grabbing; }
+#adjustArea:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
+#adjustBar { padding: 8px 12px 4px; border-radius: 8px; background: var(--bg); }
+#adjustBar .line { border: 0; }
+#adjustBar .line > :first-child { margin-right: 0; }
+#adjustBar .link { margin-right: auto !important; }
+#zoom { flex: 1; min-width: 0; }
 [data-bg]:not([data-contrast]) body { padding: 4px; } /* compensa el margen interior del velo: el texto conserva su ancho */
 [data-bg]:not([data-contrast]) :is(header, nav, body > section) { background: var(--veil); }
 [data-bg]:not([data-contrast]) header { margin-bottom: 8px; padding: 6px 8px; border-radius: 8px; }
@@ -216,6 +240,7 @@ nav button { flex: none; padding: 4px 2px 8px; border: 0; border-bottom: 2px sol
 nav button:hover { color: var(--fg); }
 nav button[aria-current=true] { border-color: var(--accent); color: var(--fg); }
 
+.line .btn { width: auto; margin: 0; }
 .line ~ .line, #shown { border-top: 1px solid var(--rule); }
 label.line { cursor: pointer; }
 label.line:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px; border-radius: 6px; }

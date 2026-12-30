@@ -15,7 +15,7 @@ Todo queda en tu navegador (`chrome.storage.local` y el almacenamiento local del
 | Sitios con anuncios permitidos (Developer) | No bloquear anuncios en ellos |
 | Qué opciones ocultaste en el panel | Mantenerlas ocultas |
 | Perfiles, últimas 10 operaciones de la calculadora, colores recogidos y aspecto del panel (Developer) | Recordarlos |
-| Imagen de fondo que elijas, en una copia reducida y sin metadatos (Developer) | Mostrarla en el panel |
+| Imagen de fondo que elijas, en una copia reducida y sin metadatos; si es una animación, también el archivo original (Developer) | Mostrarla en el panel |
 | Notas, con la dirección, el título y la hora de la página donde las guardaste (Developer) | Mostrártelas |
 
 Las notas se guardan sin cifrar: quien use tu perfil del navegador puede leerlas. No anotes contraseñas.
