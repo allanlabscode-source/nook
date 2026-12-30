@@ -885,7 +885,12 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     assert.deepEqual([await panel.inputValue("#calcIn"), await panel.textContent("#calcOut")], ["5", "2+3 ="]);
     await dismiss();
     await panel.click("#customBtn");
+    assert(!(await panel.isVisible("#customList")), "la lista viene plegada");
+    assert(await panel.evaluate(() => document.body.offsetHeight) < 450, "Personalizar cabe sin desplazarse");
+    await panel.click("#shown summary");
+    assert.equal(await panel.textContent("#shownCount"), "17 de 17");
     await panel.click("#customList input >> nth=0");
+    assert.equal(await panel.textContent("#shownCount"), "16 de 17");
     assert.match(await notice(), /No hay espacio/);
     await panel.click("#customBtn");
     await dismiss();
@@ -924,7 +929,7 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
       const b = [...document.querySelectorAll("nav button:not(.off)")].map((e) => e.getBoundingClientRect());
       return b.map((r, i) => Math.round(r.left - (i ? b[i - 1].right : start)));
     });
-    assert.deepEqual(await gaps(), [0, 2, 2, 2, 2]);
+    assert.deepEqual(await gaps(), [0, 4, 4, 4, 4]);
     const steady = await panel.evaluate(() => ["0.75", "1", "1.25", "1.5"].map((z) => {
       document.documentElement.style.zoom = z;
       const nav = document.querySelector("nav"), b = [...nav.children], lefts = new Set();
@@ -939,7 +944,7 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     assert.deepEqual(steady, Array(4).fill([1, true, true]), "no se corren al cambiar, el borde cierra y Útiles cabe");
     await panel.evaluate(() => (localStorage.hiddenRows = '["tab-profiles","tab-notes","tab-calc"]'));
     await panel.reload();
-    assert.deepEqual(await gaps(), [0, 2]);
+    assert.deepEqual(await gaps(), [0, 4]);
     await panel.evaluate(() => localStorage.removeItem("hiddenRows"));
     await panel.reload();
   });

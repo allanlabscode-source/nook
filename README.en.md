@@ -60,8 +60,8 @@ All three are free and open source. Install only one: each edition includes ever
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| JavaScript code, uncompressed | 20 KB | 29 KB | 63 KB |
-| Full `.zip` download | 75 KB | 79 KB | 118 KB |
+| JavaScript code, uncompressed | 20 KB | 29 KB | 64 KB |
+| Full `.zip` download | 75 KB | 79 KB | 119 KB |
 
 The `.zip` weighs more than the code because it includes the block list (about 41 KB compressed), the license and the icons. That list is not code: the browser reads it.
 
@@ -139,7 +139,7 @@ It acts on the video that is playing or, if none is, on the largest one. It does
 | **Autoplay** | Videos and audio don't start until you interact. YouTube, Twitch and video calls are excluded. |
 | **Contador** (Counter) | Shows on the icon how many requests were blocked on the page. |
 | **Permitir anuncios** (Allow ads) on a site | Turns off only ad blocking there. The other tweaks stay on. |
-| **Apariencia** (Appearance) | Any color, a background image with adjustable visibility, high contrast and four panel sizes: 0.75×, 1×, 1.25× and 1.5×. |
+| **Apariencia** (Appearance) | Any color, a background image with adjustable visibility, high contrast, three switch shapes and four panel sizes: 0.75×, 1×, 1.25× and 1.5×. |
 
 <br>
 
@@ -157,7 +157,7 @@ It acts on the video that is playing or, if none is, on the largest one. It does
       One click on the icon opens a list of switches. Nothing else.<br><br>
       No onboarding. Developer adds four tabs: Perfiles (Profiles), Notas (Notes), Calculadora (Calculator) and Útiles (Tools). The panel follows your system's light or dark theme, and changes apply instantly in open tabs.<br><br>
       Hover over a tweak to see exactly what it does.<br><br>
-      Too many options? <b>Personalizar</b> (Customize; in Developer, the “n” at the top right) removes what you don't use from the panel, without turning it off. You also choose the language there: Spanish or English.<br><br>
+      Too many options? <b>Personalizar</b> (Customize; in Developer, the settings icon at the top right) removes what you don't use from the panel, without turning it off. You also choose the language there: Spanish or English.<br><br>
       Does a site look wrong? <b>Pausar aquí</b> (Pause here) turns Nook off only there, network blocking included.
     </td>
   </tr>

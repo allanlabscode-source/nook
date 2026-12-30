@@ -51,6 +51,9 @@ document.getElementById("customList").append(...customizable.map(([key, el, name
     el.classList.toggle("off", !box.checked);
     box.checked ? hiddenRows.delete(key) : hiddenRows.add(key);
     keep("hiddenRows", JSON.stringify([...hiddenRows]));
+    // <dev>
+    countShown();
+    // </dev>
   };
   const label = document.createElement("label");
   const text = new Text();
@@ -60,7 +63,21 @@ document.getElementById("customList").append(...customizable.map(([key, el, name
   li.append(label);
   return li;
 }));
-const customText = () => (customBtn.textContent = tr(document.body.classList.contains("customizing") ? "Listo" : "Personalizar"));
+function customText() {
+  const on = document.body.classList.contains("customizing");
+  customBtn.textContent = tr(on ? "Listo" : "Personalizar");
+  // <dev>
+  customBtn.title = customBtn.ariaLabel = customBtn.textContent; // cerrado es solo un icono
+  document.querySelector(".brand").textContent = on ? tr("Personalizar") : "Nook Developer";
+  // </dev>
+}
+// <dev>
+function countShown() {
+  const shown = customizable.filter(([key]) => !hiddenRows.has(key)).length;
+  document.getElementById("shownCount").textContent = `${shown} ${tr("de")} ${customizable.length}`;
+}
+onLang(countShown);
+// </dev>
 onLang(customText);
 customBtn.addEventListener("click", () => {
   const on = document.body.classList.toggle("customizing");

@@ -60,8 +60,8 @@ Las tres son gratis y de código abierto. Instala solo una: cada edición incluy
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| Código JavaScript, sin comprimir | 20 KB | 29 KB | 63 KB |
-| Descarga `.zip` completa | 75 KB | 79 KB | 118 KB |
+| Código JavaScript, sin comprimir | 20 KB | 29 KB | 64 KB |
+| Descarga `.zip` completa | 75 KB | 79 KB | 119 KB |
 
 El `.zip` pesa más que el código porque trae la lista de bloqueo (unos 41 KB comprimida), la licencia y los iconos. Esa lista no es código: la lee el navegador.
 
@@ -139,7 +139,7 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
 | **Autoplay** | Los videos y audios no arrancan hasta que interactúas. YouTube, Twitch y las videollamadas quedan fuera. |
 | **Contador** | Muestra en el icono cuántas peticiones se bloquearon en la página. |
 | **Permitir anuncios en un sitio** | Apaga solo el bloqueo de anuncios ahí. Los demás tweaks siguen. |
-| **Apariencia** | Cualquier color, imagen de fondo con visibilidad ajustable, alto contraste y cuatro tamaños de panel: 0,75×, 1×, 1,25× y 1,5×. |
+| **Apariencia** | Cualquier color, imagen de fondo con visibilidad ajustable, alto contraste, tres formas de interruptor y cuatro tamaños de panel: 0,75×, 1×, 1,25× y 1,5×. |
 
 <br>
 
@@ -157,7 +157,7 @@ Actúa sobre el video que se está reproduciendo o, si ninguno suena, sobre el m
       Un clic en el icono abre una lista de interruptores. Nada más.<br><br>
       Sin onboarding. Developer añade cuatro pestañas: Perfiles, Notas, Calculadora y Útiles. El panel sigue el tema claro u oscuro de tu sistema, y los cambios se aplican al instante en las pestañas abiertas.<br><br>
       Pasa el cursor sobre un tweak para ver qué hace exactamente.<br><br>
-      ¿Demasiadas opciones? <b>Personalizar</b> (en Developer, la «n» arriba a la derecha) quita del panel lo que no uses, sin apagarlo. Ahí también eliges el idioma: español o inglés.<br><br>
+      ¿Demasiadas opciones? <b>Personalizar</b> (en Developer, el icono de ajustes arriba a la derecha) quita del panel lo que no uses, sin apagarlo. Ahí también eliges el idioma: español o inglés.<br><br>
       ¿Una web se ve mal? <b>Pausar aquí</b> apaga Nook solo ahí, bloqueo de red incluido.
     </td>
   </tr>

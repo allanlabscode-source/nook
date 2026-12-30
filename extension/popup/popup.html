@@ -15,34 +15,43 @@
     <button type="button" id="customBtn" aria-expanded="false" aria-controls="customize">Personalizar</button>
   </header>
   <section id="customize" hidden>
-    <div class="seg" role="radiogroup" aria-label="Idioma">
-      <label lang="es"><input type="radio" name="lang" value="es">Español</label>
-      <label lang="en"><input type="radio" name="lang" value="en">English</label>
-    </div>
+    <div class="line"><span>Idioma</span>
+      <div class="seg" role="radiogroup" aria-label="Idioma">
+        <label lang="es"><input type="radio" name="lang" value="es">Español</label>
+        <label lang="en"><input type="radio" name="lang" value="en">English</label>
+      </div></div>
     <!-- <dev> -->
-    <h2>Apariencia</h2>
-    <div class="line"><label for="accent">Color</label>
-      <button type="button" id="accentReset" class="link">Volver al verde</button>
-      <input type="color" id="accent"></div>
-    <div class="line"><label for="bgFile">Imagen de fondo</label>
-      <button type="button" id="bgClear" class="link">Quitar</button>
-      <button type="button" id="bgPick" class="btn">Elegir imagen</button>
-      <input type="file" id="bgFile" accept="image/*" hidden></div>
-    <div class="line" id="bgLine"><label for="bgShow">Visibilidad del fondo</label>
-      <input type="range" id="bgShow" min="10" max="100" step="5"></div>
-    <p id="bgNote" class="hint" role="status"></p>
-    <div id="scales" class="seg" role="radiogroup" aria-label="Tamaño del panel"></div>
     <div class="line"><span>Interruptores</span>
       <div class="seg" role="radiogroup" aria-label="Interruptores">
         <label><input type="radio" name="switch" value="arco">Arco</label>
         <label><input type="radio" name="switch" value="luz">Luz</label>
         <label><input type="radio" name="switch" value="tecla">Tecla</label>
       </div></div>
-    <div class="tiles"><label><input type="checkbox" id="contrast">Alto contraste</label></div>
+    <div class="line"><span>Tamaño</span>
+      <div id="scales" class="seg" role="radiogroup" aria-label="Tamaño del panel"></div></div>
+    <div class="line"><label for="accent">Color</label>
+      <button type="button" id="accentReset" class="link">Volver al verde</button>
+      <input type="color" id="accent"></div>
+    <div class="line"><label for="bgFile">Imagen de fondo</label>
+      <button type="button" id="bgClear" class="link">Quitar</button>
+      <button type="button" id="bgPick" class="link">Elegir imagen</button>
+      <input type="file" id="bgFile" accept="image/*" hidden></div>
+    <div class="line" id="bgLine"><label for="bgShow">Visibilidad del fondo</label>
+      <input type="range" id="bgShow" min="10" max="100" step="5"></div>
+    <p id="bgNote" class="hint" role="status"></p>
+    <label class="line"><span>Alto contraste</span><input type="checkbox" id="contrast" class="switch"></label>
+    <details id="shown">
+      <summary>
     <!-- </dev> -->
     <h2>Qué se ve en el panel</h2>
+    <!-- <dev> -->
+      <small id="shownCount"></small></summary>
+    <!-- </dev> -->
     <p class="hint">Lo que ocultes sigue funcionando igual.</p>
     <ul id="customList" class="checks"></ul>
+    <!-- <dev> -->
+    </details>
+    <!-- </dev> -->
   </section>
   <!-- <dev> -->
   <nav aria-label="Secciones">

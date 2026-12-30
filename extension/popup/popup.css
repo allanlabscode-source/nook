@@ -64,7 +64,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .tiles label:hover { background: var(--hover); }
 .tiles label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px; }
-.tiles input {
+:is(.tiles input, .switch) {
   position: relative;
   flex: none;
   width: 26px;
@@ -77,7 +77,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   outline: none;
   cursor: pointer;
 }
-.tiles input::after {
+:is(.tiles input, .switch)::after {
   content: "";
   position: absolute;
   top: 3px;
@@ -89,8 +89,8 @@ ul { list-style: none; margin: 0; padding: 0; }
   border-width: 2.5px 2.5px 0;
   border-radius: 5px 5px 0 0;
 }
-.tiles input:checked { background: var(--accent); }
-.tiles input:checked::after { border-color: var(--ink, var(--tile)); border-radius: 5px 5px 1.5px 1.5px; background: var(--ink, var(--tile)); transform: translateX(10px); }
+:is(.tiles input, .switch):checked { background: var(--accent); }
+:is(.tiles input, .switch):checked::after { border-color: var(--ink, var(--tile)); border-radius: 5px 5px 1.5px 1.5px; background: var(--ink, var(--tile)); transform: translateX(10px); }
 .paused .tiles li { opacity: .55; }
 /* Solo se mueve cuando hay cursor o foco: así abrir el panel no anima todo a la vez. */
 @media (prefers-reduced-motion: no-preference) {
@@ -120,12 +120,15 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn:hover:enabled { background: var(--hover); }
 .btn.on { border-color: var(--accent); }
 
-.seg { display: flex; margin: 4px 0 8px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.seg label { position: relative; flex: 1; padding: 5px 0; text-align: center; }
-.seg label + label { border-left: 1px solid var(--line); }
+/* Personalizar: una fila por ajuste, con el nombre a la izquierda y el control a la derecha. */
+.line { display: flex; align-items: center; gap: 8px; min-height: 41px; }
+.line > :first-child { margin-right: auto; }
+.seg { display: flex; padding: 2px; border-radius: 7px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.seg label { position: relative; padding: 3px 8px; border: 1px solid transparent; border-radius: 5px; color: var(--dim); }
 .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.seg label:has(:checked) { background: var(--fg); color: var(--bg); }
-.seg label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+.seg label:hover { color: var(--fg); }
+.seg label:has(:checked) { border-color: var(--line); background: var(--tile); color: var(--fg); }
+.seg label:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px; }
 
 /* Sitio actual */
 #site { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: 12px; }
@@ -135,23 +138,35 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* <dev> */
 /* Lo propio de Developer. */
 :root {
-  /* La "n" del logo, con sus proporciones y sus pies redondos, en 16 × 19. */
-  --n: path("M0 17V8a8 8 0 0 1 16 0v9a2 2 0 0 1-4 0V8a4 4 0 0 0-8 0v9a2 2 0 0 1-4 0z");
   /* Tecla: relleno, texto encima y canto. Con un color propio, theme.js cambia --key e --ink. */
   --key: #0a7d58;
   --ink: #fff;
   --edge: #a9abb5;
 }
 @media (prefers-color-scheme: dark) { :root { --key: #34d399; --ink: #10231b; --edge: #121317; } }
-/* Personalizar es la "n": el texto sigue ahí, sin tamaño. El margen negativo alinea el trazo, no el botón, con el borde del panel. */
-#customBtn { width: 24px; height: 24px; margin-right: -4px; padding: 2px 4px; border-radius: 6px; font-size: 0; }
-#customBtn::before { content: ""; display: block; height: 19px; background: currentColor; clip-path: var(--n); }
-#customBtn:is(:hover, :focus-visible, [aria-expanded=true]) { background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); }
+/* Personalizar es un icono, con el texto sin tamaño. Abierto, es el botón Listo. */
+header { min-height: 36px; }
+#customBtn { height: 28px; border-radius: 6px; }
+body:not(.customizing) #customBtn { width: 28px; margin-right: -5px; font-size: 0; }
+body:not(.customizing) #customBtn::before {
+  content: "";
+  display: block;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M2.5 5.5h6M13.5 5.5h2M2.5 12.5h2M9.5 12.5h6'/%3E%3Ccircle cx='11' cy='5.5' r='2.3'/%3E%3Ccircle cx='7' cy='12.5' r='2.3'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+body:not(.customizing) #customBtn:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--fg) 9%, transparent); }
+.customizing #customBtn { padding: 0 12px; border: 1px solid var(--line); background: var(--tile); color: var(--fg); }
+.customizing #customBtn:hover { background: var(--hover); text-decoration: none; }
+/* Acciones secundarias: el subrayado fino dice que se pulsan. */
+.link { text-decoration: underline 1px var(--line); text-underline-offset: 3px; }
+.link:hover { text-decoration: underline 1px; }
+::placeholder { color: var(--dim); opacity: 1; }
 /* Otros interruptores, a elegir en Personalizar. Luz: prendida con halo, o solo el anillo. */
-[data-switch=luz] .tiles input { width: 18px; border-radius: 50%; background: none; }
-[data-switch=luz] .tiles input:checked { background: color-mix(in srgb, var(--accent) 26%, transparent); }
-[data-switch=luz] .tiles input::after { inset: 4px; width: auto; height: auto; border: 1.5px solid var(--dim); border-radius: 50%; }
-[data-switch=luz] .tiles input:checked::after { border: 1px solid color-mix(in srgb, var(--fg) 30%, var(--accent)); background: var(--accent); transform: none; }
+[data-switch=luz] :is(.tiles input, .switch) { width: 18px; border-radius: 50%; background: none; }
+[data-switch=luz] :is(.tiles input, .switch):checked { background: color-mix(in srgb, var(--accent) 26%, transparent); }
+[data-switch=luz] :is(.tiles input, .switch)::after { inset: 4px; width: auto; height: auto; border: 1.5px solid var(--dim); border-radius: 50%; }
+[data-switch=luz] :is(.tiles input, .switch):checked::after { border: 1px solid color-mix(in srgb, var(--fg) 30%, var(--accent)); background: var(--accent); transform: none; }
 /* Tecla: la ficha entera es el botón. Levantada está apagada; hundida y a color, encendida. */
 [data-switch=tecla] .tiles input { position: absolute; opacity: 0; }
 [data-switch=tecla] .tiles label { position: relative; justify-content: center; border-color: var(--edge); box-shadow: 0 3px 0 var(--edge); }
@@ -185,30 +200,37 @@ ul { list-style: none; margin: 0; padding: 0; }
 [data-bg]:not([data-contrast]) nav { padding: 0 4px; border-radius: 8px; }
 [data-bg]:not([data-contrast]) body > section { margin-top: 8px; padding: 8px; border-radius: 8px; }
 
-#adsSite { flex-basis: 100%; text-align: right; }
-#adsSite:is(:hover, :focus-visible) { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
-.actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 8px; }
+#site { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+#pause { grid-area: 1 / 2 / span 2; }
+#adsSite { grid-column: 1; justify-self: start; }
+#site:not(:has(#adsSite:not([hidden], .off))) #pause { grid-row: 1; }
+.actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
 #toast { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 6px 12px; border-radius: 6px; background: var(--fg); color: var(--bg); }
 .customizing > #toast:not([hidden]) { display: flex !important; } /* si Personalizar no puede guardar, el aviso se ve */
 #toast .link { color: inherit; font-weight: 600; text-decoration: underline; }
 body.side { width: auto; }
 
-nav { display: flex; gap: 2px; margin-bottom: 12px; box-shadow: inset 0 -1px var(--rule); } /* no es un borde: el de la pestaña activa cae justo encima en cualquier escala */
+nav { display: flex; gap: 4px; margin-bottom: 12px; box-shadow: inset 0 -1px var(--rule); } /* no es un borde: el de la pestaña activa cae justo encima en cualquier escala */
 nav:not(:has(button:not(.off, [data-tab=tweaks]))) { display: none; } /* solo queda Tweaks */
-nav button { flex: none; padding: 4px 2px 6px; border-radius: 6px 6px 0 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--dim); font: inherit; cursor: pointer; }
+nav button { flex: none; padding: 4px 2px 8px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--dim); font: inherit; cursor: pointer; }
 nav button:hover { color: var(--fg); }
-/* El fondo de la pestaña activa sube desde abajo. */
-nav button { position: relative; overflow: hidden; isolation: isolate; }
-nav button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--accent) 14%, transparent); transform: translateY(100%); }
-nav button[aria-current=true]::before { transform: none; }
-@media (prefers-reduced-motion: no-preference) { nav:is(:hover, :focus-within) button::before { transition: transform 140ms cubic-bezier(.2, 0, 0, 1); } }
-nav button[aria-current=true] { border-color: var(--accent); color: var(--fg); -webkit-text-stroke: .4px; } /* negrita que no cambia el ancho: las demás no se corren */
+nav button[aria-current=true] { border-color: var(--accent); color: var(--fg); }
 
-.line { display: flex; align-items: center; gap: 8px; min-height: 36px; }
-.line > :first-child { margin-right: auto; }
-.line .btn { width: auto; margin: 0; }
-.line .seg { width: 170px; margin: 0; }
-input[type=color] { width: 44px; height: 26px; padding: 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--tile); cursor: pointer; }
+.line ~ .line, #shown { border-top: 1px solid var(--rule); }
+label.line { cursor: pointer; }
+label.line:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px; border-radius: 6px; }
+#shown { border-bottom: 1px solid var(--rule); }
+#shown[open] { padding-bottom: 8px; }
+#shown summary { display: flex; align-items: center; min-height: 41px; cursor: pointer; }
+#shown summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; border-radius: 6px; }
+#shown h2 { flex: 1; margin: 0; font-weight: 400; }
+#shown small { font-size: inherit; color: var(--dim); }
+#shown summary::after { content: ""; width: 6px; height: 6px; margin: -4px 4px 0 11px; border: solid; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+#shown[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+#customize .ver { display: block; margin-top: 12px; }
+input[type=color] { width: 44px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; cursor: pointer; overflow: hidden; }
+::-webkit-color-swatch-wrapper { padding: 0; }
+::-webkit-color-swatch { border: 0; }
 input[type=range] { width: 120px; accent-color: var(--fg); }
 #tab-tools label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 #tables summary { min-height: 24px; cursor: pointer; }
@@ -235,7 +257,6 @@ textarea { display: block; width: 100%; resize: vertical; }
 
 #profileList li { display: flex; align-items: center; gap: 8px; }
 .pick[aria-pressed=true] { font-weight: 600; }
-.pick[aria-pressed=true]::before { content: ""; display: inline-block; zoom: .55; width: 16px; height: 19px; margin-right: 10px; background: var(--accent); clip-path: var(--n); }
 #profileForm { display: flex; gap: 8px; margin-top: 8px; }
 #profileForm input { flex: 1; min-width: 0; }
 #profileForm .btn { width: auto; margin: 0; }

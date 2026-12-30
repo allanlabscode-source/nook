@@ -35,7 +35,8 @@ const EN = {
   "Bloquear anuncios": "Block ads",
   "Apaga solo el bloqueo de anuncios en este sitio y recarga la página": "Turns off only ad blocking on this site and reloads the page",
   // Apariencia
-  "Apariencia": "Appearance",
+  "Tamaño": "Size",
+  "de": "of",
   "Volver al verde": "Back to green",
   "Imagen de fondo": "Background image",
   "Quitar": "Remove",
@@ -62,6 +63,7 @@ const EN = {
   "Nombre del perfil": "Profile name",
   "Guardar": "Save",
   "Actualizar": "Update",
+  "En uso": "In use",
   "encendido": "on",
   "encendidos": "on",
   "perfil": "profile",

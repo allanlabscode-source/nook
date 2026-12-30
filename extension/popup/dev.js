@@ -3,7 +3,8 @@ const $ = (id) => document.getElementById(id);
 const store = chrome.storage.local;
 const activeTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
 
-onLang(() => (customBtn.title = customBtn.ariaLabel = tr("Personalizar"))); // aquí es un icono
+$("ver").prepend("Nook Developer ");
+$("customize").append($("ver")); // la versión va al pie de Personalizar
 
 // --- Pestañas ---
 const tabs = [...document.querySelectorAll("nav button")];
@@ -55,9 +56,10 @@ async function renderProfiles() {
     use.textContent = p.name;
     const n = document.createElement("small");
     const count = KEYS.filter((k) => p.set[k]).length;
-    n.textContent = count + " " + tr(count === 1 ? "encendido" : "encendidos");
+    const inUse = KEYS.every((k) => (p.set[k] ?? r[k]) === r[k]);
+    n.textContent = (inUse ? tr("En uso") + ", " : "") + count + " " + tr(count === 1 ? "encendido" : "encendidos");
     use.append(n);
-    use.setAttribute("aria-pressed", KEYS.every((k) => (p.set[k] ?? r[k]) === r[k]));
+    use.setAttribute("aria-pressed", inUse);
     use.onclick = () => store.set(p.set);
     li.append(use, deleteButton(tr("perfil") + " " + p.name, async () => {
       if (!(await saveProfiles((all) => all.filter((x) => x.name !== p.name)))) return;

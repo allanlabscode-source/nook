@@ -9,6 +9,12 @@ Lo que no indica edición vale para las tres.
 - **Interruptores**: la «n» de Nook ahora se desliza, hueca si está apagado y llena si está encendido. Las fichas quedan neutras.
 - **Forma de los interruptores** (Developer): elige Arco, Luz o Tecla en Personalizar.
 
+**Mejorado** (Developer)
+- **Personalizar**: una fila por ajuste, con la lista de lo que se ve plegada. Se abre desde un icono de ajustes y se cierra con Listo.
+- **Pestañas**: más separadas, y la activa lleva solo el subrayado.
+- **Permitir anuncios** queda bajo el nombre del sitio, y las acciones secundarias van subrayadas.
+- **Perfiles**: el activo dice "En uso".
+
 ## 2.6.1
 
 **Corregido**
