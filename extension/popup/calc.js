@@ -65,6 +65,7 @@ const plain = (v) => v.toLocaleString("es-CL", { maximumFractionDigits: 10, useG
   const hist = document.getElementById("calcHist");
   const clear = document.getElementById("calcClear");
   const history = () => JSON.parse(localStorage.calcHist || "[]");
+  let error = "";
   let done = false; // recién calculado: un número empieza otra cuenta, un operador sigue con el resultado
 
   function live() {
@@ -88,7 +89,7 @@ const plain = (v) => v.toLocaleString("es-CL", { maximumFractionDigits: 10, useG
       const b = document.createElement("button");
       b.type = "button";
       b.className = "pick";
-      b.title = "Usar este resultado";
+      b.title = tr("Usar este resultado");
       b.textContent = pretty(res);
       const s = document.createElement("small");
       s.textContent = op;
@@ -111,7 +112,7 @@ const plain = (v) => v.toLocaleString("es-CL", { maximumFractionDigits: 10, useG
       done = true;
       renderHist();
     } catch (err) {
-      out.textContent = err.message;
+      out.textContent = tr((error = err.message));
       out.classList.add("err");
     }
   });
@@ -139,13 +140,14 @@ const plain = (v) => v.toLocaleString("es-CL", { maximumFractionDigits: 10, useG
   document.getElementById("calcCopy").addEventListener("click", async (e) => {
     try {
       await navigator.clipboard.writeText(plain(calc(input.value)));
-      e.target.textContent = "Copiado";
-      setTimeout(() => (e.target.textContent = "Copiar"), 1200);
+      e.target.firstChild.data = tr("Copiado");
+      setTimeout(() => (e.target.firstChild.data = tr("Copiar")), 1200);
     } catch {}
   });
   clear.addEventListener("click", () => { localStorage.removeItem("calcHist"); renderHist(); });
 
   input.value = localStorage.calc || "";
   live();
-  renderHist();
+  onLang(renderHist);
+  onLang(() => { if (out.classList.contains("err")) out.textContent = tr(error); });
 })();

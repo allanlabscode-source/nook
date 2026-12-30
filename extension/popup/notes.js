@@ -15,16 +15,15 @@ function flash() {
 // Aviso al pie, durante 6 segundos. Lo que se borre mientras se ve se acumula, y Deshacer lo recupera todo.
 // Cada "undo" devuelve true si pudo guardar; si no, queda pendiente para reintentar.
 let toastTimer;
+let toastText = "";
 let undos = [];
-function notify(text, undo) {
-  clearTimeout(toastTimer);
-  if (undo) undos.push(undo);
-  toast.replaceChildren(text);
+function drawToast() {
+  toast.replaceChildren(tr(toastText));
   if (undos.length) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "link";
-    b.textContent = undos.length > 1 ? `Deshacer (${undos.length})` : "Deshacer";
+    b.textContent = tr("Deshacer") + (undos.length > 1 ? ` (${undos.length})` : "");
     b.onclick = async () => {
       clearTimeout(toastTimer);
       toast.hidden = true;
@@ -36,6 +35,13 @@ function notify(text, undo) {
     };
     toast.append(b);
   }
+}
+onLang(drawToast);
+function notify(text, undo) {
+  clearTimeout(toastTimer);
+  if (undo) undos.push(undo);
+  toastText = text;
+  drawToast();
   toast.hidden = false;
   toastTimer = setTimeout(() => {
     toast.hidden = true;
@@ -47,8 +53,8 @@ function deleteButton(what, fn) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "link";
-  b.textContent = "Borrar";
-  b.ariaLabel = "Borrar " + what;
+  b.textContent = tr("Borrar");
+  b.ariaLabel = tr("Borrar") + " " + what;
   b.onclick = async (e) => {
     if (e.detail > 1) return; // el segundo clic de un doble clic caería en el elemento siguiente
     await fn();
@@ -104,7 +110,7 @@ function renderNotes() {
     const li = document.createElement("li");
     const text = document.createElement("textarea");
     text.value = n.text;
-    text.setAttribute("aria-label", "Nota");
+    text.setAttribute("aria-label", tr("Nota"));
     text.addEventListener("input", () => {
       const all = readNotes();
       const mine = all.find((x) => x.id === n.id);
@@ -125,7 +131,7 @@ function renderNotes() {
     }
     const date = document.createElement("small");
     date.textContent = when(n.at);
-    foot.append(date, deleteButton("nota", () => {
+    foot.append(date, deleteButton(tr("nota"), () => {
       const all = readNotes();
       const i = all.findIndex((x) => x.id === n.id);
       if (i < 0) return renderNotes(); // ya la borró la otra vista
@@ -184,4 +190,4 @@ addEventListener("storage", (e) => {
   }
   if (e.key === "notes" && !(document.hasFocus() && document.activeElement?.closest("#noteList textarea"))) renderNotes();
 });
-moveOldNotes().finally(renderNotes);
+moveOldNotes().finally(() => onLang(renderNotes));

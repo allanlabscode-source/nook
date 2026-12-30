@@ -15,6 +15,10 @@
     <button type="button" id="customBtn" aria-expanded="false" aria-controls="customize">Personalizar</button>
   </header>
   <section id="customize" hidden>
+    <div class="seg" role="radiogroup" aria-label="Idioma">
+      <label lang="es"><input type="radio" name="lang" value="es">Español</label>
+      <label lang="en"><input type="radio" name="lang" value="en">English</label>
+    </div>
     <!-- <dev> -->
     <h2>Apariencia</h2>
     <div class="line"><label for="accent">Color</label>
@@ -150,6 +154,7 @@
   <!-- </dev> -->
 
   <script src="../defaults.js"></script>
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
   <!-- <dev> -->
   <script src="notes.js"></script>

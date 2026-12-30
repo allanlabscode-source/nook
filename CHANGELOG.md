@@ -2,6 +2,11 @@
 
 Lo que no indica edición vale para las tres.
 
+## Sin publicar
+
+**Nuevo**
+- **Idioma**: el panel puede verse en español o en inglés, desde Personalizar. Sigue en español mientras no lo cambies.
+
 ## 2.6.1
 
 **Corregido**

@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const store = chrome.storage.local;
 const activeTab = async () => (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
 
-customBtn.title = customBtn.ariaLabel = "Personalizar"; // aquí es un icono
+onLang(() => (customBtn.title = customBtn.ariaLabel = tr("Personalizar"))); // aquí es un icono
 
 // --- Pestañas ---
 const tabs = [...document.querySelectorAll("nav button")];
@@ -27,7 +27,7 @@ function show(name) {
   if (paused.some(covers)) return; // en pausa ya no se bloquea nada
   const off = adsOff.some(covers);
   const btn = $("adsSite");
-  btn.textContent = off ? "Bloquear anuncios" : "Permitir anuncios";
+  onLang(() => (btn.textContent = tr(off ? "Bloquear anuncios" : "Permitir anuncios")));
   btn.classList.toggle("on", off);
   btn.hidden = false;
 
@@ -55,11 +55,11 @@ async function renderProfiles() {
     use.textContent = p.name;
     const n = document.createElement("small");
     const count = KEYS.filter((k) => p.set[k]).length;
-    n.textContent = count + (count === 1 ? " encendido" : " encendidos");
+    n.textContent = count + " " + tr(count === 1 ? "encendido" : "encendidos");
     use.append(n);
     use.setAttribute("aria-pressed", KEYS.every((k) => (p.set[k] ?? r[k]) === r[k]));
     use.onclick = () => store.set(p.set);
-    li.append(use, deleteButton("perfil " + p.name, async () => {
+    li.append(use, deleteButton(tr("perfil") + " " + p.name, async () => {
       if (!(await saveProfiles((all) => all.filter((x) => x.name !== p.name)))) return;
       notify("Perfil borrado", () => saveProfiles((all) => {
         let { name } = p;
@@ -88,7 +88,7 @@ const sameName = (a, b) => a.toLowerCase() === b.toLowerCase();
 function syncProfileForm(profiles) {
   const name = $("profileName").value.trim();
   $("profileSave").disabled = !name;
-  $("profileSave").textContent = profiles.some((p) => sameName(p.name, name)) ? "Actualizar" : "Guardar";
+  $("profileSave").textContent = profiles.some((p) => sameName(p.name, name)) ? tr("Actualizar") : tr("Guardar");
 }
 
 $("profileName").addEventListener("input", async () => syncProfileForm((await store.get({ profiles: [] })).profiles));
@@ -113,7 +113,7 @@ chrome.storage.onChanged.addListener((c, a) => {
   if (c.colors) renderColors();
   if (c.profiles || KEYS.some((k) => c[k])) renderProfiles();
 });
-renderProfiles();
+onLang(renderProfiles);
 
 // --- Tablas a CSV ---
 // Se ejecuta dentro de la página, en cada marco. Sin índice: solo nombre y medidas. Con índice: las filas de esa tabla.
@@ -170,7 +170,7 @@ async function listTables() {
     found = res.flatMap((r) => (r.result || []).map((t, index) => ({ ...t, index, frameId: r.frameId })));
   } catch {} // chrome://, tienda de extensiones, visor de PDF: el navegador no deja leerlas
   $("tableEmpty").hidden = found.length > 0;
-  $("tableCount").textContent = found.length + (found.length === 1 ? " tabla" : " tablas");
+  $("tableCount").textContent = found.length + " " + tr(found.length === 1 ? "tabla" : "tablas");
   const size = (t) => t.rows * t.cols;
   const cut = found.map(size).sort((a, b) => b - a)[FEW - 1] ?? 0;
   let shown = 0;
@@ -180,9 +180,9 @@ async function listTables() {
     b.type = "button";
     b.className = "pick";
     b.title = t.name;
-    b.textContent = t.name || "Tabla " + (i + 1);
+    b.textContent = t.name || tr("Tabla") + " " + (i + 1);
     const n = document.createElement("small");
-    n.textContent = `${t.rows} filas × ${t.cols} columnas · descargar`;
+    n.textContent = `${t.rows} ${tr("filas")} × ${t.cols} ${tr("columnas")} · ${tr("descargar")}`;
     b.append(n);
     b.onclick = async () => {
       let rows;
@@ -204,18 +204,19 @@ async function listTables() {
   }));
   extra.forEach((li) => (li.hidden = true));
   $("tableMore").hidden = !extra.length;
-  $("tableMore").textContent = `Ver las ${found.length} tablas`;
+  $("tableMore").textContent = `${tr("Ver las")} ${found.length} ${tr("tablas")}`;
   $("tableMore").onclick = () => {
     extra.forEach((li) => (li.hidden = false));
     $("tableMore").hidden = true;
   };
 }
+onLang(() => { if (!$("tab-tools").hidden) listTables(); });
 $("csvSep").value = localStorage.csvSep || ";";
 $("csvSep").addEventListener("change", () => save("csvSep", $("csvSep").value));
 
 // --- Cuentagotas ---
 // Corre en la página: el panel se cierra al elegir y se llevaría el resultado.
-async function pickColor() {
+async function pickColor(copiedText, savedText) {
   // Si el panel se cierra con el cuentagotas ya abierto, el navegador lo cancela: primero, recuperar el foco.
   for (let i = 0; i < 40 && !document.hasFocus(); i++) await new Promise((r) => setTimeout(r, 25));
   let hex;
@@ -225,7 +226,7 @@ async function pickColor() {
   let copied = true;
   try { await navigator.clipboard.writeText(hex); } catch { copied = false; }
   const t = document.createElement("div");
-  t.textContent = hex + (copied ? " copiado" : " guardado en Nook");
+  t.textContent = hex + " " + (copied ? copiedText : savedText);
   t.style.cssText =
     "all:initial;position:fixed;top:16px;right:16px;z-index:2147483647;padding:10px 14px;border-radius:8px;" +
     `background:#111113;color:#ececf0;font:14px system-ui,sans-serif;border-left:14px solid ${hex}`;
@@ -240,7 +241,7 @@ $("pick").addEventListener("click", async () => {
     if (!/^https:/.test(tab?.url || "")) throw 0;
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => {} });
   } catch { return void ($("pickNote").hidden = false); }
-  chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pickColor });
+  chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pickColor, args: [tr("copiado"), tr("guardado en Nook")] });
   window.close();
 });
 
@@ -251,15 +252,15 @@ async function renderColors() {
     b.type = "button";
     b.className = "swatch";
     b.style.background = hex;
-    b.title = b.ariaLabel = "Copiar " + hex;
+    b.title = b.ariaLabel = tr("Copiar") + " " + hex;
     b.onclick = async () => {
       await navigator.clipboard.writeText(hex);
-      $("copied").textContent = hex + " copiado";
+      $("copied").textContent = hex + " " + tr("copiado");
     };
     return b;
   }));
 }
-renderColors();
+onLang(() => { renderColors(); $("copied").textContent = ""; });
 
 // --- Notas al lado ---
 $("noteSide").addEventListener("click", async () => {
@@ -275,18 +276,20 @@ $("accentReset").addEventListener("click", () => { localStorage.removeItem("acce
 syncAccent();
 
 // --- Imagen de fondo ---
+let bgError = "";
 // Se guarda reducida y recodificada: pesa poco, no lleva metadatos (ubicación, cámara) y no sale del navegador.
 const syncBg = () => {
   $("bgClear").hidden = $("bgLine").hidden = !localStorage.bg;
-  $("bgPick").textContent = localStorage.bg ? "Cambiar" : "Elegir imagen";
+  $("bgPick").textContent = tr(localStorage.bg ? "Cambiar" : "Elegir imagen");
   $("bgShow").value = localStorage.bgShow || 50;
+  $("bgNote").textContent = tr(bgError);
 };
 $("bgPick").addEventListener("click", () => $("bgFile").click());
 $("bgFile").addEventListener("change", async () => {
   const file = $("bgFile").files[0];
   $("bgFile").value = "";
   if (!file) return;
-  $("bgNote").textContent = "";
+  bgError = "";
   try {
     const img = await createImageBitmap(file);
     const k = Math.min(1, 900 / Math.max(img.width, img.height));
@@ -301,29 +304,29 @@ $("bgFile").addEventListener("change", async () => {
       r.readAsDataURL(blob);
     }));
   } catch {
-    $("bgNote").textContent = "No se pudo usar esa imagen. Prueba con un JPG, PNG o WebP.";
+    bgError = "No se pudo usar esa imagen. Prueba con un JPG, PNG o WebP.";
   }
   applyTheme();
   syncBg();
 });
 $("bgClear").addEventListener("click", () => { localStorage.removeItem("bg"); applyTheme(); syncBg(); });
 $("bgShow").addEventListener("input", () => { save("bgShow", $("bgShow").value); applyTheme(); });
-syncBg();
+onLang(syncBg);
 
 // --- Tamaño del panel ---
 const SCALES = { "0.75": "Compacto", 1: "Normal", 1.25: "Cómodo", 1.5: "Grande" };
-$("scales").replaceChildren(...Object.keys(SCALES).sort().map((v) => {
+onLang(() => $("scales").replaceChildren(...Object.keys(SCALES).sort().map((v) => {
   const l = document.createElement("label");
-  l.title = SCALES[v];
+  l.title = tr(SCALES[v]);
   const r = document.createElement("input");
   r.type = "radio";
   r.name = "scale";
-  r.ariaLabel = SCALES[v];
+  r.ariaLabel = tr(SCALES[v]);
   r.checked = (localStorage.scale || "1") === v;
   r.onchange = () => { save("scale", v); applyTheme(); };
-  l.append(r, v.replace(".", ",") + "×");
+  l.append(r, (lang === "en" ? v : v.replace(".", ",")) + "×");
   return l;
-}));
+})));
 
 $("contrast").checked = localStorage.contrast === "1";
 $("contrast").addEventListener("change", () => {

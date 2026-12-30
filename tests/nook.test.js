@@ -127,7 +127,7 @@ test("README: la versión y las descargas son las del manifiesto", () => {
 test("zip: cada edición lleva solo lo que usa", () => {
   const DEV = ["content/autoplay-ctrl.js", "content/autoplay.js", "popup/calc.js", "popup/dev.js", "popup/notes.js", "popup/theme.js"];
   const PRO = ["youtube", "twitch", "search", "floating", "motion", "videocontrol"].map((n) => `content/${n}.js`);
-  const LITE = ["background.js", "defaults.js", "popup/popup.js", ...["_toggle", "cosmetic", "cookies", "notif", "cleanurls", "page-ctrl"].map((n) => `content/${n}.js`)];
+  const LITE = ["background.js", "defaults.js", "popup/i18n.js", "popup/popup.js", ...["_toggle", "cosmetic", "cookies", "notif", "cleanurls", "page-ctrl"].map((n) => `content/${n}.js`)];
   for (const [edition, js] of Object.entries({ "nook-lite": LITE, "nook-pro": [...LITE, ...PRO], "nook-developer": [...LITE, ...PRO, ...DEV] })) {
     const dir = path.join(ROOT, "dist", edition, edition);
     const files = fs.readdirSync(dir, { recursive: true }).filter((f) => !f.startsWith("_metadata") && fs.statSync(path.join(dir, f)).isFile()); // _metadata lo crea Chromium al cargarla
@@ -218,6 +218,46 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
       assert.equal(await sw.evaluate(async () => (await chrome.storage.local.get("cookies")).cookies), true);
       await (await box()).evaluate((e) => e.click());
       assert(!(await tile()));
+      await panel.close();
+    });
+
+    await t.test("idioma: es → en → es al instante, se recuerda y no toca los ajustes", async () => {
+      await page.goto("https://sitio.test/");
+      const panel = await n.openPanel();
+      await panel.locator("#site").waitFor();
+      const texts = () => panel.evaluate(() => [...document.querySelectorAll("title, body, body *:not(script)")]
+        .flatMap((e) => [e.title, e.ariaLabel, e.placeholder, ...[...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.data.trim())]).filter(Boolean));
+      const data = () => panel.evaluate(async () => [await chrome.storage.local.get(), { ...localStorage, lang: 0 }]);
+      const pick = (l) => panel.click(`[name=lang][value=${l}]`);
+      const lang = () => panel.evaluate(() => [document.documentElement.lang, document.querySelector("[name=lang]:checked").value].join());
+      const [es, before] = [await texts(), await data()];
+      assert.equal(await lang(), "es,es", "español por defecto");
+      await panel.evaluate(() => (window.sinRecargar = true));
+      await panel.click("#customBtn");
+      await pick("en");
+      await panel.click("#customBtn");
+      const en = await texts();
+      assert.equal(await lang(), "en,en");
+      assert.equal(await panel.textContent("#pause"), "Pause here");
+      // Lo que queda igual tiene que ser un nombre propio o una palabra común a los dos idiomas.
+      const same = new Set(["Cookies", "YouTube", "Twitch", "Video", "Autoplay", "Tweaks", "Color", "Normal", "Español", "English", "Ctrl+Enter", "sitio.test"]);
+      assert.deepEqual(en.filter((x) => es.includes(x) && /[a-z]{2}/i.test(x) && !same.has(x) && !x.startsWith("Nook ")), []);
+      await panel.reload();
+      await panel.locator("#site").waitFor();
+      assert.deepEqual([await lang(), (await texts()).sort()], ["en,en", en.sort()], "se recuerda al reabrir");
+      await panel.evaluate(() => (window.sinRecargar = true));
+      await panel.click("#customBtn");
+      await pick("es");
+      await panel.click("#customBtn");
+      assert.deepEqual([await lang(), (await texts()).sort()], ["es,es", es.sort()], "vuelve igual");
+      assert(await panel.evaluate(() => window.sinRecargar), "sin recargar");
+      assert.deepEqual(await data(), before, "ajustes intactos");
+      // El diccionario lleva todos los textos de esta edición y ninguno de otra.
+      const dir = path.join(ROOT, "dist", edition, edition, "popup");
+      const src = fs.readdirSync(dir).filter((f) => /\.(js|html)$/.test(f) && f !== "i18n.js").map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
+      const keys = await panel.evaluate(() => Object.keys(EN));
+      assert.deepEqual(keys.filter((k) => ![`"${k}"`, `>${k}`].some((x) => src.includes(x))), [], "textos sin uso");
+      assert.deepEqual([...src.matchAll(/\b(?:tr|notify|bad)\("([^"]+)"/g)].map((m) => m[1]).filter((k) => !keys.includes(k)), [], "textos sin traducir");
       await panel.close();
     });
 
@@ -785,6 +825,44 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     await side.evaluate((n) => { localStorage.removeItem("bg"); localStorage.notes = JSON.stringify(n); }, before);
     await side.close();
     await page.bringToFront();
+    await panel.reload();
+  });
+
+  await t.test("Idioma: no traduce lo que escribe la persona, y cambia avisos, errores y notas al lado", async () => {
+    await panel.evaluate(async () => {
+      sessionStorage.antes = localStorage.notes || "[]";
+      localStorage.notes = JSON.stringify([{ id: "i1", text: "Anuncios", at: 1, url: "", title: "" }, { id: "i2", text: "Notas", at: 1, url: "", title: "" }]);
+      const { profiles } = await chrome.storage.local.get({ profiles: [] });
+      await chrome.storage.local.set({ profiles: [...profiles, { name: "Notas", set: {} }] });
+    });
+    await panel.reload();
+    const side = await panel.context().newPage();
+    await side.goto(panel.url().replace("popup.html", "notes.html"));
+    await page.bringToFront();
+    const pick = (l) => panel.evaluate((l) => document.querySelector(`[name=lang][value=${l}]`).click(), l);
+    await tab("calc");
+    await panel.fill("#calcIn", "2+");
+    await panel.press("#calcIn", "Enter");
+    await panel.evaluate(() => document.querySelector("#noteList .foot button").click());
+    await pick("en");
+    assert.equal(await panel.textContent("#calcOut"), "Check the calculation");
+    assert.equal(await panel.textContent("#toast"), "Note deletedUndo");
+    await panel.fill("#calcIn", "1.500,5*2");
+    assert.equal(await panel.textContent("#calcOut"), "= 3.001", "mismo formato de números");
+    await until(async () => (await side.textContent("#noteSave")) === "Save note", "las notas al lado cambian solas");
+    assert.equal(await side.title(), "Nook notes");
+    await panel.click("#toast button");
+    assert.deepEqual(await panel.$$eval("#noteList textarea", (a) => a.map((e) => e.value)), ["Anuncios", "Notas"]);
+    await until(() => panel.$$eval("#profileList .pick", (a) => a.some((e) => e.firstChild.data === "Notas" && / on$/.test(e.textContent))));
+    await pick("es");
+    assert.equal(await side.evaluate(() => new Promise((ok) => setTimeout(() => ok(document.getElementById("noteSave").textContent), 300))), "Guardar nota");
+    await side.close();
+    await panel.fill("#calcIn", "");
+    await panel.evaluate(async () => {
+      localStorage.notes = sessionStorage.antes;
+      const { profiles } = await chrome.storage.local.get("profiles");
+      await chrome.storage.local.set({ profiles: profiles.filter((p) => p.name !== "Notas") });
+    });
     await panel.reload();
   });
 

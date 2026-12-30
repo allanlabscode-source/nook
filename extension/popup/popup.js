@@ -13,16 +13,33 @@ chrome.storage.local.get(DEFAULTS, (r) => {
   }
 });
 
+// Guarda una preferencia del panel.
+function keep(key, text) {
+  try { localStorage[key] = text; } catch {
+    // <dev>
+    save(key, text); // avisa que falta espacio
+    // </dev>
+  }
+}
+
+for (const r of document.querySelectorAll("[name=lang]")) {
+  onLang(() => (r.checked = r.value === lang));
+  r.onchange = () => {
+    setLang(r.value);
+    keep("lang", r.value);
+  };
+}
+
 // Personalizar: quita del panel lo que no se usa. No cambia ningún ajuste.
 const customBtn = document.getElementById("customBtn");
 const customizable = [
   // <dev>
-  ...[...document.querySelectorAll("nav button:not([data-tab=tweaks])")].map((b) => ["tab-" + b.dataset.tab, b, b.textContent]),
-  ["adsSite", document.getElementById("adsSite"), "Permitir anuncios"],
+  ...[...document.querySelectorAll("nav button:not([data-tab=tweaks])")].map((b) => ["tab-" + b.dataset.tab, b, () => b.textContent]),
+  ["adsSite", document.getElementById("adsSite"), () => tr("Permitir anuncios")],
   // </dev>
   ...Object.keys(DEFAULTS).map((k) => {
     const label = document.getElementById(k).closest("label");
-    return [k, label.parentElement, label.textContent];
+    return [k, label.parentElement, () => label.textContent];
   })
 ];
 document.getElementById("customList").append(...customizable.map(([key, el, name]) => {
@@ -33,23 +50,22 @@ document.getElementById("customList").append(...customizable.map(([key, el, name
   box.onchange = () => {
     el.classList.toggle("off", !box.checked);
     box.checked ? hiddenRows.delete(key) : hiddenRows.add(key);
-    const rows = JSON.stringify([...hiddenRows]);
-    try { localStorage.hiddenRows = rows; } catch {
-      // <dev>
-      save("hiddenRows", rows); // avisa que falta espacio
-      // </dev>
-    }
+    keep("hiddenRows", JSON.stringify([...hiddenRows]));
   };
   const label = document.createElement("label");
-  label.append(box, name);
+  const text = new Text();
+  onLang(() => (text.data = name()));
+  label.append(box, text);
   const li = document.createElement("li");
   li.append(label);
   return li;
 }));
+const customText = () => (customBtn.textContent = tr(document.body.classList.contains("customizing") ? "Listo" : "Personalizar"));
+onLang(customText);
 customBtn.addEventListener("click", () => {
   const on = document.body.classList.toggle("customizing");
   document.getElementById("customize").hidden = !on;
-  customBtn.textContent = on ? "Listo" : "Personalizar";
+  customText();
   customBtn.setAttribute("aria-expanded", on);
   // <dev>
   if (document.querySelector("nav .off[aria-current=true]")) show("tweaks"); // se ocultó la pestaña abierta
@@ -72,7 +88,7 @@ const currentSite = (async () => {
   const { paused } = await chrome.storage.local.get({ paused: [] });
   const isPaused = paused.some(covers);
   document.getElementById("host").textContent = document.getElementById("host").title = host.replace(/^www\./, "");
-  pause.textContent = isPaused ? "Reactivar aquí" : "Pausar aquí";
+  onLang(() => (pause.textContent = tr(isPaused ? "Reactivar aquí" : "Pausar aquí")));
   pause.classList.toggle("on", isPaused);
   document.body.classList.toggle("paused", isPaused);
   document.getElementById("site").hidden = false;
