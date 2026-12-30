@@ -47,6 +47,10 @@ const EN = {
   "Compacto": "Compact",
   "Cómodo": "Comfortable",
   "Grande": "Large",
+  "Interruptores": "Switches",
+  "Arco": "Arch",
+  "Luz": "Light",
+  "Tecla": "Key",
   "Alto contraste": "High contrast",
   // Pestañas y perfiles
   "Secciones": "Sections",

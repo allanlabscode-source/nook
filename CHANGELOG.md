@@ -6,6 +6,8 @@ Lo que no indica edición vale para las tres.
 
 **Nuevo**
 - **Idioma**: el panel puede verse en español o en inglés, desde Personalizar. Sigue en español mientras no lo cambies.
+- **Interruptores**: la «n» de Nook ahora se desliza, hueca si está apagado y llena si está encendido. Las fichas quedan neutras.
+- **Forma de los interruptores** (Developer): elige Arco, Luz o Tecla en Personalizar.
 
 ## 2.6.1
 

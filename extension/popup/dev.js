@@ -328,6 +328,12 @@ onLang(() => $("scales").replaceChildren(...Object.keys(SCALES).sort().map((v) =
   return l;
 })));
 
+// --- Forma de los interruptores ---
+for (const r of document.querySelectorAll("[name=switch]")) {
+  r.checked = r.value === (localStorage.switch || "arco");
+  r.onchange = () => { save("switch", r.value); applyTheme(); };
+}
+
 $("contrast").checked = localStorage.contrast === "1";
 $("contrast").addEventListener("change", () => {
   save("contrast", $("contrast").checked ? "1" : "0");

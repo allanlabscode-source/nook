@@ -159,43 +159,18 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
 
     await t.test("panel: el interruptor se anima solo al usarlo, y respeta la reducción de movimiento", async () => {
       const panel = await n.openPanel();
-      const dev = edition === "nook-developer"; // agua en Lite y Pro; visor en Developer
-      const [IN, OUT] = dev ? ["0.16s", "0.09s"] : ["0.22s", "0.14s"];
-      const state = (on, time) => [on, time, on, time].join();
-      const fill = () => panel.$eval("#cookies", (e) => [e, e.closest("label")].map((x) => {
-        const s = getComputedStyle(x, "::before");
-        const m = new DOMMatrix(s.transform);
-        const off = m.d === 0 || m.e <= -x.clientWidth;
-        return [m.isIdentity ? "lleno" : off ? "vacío" : "a medias", s.transitionDuration];
-      }).flat().join());
-      await until(async () => (await fill()) === state("lleno", "0s"), "al abrir ya está lleno, sin animar");
+      const knob = () => panel.$eval("#cookies", (e) => { const s = getComputedStyle(e, "::after"); return [new DOMMatrix(s.transform).e, s.transitionDuration].join(); });
+      await until(async () => (await knob()) === "10,0s", "al abrir ya está a la derecha, sin animar");
       await panel.focus("#cookies");
-      assert.equal(await fill(), state("lleno", IN));
+      assert.equal(await knob(), "10,0.14s");
       await panel.evaluate(() => document.getElementById("cookies").click());
-      await until(async () => (await fill()) === state("vacío", OUT), "se vacía");
-      assert.equal(await panel.$eval("#cookies", (e) => new DOMMatrix(getComputedStyle(e, "::before").transform).d), dev ? 1 : 0);
-      // Developer: el visor, con su muesca. Lite y Pro: el arco cerrado, encendida y apagada, en todos los tamaños: patas y arco sí; hueco y esquinas de los pies, no.
-      const points = dev ? [[3, 3], [12, 5], [3, 15.5], [12, 26], [12, 15.5], [9, 15.5]]
-        : [[2, 14], [12, 14], [7, 1], [7, 10], [7, 16], [0.3, 0.3]];
-      const open = await panel.evaluate((points) => ["1", "1.25", "1.5"].flatMap((z) => {
-        document.documentElement.style.zoom = z;
-        return ["adblock", "cookies"].map((id) => {
-          const e = document.getElementById(id), r = e.getBoundingClientRect();
-          return points.map(([x, y]) => document.elementFromPoint(r.left + x * z, r.top + y * z) === e).map(Number).join("");
-        });
-      }), points);
-      assert.deepEqual(open, Array(6).fill(dev ? "111100" : "111110"));
-      const layers = await panel.$$eval("#adblock, #cookies", (a) => a.map((e) => ["::before", "::after"].map((p) => getComputedStyle(e, p).backgroundColor)));
-      if (dev) assert(layers.every(([color, line]) => color !== line), "el contorno no toma el color del relleno");
-      await panel.evaluate(() => (document.documentElement.style.zoom = 1));
-      for (let i = 0; i < 2; i++) { // apagado y encendido: el único relleno es el agua, sin fondo que la tape ni la retrase
-        assert.equal(await panel.$eval("#cookies", (e) => { const s = getComputedStyle(e); return s.backgroundColor + s.transitionDelay; }), "rgba(0, 0, 0, 0)0s");
-        await panel.evaluate(() => document.getElementById("cookies").click());
-      }
-      await until(async () => (await fill()) === state("vacío", OUT), "se vacía otra vez");
+      await until(async () => (await knob()) === "0,0.14s", "vuelve a la izquierda");
+      const look = await panel.$$eval("#adblock, #cookies", (a) => a.map((e) => [e, e.closest("label")].map((x) => getComputedStyle(x).backgroundColor)));
+      assert.notEqual(look[0][0], look[1][0], "la pista cambia de color");
+      assert.equal(look[0][1], look[1][1], "la ficha no");
       await panel.emulateMedia({ reducedMotion: "reduce" });
       await panel.evaluate(() => document.getElementById("cookies").click());
-      assert.equal(await fill(), state("lleno", "0s"), "lleno de inmediato");
+      assert.equal(await knob(), "10,0s", "de inmediato");
       assert.equal(await panel.evaluate(() => document.getAnimations().length), 0);
       await panel.close();
     });
@@ -863,6 +838,37 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
       const { profiles } = await chrome.storage.local.get("profiles");
       await chrome.storage.local.set({ profiles: profiles.filter((p) => p.name !== "Notas") });
     });
+    await panel.reload();
+  });
+
+  await t.test("Interruptores: Arco, Luz y Tecla se recuerdan, caben y se leen con cualquier color", async () => {
+    const pick = (v) => panel.evaluate((v) => document.querySelector(`[name=switch][value=${v}]`).click(), v);
+    assert.equal(await panel.evaluate(() => document.querySelector("[name=switch]:checked").value), "arco");
+    await tab("tweaks");
+    for (const v of ["luz", "tecla", "arco"]) {
+      await pick(v);
+      await panel.reload();
+      assert.deepEqual(await panel.evaluate(() => [document.documentElement.dataset.switch, document.querySelector("[name=switch]:checked").value]), [v, v]);
+      assert.deepEqual(await panel.$$eval("#tab-tweaks .tiles label", (a) => a.filter((e) => e.scrollWidth > e.clientWidth || e.offsetHeight !== 33).map((e) => e.textContent)), [], v);
+      const before = await panel.isChecked("#adblock");
+      await panel.click("label:has(#adblock)");
+      assert.equal(await panel.isChecked("#adblock"), !before, v);
+      await panel.click("label:has(#adblock)");
+    }
+    await pick("tecla");
+    for (const color of ["", "#ffffff", "#000000", "#ffe100", "#3355ff", "#777777"]) {
+      const ratio = await panel.evaluate((color) => {
+        color ? (localStorage.accent = color) : localStorage.removeItem("accent");
+        applyTheme();
+        const s = getComputedStyle(document.getElementById("adblock").closest("label"));
+        const lum = (c) => c.match(/[\d.]+/g).slice(0, 3).map((x) => x / 255).map((x) => (x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)).reduce((n, x, i) => n + x * [.2126, .7152, .0722][i], 0);
+        const [a, b] = [lum(s.color), lum(s.backgroundColor)].sort((x, y) => y - x);
+        return (a + .05) / (b + .05);
+      }, color);
+      assert(ratio >= 4.5, `texto de Tecla sobre ${color || "el verde"}: ${ratio}`);
+    }
+    await panel.evaluate(() => localStorage.removeItem("accent"));
+    await pick("arco");
     await panel.reload();
   });
 
