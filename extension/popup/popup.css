@@ -121,7 +121,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn.on { border-color: var(--accent); }
 
 /* Personalizar: una fila por ajuste, con el nombre a la izquierda y el control a la derecha. */
-.line { display: flex; align-items: center; gap: 8px; min-height: 41px; }
+.line { display: flex; align-items: center; gap: 8px; min-height: 36px; }
 .line > :first-child { margin-right: auto; }
 .seg { display: flex; padding: 2px; border-radius: 7px; background: color-mix(in srgb, var(--fg) 9%, transparent); }
 .seg label { position: relative; padding: 3px 8px; border: 1px solid transparent; border-radius: 5px; color: var(--dim); }
@@ -209,12 +209,14 @@ body:not(.customizing) #customBtn:is(:hover, :focus-visible) { background: color
 /* Ajustar la imagen: se ve sola, a todo el panel, y se arrastra. */
 .adjusting > :not(#bgImg, #adjust) { display: none !important; }
 .adjusting > #bgImg { opacity: 1 !important; }
-#adjust { display: flex; flex-direction: column; height: 400px; margin: 0 !important; padding: 0 !important; background: none !important; }
+#adjust { display: flex; flex-direction: column; height: 360px; margin: 0 !important; padding: 0 !important; background: none !important; }
 #adjustArea { flex: 1; border-radius: 8px; cursor: grab; touch-action: none; }
 #adjustArea:active { cursor: grabbing; }
 #adjustArea:focus-visible { outline: 2px solid var(--fg); outline-offset: -2px; }
 #adjustBar { padding: 8px 12px 4px; border-radius: 8px; background: var(--bg); }
 #adjustBar .line { border: 0; }
+#adjustNote { margin: 4px 0 0; }
+#adjustNote:empty { display: none; }
 #adjustBar .line > :first-child { margin-right: 0; }
 #adjustBar .link { margin-right: auto !important; }
 #zoom { flex: 1; min-width: 0; }
@@ -246,7 +248,7 @@ label.line { cursor: pointer; }
 label.line:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 1px; border-radius: 6px; }
 #shown { border-bottom: 1px solid var(--rule); }
 #shown[open] { padding-bottom: 8px; }
-#shown summary { display: flex; align-items: center; min-height: 41px; cursor: pointer; }
+#shown summary { display: flex; align-items: center; min-height: 36px; cursor: pointer; }
 #shown summary:focus-visible { outline: 2px solid var(--fg); outline-offset: 1px; border-radius: 6px; }
 #shown h2 { flex: 1; margin: 0; font-weight: 400; }
 #shown small { font-size: inherit; color: var(--dim); }

@@ -19,7 +19,8 @@
   <section id="adjust" hidden>
     <div id="adjustArea" tabindex="0" role="group" aria-label="Posición de la imagen" aria-describedby="adjustHint"></div>
     <div id="adjustBar">
-      <p id="adjustHint" class="hint">Arrastra para mover. Usa la rueda para acercar o alejar.</p>
+      <p id="adjustHint" class="hint">Arrastra para mover. Acerca o aleja con la rueda o los botones.</p>
+      <p id="adjustNote" role="status"></p>
       <div class="line">
         <button type="button" id="zoomOut" class="btn" aria-label="Alejar" title="Alejar">−</button>
         <input type="range" id="zoom" min="0.3" max="3" step="0.05" aria-label="Zoom">
@@ -51,9 +52,8 @@
       <button type="button" id="bgClear" class="link">Quitar</button>
       <button type="button" id="bgPick" class="link">Elegir imagen</button>
       <input type="file" id="bgFile" accept="image/*" hidden></div>
-    <div class="line" id="bgLine"><label for="bgShow">Visibilidad del fondo</label>
-      <input type="range" id="bgShow" min="10" max="100" step="5"></div>
-    <div class="line" id="bgFitLine"><span>Posición y zoom</span>
+    <div class="line" id="bgLine"><label for="bgShow">Visibilidad</label>
+      <input type="range" id="bgShow" min="10" max="100" step="5">
       <button type="button" id="bgAdjust" class="link">Ajustar</button></div>
     <p id="bgNote" class="hint" role="status"></p>
     <label class="line"><span>Alto contraste</span><input type="checkbox" id="contrast" class="switch"></label>

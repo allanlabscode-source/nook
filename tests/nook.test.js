@@ -938,6 +938,8 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
       return b.left <= a.left + 1 && b.top <= a.top + 1 && b.right >= a.right - 1 && b.bottom >= a.bottom - 1;
     });
     assert(await covers(), "de entrada cubre el panel");
+    const tall = () => panel.evaluate(() => document.body.offsetHeight * 1.5);
+    assert((await tall()) <= 600, "Ajustar cabe a 1,5×");
     await panel.click("#zoomIn");
     await panel.click("#zoomIn");
     assert.equal((await fit())[3], 1.21);
@@ -961,6 +963,7 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     const kept = await fit();
     await panel.click("#adjustDone");
     assert(await panel.isVisible("#customize"), "vuelve a Personalizar");
+    assert((await tall()) <= 600, "Personalizar con imagen cabe a 1,5×");
     await panel.reload();
     assert.deepEqual([await fit(), await panel.evaluate(() => document.documentElement.style.getPropertyValue("--img-zoom"))], [kept, "0.3"]);
     await panel.click("#customBtn");
@@ -991,8 +994,15 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     await panel.emulateMedia({ reducedMotion: null });
     await panel.click("#bgClear");
     await until(() => panel.evaluate(async () => !(await caches.has("nook")) && !localStorage.bg && !localStorage.bgAnim && !localStorage.bgFit), "Quitar borra todo");
+    // Dos elecciones seguidas: queda la última. Con espacio de sobra en el archivo, pasa los 10 MB.
+    await panel.setInputFiles("#bgFile", { name: "a.gif", mimeType: "image/gif", buffer: Buffer.concat([buffer, Buffer.alloc(11 << 20)]) });
+    await until(() => panel.isVisible("#adjustNote"), "el aviso de los 10 MB se ve en Ajustar");
+    assert.match(await panel.textContent("#adjustNote"), /más de 10 MB/);
+    await panel.setInputFiles("#bgFile", { name: "a.gif", mimeType: "image/gif", buffer });
     await panel.setInputFiles("#bgFile", path.join(ROOT, "extension/icons/128.png"));
-    await until(() => panel.evaluate(() => !!localStorage.bgFit));
+    await until(() => panel.evaluate(() => localStorage.bgFit.startsWith("1 ")), "queda la última");
+    await new Promise((r) => setTimeout(r, 300));
+    assert(!(await panel.isVisible("#adjustNote")));
     assert(!(await panel.evaluate(() => localStorage.bgAnim)), "una foto no queda como animación");
     await panel.reload();
   });

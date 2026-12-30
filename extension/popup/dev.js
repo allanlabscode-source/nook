@@ -292,18 +292,22 @@ async function isAnimated(file) {
 const syncBg = () => {
   const { bg, bgAnim, contrast } = localStorage;
   $("bgClear").hidden = $("bgLine").hidden = !bg;
-  $("bgFitLine").hidden = !bg || contrast === "1";
+  $("bgAdjust").hidden = contrast === "1";
   $("bgPick").textContent = tr(bg ? "Cambiar" : "Elegir imagen");
   $("bgShow").value = localStorage.bgShow || 50;
+  $("adjustNote").textContent = tr(bgError); // Ajustar tapa el aviso de Personalizar
   $("bgNote").textContent = tr(bgError
     || (bg && contrast === "1" ? "Alto contraste oculta la imagen." : "")
     || (bg && bgAnim && stillOnly.matches ? "Tu sistema tiene las animaciones reducidas: se ve fija." : ""));
 };
 $("bgPick").addEventListener("click", () => $("bgFile").click());
-$("bgFile").addEventListener("change", async () => {
+let queue = Promise.resolve(); // de a una y en orden: queda la última elegida
+$("bgFile").addEventListener("change", () => {
   const file = $("bgFile").files[0];
   $("bgFile").value = "";
-  if (!file) return;
+  if (file) queue = queue.then(() => useImage(file));
+});
+async function useImage(file) {
   bgError = "";
   try {
     const img = await createImageBitmap(file);
@@ -338,7 +342,7 @@ $("bgFile").addEventListener("change", async () => {
   }
   applyTheme();
   syncBg();
-});
+}
 $("bgClear").addEventListener("click", () => {
   for (const key of ["bg", "bgFit", "bgAnim"]) localStorage.removeItem(key);
   caches.delete("nook");
