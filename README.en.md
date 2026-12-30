@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.6.1-10b981" alt="version 2.6.1">
+  <img src="https://img.shields.io/badge/version-2.7.0-10b981" alt="version 2.7.0">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0 license">
   <img src="https://img.shields.io/badge/telemetry-0-brightgreen" alt="telemetry 0">
@@ -24,14 +24,14 @@
 
 <p align="center">
   <b>↓ Download:</b>
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.1/nook-lite-v2.6.1.zip"><b>Lite</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.1/nook-pro-v2.6.1.zip"><b>Pro</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.1/nook-developer-v2.6.1.zip"><b>Developer</b></a>
-  <br><sub>Not sure which one? Start with Lite. The extension's interface is in Spanish.</sub>
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.7.0/nook-lite-v2.7.0.zip"><b>Lite</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.7.0/nook-pro-v2.7.0.zip"><b>Pro</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.7.0/nook-developer-v2.7.0.zip"><b>Developer</b></a>
+  <br><sub>Not sure which one? Start with Lite. The panel opens in Spanish: switch it to English in <b>Personalizar</b> (Customize).</sub>
 </p>
 
 > [!WARNING]
-> **Developer: back up your notes before going back to 2.4.1.** Since 2.6.0 they are stored in a different place (the panel's `localStorage`) and 2.4.1 does not show them. Before switching, use **Notas → Descargar notas (.txt)** (Notes → Download notes). If you replace the files in the same folder, they reappear when you return to 2.6.0; if you remove the extension, they are deleted. The .txt is for reading or copying: Nook does not import it.
+> **Developer: back up your notes before going back to 2.4.1.** Since 2.6.0 they are stored in a different place (the panel's `localStorage`) and 2.4.1 does not show them. Before switching, use **Notas → Descargar notas (.txt)** (Notes → Download notes). If you replace the files in the same folder, they reappear when you return to 2.6.0 or later; if you remove the extension, they are deleted. The .txt is for reading or copying: Nook does not import it.
 
 <br>
 
@@ -43,11 +43,12 @@ Nook is not a suite or a giant blocker. It is a **set of small tweaks**, each do
 |---|:-:|:-:|:-:|
 | Ads · Cookies · Notifications · Links | ✓ | ✓ | ✓ |
 | Pause on a site | ✓ | ✓ | ✓ |
+| Panel in Spanish or English | ✓ | ✓ | ✓ |
 | YouTube · Twitch · Search | | ✓ | ✓ |
 | Floating · Motion · Video | | ✓ | ✓ |
 | Profiles · Notes · Calculator · Tables to CSV · Eyedropper | | | ✓ |
 | Autoplay · Counter · Ads per site · Panel appearance | | | ✓ |
-| **Download 2.6.1** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.1/nook-lite-v2.6.1.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.1/nook-pro-v2.6.1.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.1/nook-developer-v2.6.1.zip) |
+| **Download 2.7.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.7.0/nook-lite-v2.7.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.7.0/nook-pro-v2.7.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.7.0/nook-developer-v2.7.0.zip) |
 
 All three are free and open source. Install only one: each edition includes everything in the previous one.
 
@@ -59,8 +60,8 @@ All three are free and open source. Install only one: each edition includes ever
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| JavaScript code, uncompressed | 18 KB | 25 KB | 56 KB |
-| Full `.zip` download | 73 KB | 78 KB | 114 KB |
+| JavaScript code, uncompressed | 20 KB | 29 KB | 63 KB |
+| Full `.zip` download | 75 KB | 79 KB | 118 KB |
 
 The `.zip` weighs more than the code because it includes the block list (about 41 KB compressed), the license and the icons. That list is not code: the browser reads it.
 
@@ -156,7 +157,7 @@ It acts on the video that is playing or, if none is, on the largest one. It does
       One click on the icon opens a list of switches. Nothing else.<br><br>
       No onboarding. Developer adds four tabs: Perfiles (Profiles), Notas (Notes), Calculadora (Calculator) and Útiles (Tools). The panel follows your system's light or dark theme, and changes apply instantly in open tabs.<br><br>
       Hover over a tweak to see exactly what it does.<br><br>
-      Too many options? <b>Personalizar</b> (Customize; in Developer, the “n” at the top right) removes what you don't use from the panel, without turning it off.<br><br>
+      Too many options? <b>Personalizar</b> (Customize; in Developer, the “n” at the top right) removes what you don't use from the panel, without turning it off. You also choose the language there: Spanish or English.<br><br>
       Does a site look wrong? <b>Pausar aquí</b> (Pause here) turns Nook off only there, network blocking included.
     </td>
   </tr>

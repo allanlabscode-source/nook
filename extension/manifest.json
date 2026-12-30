@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Nook Developer",
-  "version": "2.6.1",
+  "version": "2.7.0",
   "description": "Todo lo de Nook Pro más perfiles, notas, tablas a CSV, cuentagotas, contador de bloqueos y control de autoplay. Local, sin telemetría.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "declarativeNetRequest", "scripting", "sidePanel"],

@@ -2,7 +2,7 @@
 
 Lo que no indica edición vale para las tres.
 
-## Sin publicar
+## 2.7.0
 
 **Nuevo**
 - **Idioma**: el panel puede verse en español o en inglés, desde Personalizar. Sigue en español mientras no lo cambies.
