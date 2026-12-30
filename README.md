@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 <p align="center">
   <img src="assets/banner-light.svg" alt="Nook — un conjunto de tweaks ultraligero para tu navegador" width="100%">
 </p>
