@@ -64,6 +64,7 @@ before(async () => {
   execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", key, "-out", cert, "-days", "2", "-subj", "/CN=nook"], { stdio: "ignore" });
   server = https.createServer({ key: fs.readFileSync(key), cert: fs.readFileSync(cert) }, (q, r) => {
     hits.push(q.headers.host + q.url);
+    if (q.headers.host === "caida.test") return q.socket.destroy(); // el navegador muestra su página de error
     if (q.url === "/a.wav") return r.writeHead(200, { "content-type": "audio/wav" }).end(WAV);
     const js = q.url.endsWith(".js");
     r.writeHead(200, { "content-type": js ? "text/javascript" : "text/html;charset=utf-8", ...(q.headers.host !== "atras.test" && { "cache-control": "no-store" }), // no-store impide volver desde la caché de Atrás
@@ -255,6 +256,11 @@ for (const [edition, count] of Object.entries(TWEAKS)) {
         await set({ adblock: true });
         await hidden(page, "#anuncio");
       }
+      for (let i = 0; i < 30; i++) { // más veces que el límite, a un ritmo de página real
+        await page.evaluate((b) => { document.documentElement.innerHTML = b; }, body);
+        await new Promise((r) => setTimeout(r, 60));
+      }
+      for (const s of ["#anuncio", "#aviso"]) await hidden(page, s);
       await page.evaluate(() => new MutationObserver(() => document.getElementById("nook-cosmetic")?.remove()).observe(document.documentElement, { childList: true }));
       await page.evaluate(() => document.getElementById("nook-cosmetic").remove());
       await visible(page, "#anuncio");
@@ -483,6 +489,16 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     assert.equal(await colors(), "#12AB34,#FFFFFF");
   });
 
+  await t.test("Cuentagotas: donde el navegador no lo permite, avisa y no se cierra", async () => {
+    await page.goto("https://caida.test/").catch(() => {}); // página de error: sigue siendo https
+    const panel = await openPanel();
+    await panel.click("[data-tab=tools]");
+    await panel.click("#pick");
+    await panel.locator("#pickNote").waitFor();
+    await panel.close();
+    await page.goto("https://sitio.test/");
+  });
+
   const panel = await openPanel();
   const tab = (name) => panel.evaluate((n) => document.querySelector(`[data-tab=${n}]`).click(), name);
 
@@ -568,6 +584,11 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     await page.bringToFront(); // el panel actúa sobre la pestaña activa
   });
 
+  // Llena el almacenamiento de verdad, hasta el último carácter.
+  const fill = () => panel.evaluate(() => {
+    for (let k = 1 << 20, s = ""; k >= 1; ) try { localStorage.fill = s + "y".repeat(k); s = localStorage.fill; } catch { k >>= 1; }
+  });
+
   // Los destellos se cuentan: duran 140 ms y mirarlos a tiempo sería azar.
   const countFlashes = (p) => p.evaluate(() => {
     window.flashes = 0;
@@ -603,9 +624,6 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     // Sin espacio, Deshacer no pierde la nota: sigue disponible para reintentar.
     await countFlashes(panel);
     await panel.click(first);
-    const fill = () => panel.evaluate(() => {
-      for (let k = 1 << 20, s = ""; k >= 1; ) try { localStorage.fill = s + "y".repeat(k); s = localStorage.fill; } catch { k >>= 1; }
-    });
     await fill();
     await panel.click("#toast button");
     assert.match(await panel.textContent("#toast"), /No hay espacio.*Deshacer/);
@@ -768,6 +786,31 @@ async function developer(t, { page, sw, set, errors, openPanel, press }) {
     await side.close();
     await page.bringToFront();
     await panel.reload();
+  });
+
+  await t.test("Sin espacio: la calculadora funciona, y Personalizar y la imagen avisan", async () => {
+    const notice = () => panel.evaluate(() => (toast.checkVisibility() ? toast.textContent : ""));
+    const dismiss = () => panel.evaluate(() => (toast.hidden = true));
+    await panel.evaluate(() => { localStorage.calc = ""; });
+    await panel.reload();
+    await fill();
+    await tab("calc");
+    await panel.fill("#calcIn", "2+3");
+    assert.equal(await panel.textContent("#calcOut"), "= 5");
+    await panel.press("#calcIn", "Enter");
+    assert.deepEqual([await panel.inputValue("#calcIn"), await panel.textContent("#calcOut")], ["5", "2+3 ="]);
+    await dismiss();
+    await panel.click("#customBtn");
+    await panel.click("#customList input >> nth=0");
+    assert.match(await notice(), /No hay espacio/);
+    await panel.click("#customBtn");
+    await dismiss();
+    await panel.setInputFiles("#bgFile", path.join(ROOT, "extension/icons/128.png"));
+    await until(async () => /No hay espacio/.test(await notice()));
+    assert.equal(await panel.textContent("#bgNote"), "", "no culpa a la imagen");
+    await panel.evaluate(() => localStorage.removeItem("fill"));
+    await panel.reload();
+    assert.equal(await panel.evaluate(() => document.querySelectorAll("nav .off").length), 0, "lo no guardado no queda a medias");
   });
 
   await t.test("Tablas a CSV: tildes, separador y fórmulas", async () => {

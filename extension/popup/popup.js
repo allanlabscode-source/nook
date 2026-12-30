@@ -33,7 +33,12 @@ document.getElementById("customList").append(...customizable.map(([key, el, name
   box.onchange = () => {
     el.classList.toggle("off", !box.checked);
     box.checked ? hiddenRows.delete(key) : hiddenRows.add(key);
-    localStorage.hiddenRows = JSON.stringify([...hiddenRows]);
+    const rows = JSON.stringify([...hiddenRows]);
+    try { localStorage.hiddenRows = rows; } catch {
+      // <dev>
+      save("hiddenRows", rows); // avisa que falta espacio
+      // </dev>
+    }
   };
   const label = document.createElement("label");
   label.append(box, name);

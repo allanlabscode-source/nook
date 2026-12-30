@@ -2,6 +2,13 @@
 
 Lo que no indica edición vale para las tres.
 
+## 2.6.1
+
+**Corregido**
+- **Páginas que se reescriben muchas veces**: los anuncios y avisos de cookies ya no reaparecen.
+- **Sin espacio** (Developer): la calculadora sigue funcionando, y Personalizar, Apariencia y la imagen de fondo avisan qué pasa.
+- **Cuentagotas** (Developer): si el navegador no lo permite en una página, ahora lo dice en vez de cerrarse.
+
 ## 2.6.0
 
 > [!WARNING]

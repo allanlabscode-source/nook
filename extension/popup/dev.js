@@ -13,7 +13,7 @@ function show(name) {
     b.setAttribute("aria-current", on);
     $("tab-" + b.dataset.tab).hidden = !on;
   }
-  localStorage.tab = name;
+  try { localStorage.tab = name; } catch {} // sin espacio, solo no se recuerda la pestaña
   if (name === "tools") listTables();
   if (name === "calc") $("calcIn").focus();
 }
@@ -211,7 +211,7 @@ async function listTables() {
   };
 }
 $("csvSep").value = localStorage.csvSep || ";";
-$("csvSep").addEventListener("change", () => (localStorage.csvSep = $("csvSep").value));
+$("csvSep").addEventListener("change", () => save("csvSep", $("csvSep").value));
 
 // --- Cuentagotas ---
 // Corre en la página: el panel se cierra al elegir y se llevaría el resultado.
@@ -235,8 +235,11 @@ async function pickColor() {
 
 $("pick").addEventListener("click", async () => {
   const tab = await activeTab();
-  // El navegador solo ofrece el cuentagotas en páginas seguras.
-  if (!/^https:/.test(tab?.url || "")) return void ($("pickNote").hidden = false);
+  // El navegador solo ofrece el cuentagotas en páginas seguras, y en algunas no deja entrar: se prueba antes de cerrar el panel.
+  try {
+    if (!/^https:/.test(tab?.url || "")) throw 0;
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => {} });
+  } catch { return void ($("pickNote").hidden = false); }
   chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pickColor });
   window.close();
 });
@@ -267,7 +270,7 @@ $("noteSide").addEventListener("click", async () => {
 
 // --- Color ---
 const syncAccent = () => { $("accent").value = localStorage.accent || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim(); $("accentReset").hidden = !localStorage.accent; };
-$("accent").addEventListener("input", () => { localStorage.accent = $("accent").value; applyTheme(); syncAccent(); });
+$("accent").addEventListener("input", () => { save("accent", $("accent").value); applyTheme(); syncAccent(); });
 $("accentReset").addEventListener("click", () => { localStorage.removeItem("accent"); applyTheme(); syncAccent(); });
 syncAccent();
 
@@ -291,12 +294,12 @@ $("bgFile").addEventListener("change", async () => {
     c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
     img.close();
     const blob = await c.convertToBlob({ type: "image/webp", quality: 0.8 });
-    localStorage.bg = await new Promise((ok, no) => {
+    save("bg", await new Promise((ok, no) => {
       const r = new FileReader();
       r.onload = () => ok(r.result);
       r.onerror = no;
       r.readAsDataURL(blob);
-    });
+    }));
   } catch {
     $("bgNote").textContent = "No se pudo usar esa imagen. Prueba con un JPG, PNG o WebP.";
   }
@@ -304,7 +307,7 @@ $("bgFile").addEventListener("change", async () => {
   syncBg();
 });
 $("bgClear").addEventListener("click", () => { localStorage.removeItem("bg"); applyTheme(); syncBg(); });
-$("bgShow").addEventListener("input", () => { localStorage.bgShow = $("bgShow").value; applyTheme(); });
+$("bgShow").addEventListener("input", () => { save("bgShow", $("bgShow").value); applyTheme(); });
 syncBg();
 
 // --- Tamaño del panel ---
@@ -317,14 +320,14 @@ $("scales").replaceChildren(...Object.keys(SCALES).sort().map((v) => {
   r.name = "scale";
   r.ariaLabel = SCALES[v];
   r.checked = (localStorage.scale || "1") === v;
-  r.onchange = () => { localStorage.scale = v; applyTheme(); };
+  r.onchange = () => { save("scale", v); applyTheme(); };
   l.append(r, v.replace(".", ",") + "×");
   return l;
 }));
 
 $("contrast").checked = localStorage.contrast === "1";
 $("contrast").addEventListener("change", () => {
-  localStorage.contrast = $("contrast").checked ? "1" : "0";
+  save("contrast", $("contrast").checked ? "1" : "0");
   applyTheme();
 });
 

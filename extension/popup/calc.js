@@ -68,7 +68,7 @@ const plain = (v) => v.toLocaleString("es-CL", { maximumFractionDigits: 10, useG
   let done = false; // recién calculado: un número empieza otra cuenta, un operador sigue con el resultado
 
   function live() {
-    localStorage.calc = input.value;
+    save("calc", input.value);
     out.classList.remove("err");
     try { out.textContent = input.value.trim() ? "= " + pretty(calc(input.value)) : ""; }
     catch { out.textContent = ""; } // a medio escribir no es un error
@@ -104,7 +104,7 @@ const plain = (v) => v.toLocaleString("es-CL", { maximumFractionDigits: 10, useG
     if (!input.value.trim()) return;
     try {
       const op = input.value.trim(), v = calc(op);
-      localStorage.calcHist = JSON.stringify([[op, v], ...history()].slice(0, 10));
+      save("calcHist", JSON.stringify([[op, v], ...history()].slice(0, 10)));
       input.value = plain(v);
       live();
       out.textContent = op + " =";

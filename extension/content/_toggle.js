@@ -39,11 +39,14 @@ function nookStyle(key, css, id) {
 }
 
 // Una página que se reescribe entera se lleva los estilos: se reponen. Solo mira los hijos directos de <html>, que casi nunca cambian.
-let nookRetries = 20; // si la página insiste en quitarlos, no se pelea con ella
+let nookRetries = 20; // por segundo: si la página insiste en quitarlos, no se pelea con ella
 const nookKeep = new MutationObserver(() => {
   const root = document.documentElement;
   if (!root) return;
   nookKeep.observe(root, { childList: true }); // puede ser un <html> nuevo
-  for (const s of nookStyles) if (!s.isConnected && nookRetries-- > 0) root.append(s);
+  const lost = [...nookStyles].filter((s) => !s.isConnected);
+  if (!lost.length || nookRetries-- <= 0) return;
+  root.append(...lost);
+  setTimeout(() => (nookRetries = 20), 1000);
 });
 for (const n of [document, document.documentElement]) nookKeep.observe(n, { childList: true });

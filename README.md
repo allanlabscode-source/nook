@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/versi%C3%B3n-2.6.0-10b981" alt="versión 2.6.0">
+  <img src="https://img.shields.io/badge/versi%C3%B3n-2.6.1-10b981" alt="versión 2.6.1">
   <img src="https://img.shields.io/badge/Manifest-V3-4285F4?logo=googlechrome&logoColor=white" alt="Manifest V3">
   <img src="https://img.shields.io/badge/licencia-AGPL--3.0-blue" alt="licencia AGPL-3.0">
   <img src="https://img.shields.io/badge/telemetr%C3%ADa-0-brightgreen" alt="telemetría 0">
@@ -22,9 +22,9 @@
 
 <p align="center">
   <b>↓ Descargar:</b>
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.0/nook-lite-v2.6.0.zip"><b>Lite</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.0/nook-pro-v2.6.0.zip"><b>Pro</b></a> ·
-  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.0/nook-developer-v2.6.0.zip"><b>Developer</b></a>
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.1/nook-lite-v2.6.1.zip"><b>Lite</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.1/nook-pro-v2.6.1.zip"><b>Pro</b></a> ·
+  <a href="https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.1/nook-developer-v2.6.1.zip"><b>Developer</b></a>
   <br><sub>¿No sabes cuál? Empieza por Lite.</sub>
 </p>
 
@@ -45,7 +45,7 @@ Nook no es una suite ni un bloqueador gigante. Es un **conjunto de tweaks peque�
 | Flotantes · Movimiento · Video | | ✓ | ✓ |
 | Perfiles · Notas · Calculadora · Tablas a CSV · Cuentagotas | | | ✓ |
 | Autoplay · Contador · Anuncios por sitio · Apariencia del panel | | | ✓ |
-| **Descargar 2.6.0** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.0/nook-lite-v2.6.0.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.0/nook-pro-v2.6.0.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.0/nook-developer-v2.6.0.zip) |
+| **Descargar 2.6.1** | [Lite](https://github.com/allanlabscode-source/nook/releases/download/lite-2.6.1/nook-lite-v2.6.1.zip) | [Pro](https://github.com/allanlabscode-source/nook/releases/download/pro-2.6.1/nook-pro-v2.6.1.zip) | [Developer](https://github.com/allanlabscode-source/nook/releases/download/developer-2.6.1/nook-developer-v2.6.1.zip) |
 
 Las tres son gratis y de código abierto. Instala solo una: cada edición incluye todo lo de la anterior.
 
@@ -57,7 +57,7 @@ Las tres son gratis y de código abierto. Instala solo una: cada edición incluy
 
 | | Lite | Pro | Developer |
 |---|:-:|:-:|:-:|
-| Código JavaScript, sin comprimir | 18 KB | 25 KB | 55 KB |
+| Código JavaScript, sin comprimir | 18 KB | 25 KB | 56 KB |
 | Descarga `.zip` completa | 73 KB | 78 KB | 114 KB |
 
 El `.zip` pesa más que el código porque trae la lista de bloqueo (unos 41 KB comprimida), la licencia y los iconos. Esa lista no es código: la lee el navegador.

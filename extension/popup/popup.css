@@ -192,6 +192,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 #adsSite:is(:hover, :focus-visible) { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 8px; }
 #toast { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 6px 12px; border-radius: 6px; background: var(--fg); color: var(--bg); }
+.customizing > #toast:not([hidden]) { display: flex !important; } /* si Personalizar no puede guardar, el aviso se ve */
 #toast .link { color: inherit; font-weight: 600; text-decoration: underline; }
 body.side { width: auto; }
 #customize > h2:first-child { margin-top: 2px; }
